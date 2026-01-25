@@ -48,6 +48,14 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/e2e/**', // Exclude Playwright E2E tests
+      '**/.{idea,git,cache,output,temp}/**',
+      '**/playwright-report/**',
+      '**/test-results/**',
+    ],
     onConsoleLog: () => false, // Suppress console logs in tests
     onConsoleError: () => false, // Suppress console errors in tests
     // Don't fail on unhandled errors in tests

@@ -1,0 +1,1385 @@
+Initialized native services in: /Users/soroshnazari/.gradle/native
+Initialized jansi services in: /Users/soroshnazari/.gradle/native
+Found daemon DaemonInfo{pid=46155, address=[280736d4-fe10-440e-9440-b752a5014fa6 port:62588, addresses:[/127.0.0.1]], state=Idle, lastBusy=1769337339749, context=DefaultDaemonContext[uid=9d5e75fa-039a-4e6e-93ed-7f7b6512b008,javaHome=/Users/soroshnazari/.antigravity/extensions/redhat.java-1.51.0-darwin-arm64/jre/21.0.9-macosx-aarch64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=/Users/soroshnazari/.gradle/daemon,pid=46155,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=DE,-Duser.language=de,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=UTF-8, -Duser.country=DE, -Duser.language=de, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=9d5e75fa-039a-4e6e-93ed-7f7b6512b008,javaHome=/Users/soroshnazari/.antigravity/extensions/redhat.java-1.51.0-darwin-arm64/jre/21.0.9-macosx-aarch64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=/Users/soroshnazari/.gradle/daemon,pid=46155,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=DE,-Duser.language=de,-Duser.variant]
+
+  Looking for a different daemon...
+Found daemon DaemonInfo{pid=46156, address=[315d09f5-c2df-49ac-99b5-49db022ff370 port:62590, addresses:[/127.0.0.1]], state=Idle, lastBusy=1769337342428, context=DefaultDaemonContext[uid=f5377105-56ea-4b9b-8812-e76c3c99c75e,javaHome=/Users/soroshnazari/.antigravity/extensions/redhat.java-1.51.0-darwin-arm64/jre/21.0.9-macosx-aarch64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=/Users/soroshnazari/.gradle/daemon,pid=46156,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Dfile.encoding=UTF-8,-Duser.country=DE,-Duser.language=de,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=UTF-8, -Duser.country=DE, -Duser.language=de, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=f5377105-56ea-4b9b-8812-e76c3c99c75e,javaHome=/Users/soroshnazari/.antigravity/extensions/redhat.java-1.51.0-darwin-arm64/jre/21.0.9-macosx-aarch64,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=/Users/soroshnazari/.gradle/daemon,pid=46156,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Dfile.encoding=UTF-8,-Duser.country=DE,-Duser.language=de,-Duser.variant]
+
+  Looking for a different daemon...
+The client will now receive all logging from the daemon (pid: 81020). The daemon log file: /Users/soroshnazari/.gradle/daemon/8.11.1/daemon-81020.out.log
+Starting 52nd build in daemon [uptime: 3 hrs 25 mins 29.956 secs, performance: 97%, GC rate: 0.00/s, heap usage: 4% of 512 MiB, non-heap usage: 33% of 384 MiB]
+Using 8 worker leases.
+Now considering [/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Settings evaluated using settings file '/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/settings.gradle'.
+Projects loaded. Root project using build file '/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/build.gradle'.
+Included projects: [root project 'comasys']
+
+> Configure project :
+Evaluating root project 'comasys' using build file '/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/build.gradle'.
+Transforming spring-boot-gradle-plugin-3.4.1.jar (org.springframework.boot:spring-boot-gradle-plugin:3.4.1) with InstrumentationAnalysisTransform
+Transforming dependency-management-plugin-1.1.7.jar (io.spring.gradle:dependency-management-plugin:1.1.7) with InstrumentationAnalysisTransform
+Transforming openapi-generator-gradle-plugin-7.10.0.jar (org.openapitools:openapi-generator-gradle-plugin:7.10.0) with InstrumentationAnalysisTransform
+Transforming spring-boot-buildpack-platform-3.4.1.jar (org.springframework.boot:spring-boot-buildpack-platform:3.4.1) with InstrumentationAnalysisTransform
+Transforming spring-boot-loader-tools-3.4.1.jar (org.springframework.boot:spring-boot-loader-tools:3.4.1) with InstrumentationAnalysisTransform
+Transforming commons-compress-1.25.0.jar (org.apache.commons:commons-compress:1.25.0) with InstrumentationAnalysisTransform
+Transforming spring-core-6.2.1.jar (org.springframework:spring-core:6.2.1) with InstrumentationAnalysisTransform
+Transforming openapi-generator-7.10.0.jar (org.openapitools:openapi-generator:7.10.0) with InstrumentationAnalysisTransform
+Transforming swagger-parser-2.1.22.jar (io.swagger.parser.v3:swagger-parser:2.1.22) with InstrumentationAnalysisTransform
+Transforming swagger-parser-v2-converter-2.1.22.jar (io.swagger.parser.v3:swagger-parser-v2-converter:2.1.22) with InstrumentationAnalysisTransform
+Transforming swagger-parser-v3-2.1.22.jar (io.swagger.parser.v3:swagger-parser-v3:2.1.22) with InstrumentationAnalysisTransform
+Transforming jackson-datatype-joda-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-joda:2.18.2) with InstrumentationAnalysisTransform
+Transforming swagger-parser-core-2.1.22.jar (io.swagger.parser.v3:swagger-parser-core:2.1.22) with InstrumentationAnalysisTransform
+Transforming swagger-core-2.2.21.jar (io.swagger.core.v3:swagger-core:2.2.21) with InstrumentationAnalysisTransform
+Transforming swagger-models-2.2.21.jar (io.swagger.core.v3:swagger-models:2.2.21) with InstrumentationAnalysisTransform
+Transforming swagger-compat-spec-parser-1.0.70.jar (io.swagger:swagger-compat-spec-parser:1.0.70) with InstrumentationAnalysisTransform
+Transforming swagger-parser-1.0.70.jar (io.swagger:swagger-parser:1.0.70) with InstrumentationAnalysisTransform
+Transforming swagger-core-1.6.14.jar (io.swagger:swagger-core:1.6.14) with InstrumentationAnalysisTransform
+Transforming swagger-models-1.6.14.jar (io.swagger:swagger-models:1.6.14) with InstrumentationAnalysisTransform
+Transforming jackson-datatype-jsr310-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-annotations-2.18.2.jar (com.fasterxml.jackson.core:jackson-annotations:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-datatype-threetenbp-2.15.2.jar (com.github.joschi.jackson:jackson-datatype-threetenbp:2.15.2) with InstrumentationAnalysisTransform
+Transforming jackson-datatype-guava-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-guava:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-dataformat-yaml-2.18.2.jar (com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-core-2.18.2.jar (com.fasterxml.jackson.core:jackson-core:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-module-parameter-names-2.18.2.jar (com.fasterxml.jackson.module:jackson-module-parameter-names:2.18.2) with InstrumentationAnalysisTransform
+Transforming handlebars-jackson2-4.3.1.jar (com.github.jknack:handlebars-jackson2:4.3.1) with InstrumentationAnalysisTransform
+Transforming json-patch-1.13.jar (com.github.java-json-tools:json-patch:1.13) with InstrumentationAnalysisTransform
+Transforming json-schema-validator-2.2.14.jar (com.github.java-json-tools:json-schema-validator:2.2.14) with InstrumentationAnalysisTransform
+Transforming json-schema-core-1.2.14.jar (com.github.java-json-tools:json-schema-core:1.2.14) with InstrumentationAnalysisTransform
+Transforming jackson-coreutils-equivalence-1.0.jar (com.github.java-json-tools:jackson-coreutils-equivalence:1.0) with InstrumentationAnalysisTransform
+Transforming jackson-coreutils-2.0.jar (com.github.java-json-tools:jackson-coreutils:2.0) with InstrumentationAnalysisTransform
+Transforming jackson-databind-2.18.2.jar (com.fasterxml.jackson.core:jackson-databind:2.18.2) with InstrumentationAnalysisTransform
+Transforming jna-platform-5.13.0.jar (net.java.dev.jna:jna-platform:5.13.0) with InstrumentationAnalysisTransform
+Transforming httpclient5-5.4.1.jar (org.apache.httpcomponents.client5:httpclient5:5.4.1) with InstrumentationAnalysisTransform
+Transforming tomlj-1.0.0.jar (org.tomlj:tomlj:1.0.0) with InstrumentationAnalysisTransform
+Transforming spring-jcl-6.2.1.jar (org.springframework:spring-jcl:6.2.1) with InstrumentationAnalysisTransform
+Transforming jmustache-1.15.jar (com.samskivert:jmustache:1.15) with InstrumentationAnalysisTransform
+Transforming handlebars-4.3.1.jar (com.github.jknack:handlebars:4.3.1) with InstrumentationAnalysisTransform
+Transforming swagger-parser-safe-url-resolver-2.1.22.jar (io.swagger.parser.v3:swagger-parser-safe-url-resolver:2.1.22) with InstrumentationAnalysisTransform
+Transforming swagger-parser-safe-url-resolver-1.0.70.jar (io.swagger:swagger-parser-safe-url-resolver:1.0.70) with InstrumentationAnalysisTransform
+Transforming commons-io-2.16.1.jar (commons-io:commons-io:2.16.1) with InstrumentationAnalysisTransform
+Transforming slf4j-ext-1.7.36.jar (org.slf4j:slf4j-ext:1.7.36) with InstrumentationAnalysisTransform
+Transforming slf4j-simple-1.7.36.jar (org.slf4j:slf4j-simple:1.7.36) with InstrumentationAnalysisTransform
+Transforming openapi-generator-core-7.10.0.jar (org.openapitools:openapi-generator-core:7.10.0) with InstrumentationAnalysisTransform
+Transforming slf4j-api-2.0.9.jar (org.slf4j:slf4j-api:2.0.9) with InstrumentationAnalysisTransform
+Transforming commons-text-1.10.0.jar (org.apache.commons:commons-text:1.10.0) with InstrumentationAnalysisTransform
+Transforming commons-lang3-3.14.0.jar (org.apache.commons:commons-lang3:3.14.0) with InstrumentationAnalysisTransform
+Transforming maven-resolver-util-1.9.18.jar (org.apache.maven.resolver:maven-resolver-util:1.9.18) with InstrumentationAnalysisTransform
+Transforming commons-cli-1.5.0.jar (commons-cli:commons-cli:1.5.0) with InstrumentationAnalysisTransform
+Transforming uri-template-0.10.jar (com.github.java-json-tools:uri-template:0.10) with InstrumentationAnalysisTransform
+Transforming guava-32.1.3-jre.jar (com.google.guava:guava:32.1.3-jre) with InstrumentationAnalysisTransform
+Transforming commonmark-0.21.0.jar (org.commonmark:commonmark:0.21.0) with InstrumentationAnalysisTransform
+Transforming generex-1.0.2.jar (com.github.mifmif:generex:1.0.2) with InstrumentationAnalysisTransform
+Transforming rgxgen-1.4.jar (com.github.curious-odd-man:rgxgen:1.4) with InstrumentationAnalysisTransform
+Transforming jna-5.13.0.jar (net.java.dev.jna:jna:5.13.0) with InstrumentationAnalysisTransform
+Transforming caffeine-2.9.3.jar (com.github.ben-manes.caffeine:caffeine:2.9.3) with InstrumentationAnalysisTransform
+Transforming lombok-1.18.30.jar (org.projectlombok:lombok:1.18.30) with InstrumentationAnalysisTransform
+Transforming httpcore5-h2-5.3.1.jar (org.apache.httpcomponents.core5:httpcore5-h2:5.3.1) with InstrumentationAnalysisTransform
+Transforming httpcore5-5.3.1.jar (org.apache.httpcomponents.core5:httpcore5:5.3.1) with InstrumentationAnalysisTransform
+Transforming antlr4-runtime-4.7.2.jar (org.antlr:antlr4-runtime:4.7.2) with InstrumentationAnalysisTransform
+Transforming msg-simple-1.2.jar (com.github.java-json-tools:msg-simple:1.2) with InstrumentationAnalysisTransform
+Transforming btf-1.3.jar (com.github.java-json-tools:btf:1.3) with InstrumentationAnalysisTransform
+Transforming jsr305-3.0.2.jar (com.google.code.findbugs:jsr305:3.0.2) with InstrumentationAnalysisTransform
+Transforming snakeyaml-2.3.jar (org.yaml:snakeyaml:2.3) with InstrumentationAnalysisTransform
+Transforming maven-resolver-api-1.9.18.jar (org.apache.maven.resolver:maven-resolver-api:1.9.18) with InstrumentationAnalysisTransform
+Transforming failureaccess-1.0.1.jar (com.google.guava:failureaccess:1.0.1) with InstrumentationAnalysisTransform
+Transforming listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar (com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava) with InstrumentationAnalysisTransform
+Transforming checker-qual-3.37.0.jar (org.checkerframework:checker-qual:3.37.0) with InstrumentationAnalysisTransform
+Transforming error_prone_annotations-2.21.1.jar (com.google.errorprone:error_prone_annotations:2.21.1) with InstrumentationAnalysisTransform
+Transforming automaton-1.11-8.jar (dk.brics.automaton:automaton:1.11-8) with InstrumentationAnalysisTransform
+Transforming joda-time-2.12.7.jar (joda-time:joda-time:2.12.7) with InstrumentationAnalysisTransform
+Transforming threetenbp-1.6.8.jar (org.threeten:threetenbp:1.6.8) with InstrumentationAnalysisTransform
+Transforming jakarta.xml.bind-api-2.3.3.jar (jakarta.xml.bind:jakarta.xml.bind-api:2.3.3) with InstrumentationAnalysisTransform
+Transforming httpclient-4.5.14.jar (org.apache.httpcomponents:httpclient:4.5.14) with InstrumentationAnalysisTransform
+Transforming swagger-annotations-2.2.21.jar (io.swagger.core.v3:swagger-annotations:2.2.21) with InstrumentationAnalysisTransform
+Transforming jakarta.validation-api-2.0.2.jar (jakarta.validation:jakarta.validation-api:2.0.2) with InstrumentationAnalysisTransform
+Transforming jakarta.activation-api-1.2.2.jar (jakarta.activation:jakarta.activation-api:1.2.2) with InstrumentationAnalysisTransform
+Transforming swagger-annotations-1.6.14.jar (io.swagger:swagger-annotations:1.6.14) with InstrumentationAnalysisTransform
+Transforming validation-api-1.1.0.Final.jar (javax.validation:validation-api:1.1.0.Final) with InstrumentationAnalysisTransform
+Transforming libphonenumber-8.11.1.jar (com.googlecode.libphonenumber:libphonenumber:8.11.1) with InstrumentationAnalysisTransform
+Transforming jopt-simple-5.0.4.jar (net.sf.jopt-simple:jopt-simple:5.0.4) with InstrumentationAnalysisTransform
+Transforming httpcore-4.4.16.jar (org.apache.httpcomponents:httpcore:4.4.16) with InstrumentationAnalysisTransform
+Transforming commons-logging-1.2.jar (commons-logging:commons-logging:1.2) with InstrumentationAnalysisTransform
+Transforming commons-codec-1.11.jar (commons-codec:commons-codec:1.11) with InstrumentationAnalysisTransform
+Transforming rhino-1.7.7.2.jar (org.mozilla:rhino:1.7.7.2) with InstrumentationAnalysisTransform
+Transforming spring-boot-gradle-plugin-3.4.1.jar (org.springframework.boot:spring-boot-gradle-plugin:3.4.1) with InstrumentationAnalysisTransform
+Transforming spring-boot-gradle-plugin-3.4.1.jar (org.springframework.boot:spring-boot-gradle-plugin:3.4.1) with MergeInstrumentationAnalysisTransform
+Transforming dependency-management-plugin-1.1.7.jar (io.spring.gradle:dependency-management-plugin:1.1.7) with InstrumentationAnalysisTransform
+Transforming dependency-management-plugin-1.1.7.jar (io.spring.gradle:dependency-management-plugin:1.1.7) with MergeInstrumentationAnalysisTransform
+Transforming spring-boot-gradle-plugin-3.4.1.jar (org.springframework.boot:spring-boot-gradle-plugin:3.4.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming openapi-generator-gradle-plugin-7.10.0.jar (org.openapitools:openapi-generator-gradle-plugin:7.10.0) with InstrumentationAnalysisTransform
+Transforming openapi-generator-gradle-plugin-7.10.0.jar (org.openapitools:openapi-generator-gradle-plugin:7.10.0) with MergeInstrumentationAnalysisTransform
+Transforming dependency-management-plugin-1.1.7.jar (io.spring.gradle:dependency-management-plugin:1.1.7) with ExternalDependencyInstrumentingArtifactTransform
+Transforming openapi-generator-gradle-plugin-7.10.0.jar (org.openapitools:openapi-generator-gradle-plugin:7.10.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming spring-boot-buildpack-platform-3.4.1.jar (org.springframework.boot:spring-boot-buildpack-platform:3.4.1) with InstrumentationAnalysisTransform
+Transforming spring-boot-buildpack-platform-3.4.1.jar (org.springframework.boot:spring-boot-buildpack-platform:3.4.1) with MergeInstrumentationAnalysisTransform
+Transforming spring-boot-loader-tools-3.4.1.jar (org.springframework.boot:spring-boot-loader-tools:3.4.1) with InstrumentationAnalysisTransform
+Transforming spring-boot-loader-tools-3.4.1.jar (org.springframework.boot:spring-boot-loader-tools:3.4.1) with MergeInstrumentationAnalysisTransform
+Transforming spring-boot-buildpack-platform-3.4.1.jar (org.springframework.boot:spring-boot-buildpack-platform:3.4.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commons-compress-1.25.0.jar (org.apache.commons:commons-compress:1.25.0) with InstrumentationAnalysisTransform
+Transforming commons-compress-1.25.0.jar (org.apache.commons:commons-compress:1.25.0) with MergeInstrumentationAnalysisTransform
+Transforming spring-boot-loader-tools-3.4.1.jar (org.springframework.boot:spring-boot-loader-tools:3.4.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming spring-core-6.2.1.jar (org.springframework:spring-core:6.2.1) with InstrumentationAnalysisTransform
+Transforming spring-core-6.2.1.jar (org.springframework:spring-core:6.2.1) with MergeInstrumentationAnalysisTransform
+Transforming commons-compress-1.25.0.jar (org.apache.commons:commons-compress:1.25.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming openapi-generator-7.10.0.jar (org.openapitools:openapi-generator:7.10.0) with InstrumentationAnalysisTransform
+Transforming openapi-generator-7.10.0.jar (org.openapitools:openapi-generator:7.10.0) with MergeInstrumentationAnalysisTransform
+Transforming swagger-parser-2.1.22.jar (io.swagger.parser.v3:swagger-parser:2.1.22) with InstrumentationAnalysisTransform
+Transforming spring-core-6.2.1.jar (org.springframework:spring-core:6.2.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming openapi-generator-7.10.0.jar (org.openapitools:openapi-generator:7.10.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-parser-2.1.22.jar (io.swagger.parser.v3:swagger-parser:2.1.22) with MergeInstrumentationAnalysisTransform
+Transforming swagger-parser-v2-converter-2.1.22.jar (io.swagger.parser.v3:swagger-parser-v2-converter:2.1.22) with InstrumentationAnalysisTransform
+Transforming swagger-parser-2.1.22.jar (io.swagger.parser.v3:swagger-parser:2.1.22) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-parser-v2-converter-2.1.22.jar (io.swagger.parser.v3:swagger-parser-v2-converter:2.1.22) with MergeInstrumentationAnalysisTransform
+Transforming swagger-parser-v3-2.1.22.jar (io.swagger.parser.v3:swagger-parser-v3:2.1.22) with InstrumentationAnalysisTransform
+Transforming swagger-parser-v2-converter-2.1.22.jar (io.swagger.parser.v3:swagger-parser-v2-converter:2.1.22) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-parser-v3-2.1.22.jar (io.swagger.parser.v3:swagger-parser-v3:2.1.22) with MergeInstrumentationAnalysisTransform
+Transforming jackson-datatype-joda-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-joda:2.18.2) with InstrumentationAnalysisTransform
+Transforming swagger-parser-v3-2.1.22.jar (io.swagger.parser.v3:swagger-parser-v3:2.1.22) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-datatype-joda-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-joda:2.18.2) with MergeInstrumentationAnalysisTransform
+Transforming swagger-parser-core-2.1.22.jar (io.swagger.parser.v3:swagger-parser-core:2.1.22) with InstrumentationAnalysisTransform
+Transforming swagger-parser-core-2.1.22.jar (io.swagger.parser.v3:swagger-parser-core:2.1.22) with MergeInstrumentationAnalysisTransform
+Transforming jackson-datatype-joda-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-joda:2.18.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-parser-core-2.1.22.jar (io.swagger.parser.v3:swagger-parser-core:2.1.22) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-core-2.2.21.jar (io.swagger.core.v3:swagger-core:2.2.21) with InstrumentationAnalysisTransform
+Transforming swagger-core-2.2.21.jar (io.swagger.core.v3:swagger-core:2.2.21) with MergeInstrumentationAnalysisTransform
+Transforming swagger-models-2.2.21.jar (io.swagger.core.v3:swagger-models:2.2.21) with InstrumentationAnalysisTransform
+Transforming swagger-models-2.2.21.jar (io.swagger.core.v3:swagger-models:2.2.21) with MergeInstrumentationAnalysisTransform
+Transforming swagger-compat-spec-parser-1.0.70.jar (io.swagger:swagger-compat-spec-parser:1.0.70) with InstrumentationAnalysisTransform
+Transforming swagger-compat-spec-parser-1.0.70.jar (io.swagger:swagger-compat-spec-parser:1.0.70) with MergeInstrumentationAnalysisTransform
+Transforming swagger-parser-1.0.70.jar (io.swagger:swagger-parser:1.0.70) with InstrumentationAnalysisTransform
+Transforming swagger-parser-1.0.70.jar (io.swagger:swagger-parser:1.0.70) with MergeInstrumentationAnalysisTransform
+Transforming swagger-core-1.6.14.jar (io.swagger:swagger-core:1.6.14) with InstrumentationAnalysisTransform
+Transforming swagger-core-1.6.14.jar (io.swagger:swagger-core:1.6.14) with MergeInstrumentationAnalysisTransform
+Transforming swagger-parser-1.0.70.jar (io.swagger:swagger-parser:1.0.70) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-core-1.6.14.jar (io.swagger:swagger-core:1.6.14) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-core-2.2.21.jar (io.swagger.core.v3:swagger-core:2.2.21) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-models-1.6.14.jar (io.swagger:swagger-models:1.6.14) with InstrumentationAnalysisTransform
+Transforming swagger-compat-spec-parser-1.0.70.jar (io.swagger:swagger-compat-spec-parser:1.0.70) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-models-2.2.21.jar (io.swagger.core.v3:swagger-models:2.2.21) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-models-1.6.14.jar (io.swagger:swagger-models:1.6.14) with MergeInstrumentationAnalysisTransform
+Transforming jackson-datatype-jsr310-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-datatype-jsr310-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2) with MergeInstrumentationAnalysisTransform
+Transforming jackson-annotations-2.18.2.jar (com.fasterxml.jackson.core:jackson-annotations:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-annotations-2.18.2.jar (com.fasterxml.jackson.core:jackson-annotations:2.18.2) with MergeInstrumentationAnalysisTransform
+Transforming jackson-datatype-threetenbp-2.15.2.jar (com.github.joschi.jackson:jackson-datatype-threetenbp:2.15.2) with InstrumentationAnalysisTransform
+Transforming jackson-datatype-threetenbp-2.15.2.jar (com.github.joschi.jackson:jackson-datatype-threetenbp:2.15.2) with MergeInstrumentationAnalysisTransform
+Transforming jackson-datatype-guava-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-guava:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-datatype-guava-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-guava:2.18.2) with MergeInstrumentationAnalysisTransform
+Transforming jackson-dataformat-yaml-2.18.2.jar (com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-dataformat-yaml-2.18.2.jar (com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.2) with MergeInstrumentationAnalysisTransform
+Transforming jackson-datatype-guava-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-guava:2.18.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-dataformat-yaml-2.18.2.jar (com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-models-1.6.14.jar (io.swagger:swagger-models:1.6.14) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-core-2.18.2.jar (com.fasterxml.jackson.core:jackson-core:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-core-2.18.2.jar (com.fasterxml.jackson.core:jackson-core:2.18.2) with MergeInstrumentationAnalysisTransform
+Transforming jackson-module-parameter-names-2.18.2.jar (com.fasterxml.jackson.module:jackson-module-parameter-names:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-module-parameter-names-2.18.2.jar (com.fasterxml.jackson.module:jackson-module-parameter-names:2.18.2) with MergeInstrumentationAnalysisTransform
+Transforming handlebars-jackson2-4.3.1.jar (com.github.jknack:handlebars-jackson2:4.3.1) with InstrumentationAnalysisTransform
+Transforming handlebars-jackson2-4.3.1.jar (com.github.jknack:handlebars-jackson2:4.3.1) with MergeInstrumentationAnalysisTransform
+Transforming json-patch-1.13.jar (com.github.java-json-tools:json-patch:1.13) with InstrumentationAnalysisTransform
+Transforming json-patch-1.13.jar (com.github.java-json-tools:json-patch:1.13) with MergeInstrumentationAnalysisTransform
+Transforming json-schema-validator-2.2.14.jar (com.github.java-json-tools:json-schema-validator:2.2.14) with InstrumentationAnalysisTransform
+Transforming json-schema-validator-2.2.14.jar (com.github.java-json-tools:json-schema-validator:2.2.14) with MergeInstrumentationAnalysisTransform
+Transforming json-schema-core-1.2.14.jar (com.github.java-json-tools:json-schema-core:1.2.14) with InstrumentationAnalysisTransform
+Transforming json-schema-core-1.2.14.jar (com.github.java-json-tools:json-schema-core:1.2.14) with MergeInstrumentationAnalysisTransform
+Transforming jackson-coreutils-equivalence-1.0.jar (com.github.java-json-tools:jackson-coreutils-equivalence:1.0) with InstrumentationAnalysisTransform
+Transforming jackson-coreutils-equivalence-1.0.jar (com.github.java-json-tools:jackson-coreutils-equivalence:1.0) with MergeInstrumentationAnalysisTransform
+Transforming jackson-coreutils-2.0.jar (com.github.java-json-tools:jackson-coreutils:2.0) with InstrumentationAnalysisTransform
+Transforming jackson-coreutils-2.0.jar (com.github.java-json-tools:jackson-coreutils:2.0) with MergeInstrumentationAnalysisTransform
+Transforming jackson-databind-2.18.2.jar (com.fasterxml.jackson.core:jackson-databind:2.18.2) with InstrumentationAnalysisTransform
+Transforming jackson-databind-2.18.2.jar (com.fasterxml.jackson.core:jackson-databind:2.18.2) with MergeInstrumentationAnalysisTransform
+Transforming jna-platform-5.13.0.jar (net.java.dev.jna:jna-platform:5.13.0) with InstrumentationAnalysisTransform
+Transforming jna-platform-5.13.0.jar (net.java.dev.jna:jna-platform:5.13.0) with MergeInstrumentationAnalysisTransform
+Transforming httpclient5-5.4.1.jar (org.apache.httpcomponents.client5:httpclient5:5.4.1) with InstrumentationAnalysisTransform
+Transforming httpclient5-5.4.1.jar (org.apache.httpcomponents.client5:httpclient5:5.4.1) with MergeInstrumentationAnalysisTransform
+Transforming tomlj-1.0.0.jar (org.tomlj:tomlj:1.0.0) with InstrumentationAnalysisTransform
+Transforming tomlj-1.0.0.jar (org.tomlj:tomlj:1.0.0) with MergeInstrumentationAnalysisTransform
+Transforming spring-jcl-6.2.1.jar (org.springframework:spring-jcl:6.2.1) with InstrumentationAnalysisTransform
+Transforming spring-jcl-6.2.1.jar (org.springframework:spring-jcl:6.2.1) with MergeInstrumentationAnalysisTransform
+Transforming jmustache-1.15.jar (com.samskivert:jmustache:1.15) with InstrumentationAnalysisTransform
+Transforming jmustache-1.15.jar (com.samskivert:jmustache:1.15) with MergeInstrumentationAnalysisTransform
+Transforming handlebars-4.3.1.jar (com.github.jknack:handlebars:4.3.1) with InstrumentationAnalysisTransform
+Transforming handlebars-4.3.1.jar (com.github.jknack:handlebars:4.3.1) with MergeInstrumentationAnalysisTransform
+Transforming swagger-parser-safe-url-resolver-2.1.22.jar (io.swagger.parser.v3:swagger-parser-safe-url-resolver:2.1.22) with InstrumentationAnalysisTransform
+Transforming swagger-parser-safe-url-resolver-2.1.22.jar (io.swagger.parser.v3:swagger-parser-safe-url-resolver:2.1.22) with MergeInstrumentationAnalysisTransform
+Transforming swagger-parser-safe-url-resolver-1.0.70.jar (io.swagger:swagger-parser-safe-url-resolver:1.0.70) with InstrumentationAnalysisTransform
+Transforming swagger-parser-safe-url-resolver-1.0.70.jar (io.swagger:swagger-parser-safe-url-resolver:1.0.70) with MergeInstrumentationAnalysisTransform
+Transforming commons-io-2.16.1.jar (commons-io:commons-io:2.16.1) with InstrumentationAnalysisTransform
+Transforming commons-io-2.16.1.jar (commons-io:commons-io:2.16.1) with MergeInstrumentationAnalysisTransform
+Transforming slf4j-ext-1.7.36.jar (org.slf4j:slf4j-ext:1.7.36) with InstrumentationAnalysisTransform
+Transforming slf4j-ext-1.7.36.jar (org.slf4j:slf4j-ext:1.7.36) with MergeInstrumentationAnalysisTransform
+Transforming slf4j-simple-1.7.36.jar (org.slf4j:slf4j-simple:1.7.36) with InstrumentationAnalysisTransform
+Transforming slf4j-simple-1.7.36.jar (org.slf4j:slf4j-simple:1.7.36) with MergeInstrumentationAnalysisTransform
+Transforming openapi-generator-core-7.10.0.jar (org.openapitools:openapi-generator-core:7.10.0) with InstrumentationAnalysisTransform
+Transforming openapi-generator-core-7.10.0.jar (org.openapitools:openapi-generator-core:7.10.0) with MergeInstrumentationAnalysisTransform
+Transforming slf4j-api-2.0.9.jar (org.slf4j:slf4j-api:2.0.9) with InstrumentationAnalysisTransform
+Transforming slf4j-api-2.0.9.jar (org.slf4j:slf4j-api:2.0.9) with MergeInstrumentationAnalysisTransform
+Transforming commons-text-1.10.0.jar (org.apache.commons:commons-text:1.10.0) with InstrumentationAnalysisTransform
+Transforming commons-text-1.10.0.jar (org.apache.commons:commons-text:1.10.0) with MergeInstrumentationAnalysisTransform
+Transforming commons-lang3-3.14.0.jar (org.apache.commons:commons-lang3:3.14.0) with InstrumentationAnalysisTransform
+Transforming commons-lang3-3.14.0.jar (org.apache.commons:commons-lang3:3.14.0) with MergeInstrumentationAnalysisTransform
+Transforming maven-resolver-util-1.9.18.jar (org.apache.maven.resolver:maven-resolver-util:1.9.18) with InstrumentationAnalysisTransform
+Transforming maven-resolver-util-1.9.18.jar (org.apache.maven.resolver:maven-resolver-util:1.9.18) with MergeInstrumentationAnalysisTransform
+Transforming commons-cli-1.5.0.jar (commons-cli:commons-cli:1.5.0) with InstrumentationAnalysisTransform
+Transforming commons-cli-1.5.0.jar (commons-cli:commons-cli:1.5.0) with MergeInstrumentationAnalysisTransform
+Transforming jackson-datatype-threetenbp-2.15.2.jar (com.github.joschi.jackson:jackson-datatype-threetenbp:2.15.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-module-parameter-names-2.18.2.jar (com.fasterxml.jackson.module:jackson-module-parameter-names:2.18.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming handlebars-jackson2-4.3.1.jar (com.github.jknack:handlebars-jackson2:4.3.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming json-patch-1.13.jar (com.github.java-json-tools:json-patch:1.13) with ExternalDependencyInstrumentingArtifactTransform
+Transforming json-schema-validator-2.2.14.jar (com.github.java-json-tools:json-schema-validator:2.2.14) with ExternalDependencyInstrumentingArtifactTransform
+Transforming json-schema-core-1.2.14.jar (com.github.java-json-tools:json-schema-core:1.2.14) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-coreutils-equivalence-1.0.jar (com.github.java-json-tools:jackson-coreutils-equivalence:1.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-coreutils-2.0.jar (com.github.java-json-tools:jackson-coreutils:2.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-databind-2.18.2.jar (com.fasterxml.jackson.core:jackson-databind:2.18.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jna-platform-5.13.0.jar (net.java.dev.jna:jna-platform:5.13.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming tomlj-1.0.0.jar (org.tomlj:tomlj:1.0.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming spring-jcl-6.2.1.jar (org.springframework:spring-jcl:6.2.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jmustache-1.15.jar (com.samskivert:jmustache:1.15) with ExternalDependencyInstrumentingArtifactTransform
+Transforming handlebars-4.3.1.jar (com.github.jknack:handlebars:4.3.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming httpclient5-5.4.1.jar (org.apache.httpcomponents.client5:httpclient5:5.4.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming slf4j-ext-1.7.36.jar (org.slf4j:slf4j-ext:1.7.36) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-annotations-2.18.2.jar (com.fasterxml.jackson.core:jackson-annotations:2.18.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-datatype-jsr310-2.18.2.jar (com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming openapi-generator-core-7.10.0.jar (org.openapitools:openapi-generator-core:7.10.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming slf4j-api-2.0.9.jar (org.slf4j:slf4j-api:2.0.9) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commons-text-1.10.0.jar (org.apache.commons:commons-text:1.10.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming slf4j-simple-1.7.36.jar (org.slf4j:slf4j-simple:1.7.36) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commons-io-2.16.1.jar (commons-io:commons-io:2.16.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-parser-safe-url-resolver-1.0.70.jar (io.swagger:swagger-parser-safe-url-resolver:1.0.70) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-parser-safe-url-resolver-2.1.22.jar (io.swagger.parser.v3:swagger-parser-safe-url-resolver:2.1.22) with ExternalDependencyInstrumentingArtifactTransform
+Transforming uri-template-0.10.jar (com.github.java-json-tools:uri-template:0.10) with InstrumentationAnalysisTransform
+Transforming uri-template-0.10.jar (com.github.java-json-tools:uri-template:0.10) with MergeInstrumentationAnalysisTransform
+Transforming guava-32.1.3-jre.jar (com.google.guava:guava:32.1.3-jre) with InstrumentationAnalysisTransform
+Transforming guava-32.1.3-jre.jar (com.google.guava:guava:32.1.3-jre) with MergeInstrumentationAnalysisTransform
+Transforming commonmark-0.21.0.jar (org.commonmark:commonmark:0.21.0) with InstrumentationAnalysisTransform
+Transforming commonmark-0.21.0.jar (org.commonmark:commonmark:0.21.0) with MergeInstrumentationAnalysisTransform
+Transforming generex-1.0.2.jar (com.github.mifmif:generex:1.0.2) with InstrumentationAnalysisTransform
+Transforming generex-1.0.2.jar (com.github.mifmif:generex:1.0.2) with MergeInstrumentationAnalysisTransform
+Transforming rgxgen-1.4.jar (com.github.curious-odd-man:rgxgen:1.4) with InstrumentationAnalysisTransform
+Transforming rgxgen-1.4.jar (com.github.curious-odd-man:rgxgen:1.4) with MergeInstrumentationAnalysisTransform
+Transforming jna-5.13.0.jar (net.java.dev.jna:jna:5.13.0) with InstrumentationAnalysisTransform
+Transforming uri-template-0.10.jar (com.github.java-json-tools:uri-template:0.10) with ExternalDependencyInstrumentingArtifactTransform
+Transforming guava-32.1.3-jre.jar (com.google.guava:guava:32.1.3-jre) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commonmark-0.21.0.jar (org.commonmark:commonmark:0.21.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming generex-1.0.2.jar (com.github.mifmif:generex:1.0.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jackson-core-2.18.2.jar (com.fasterxml.jackson.core:jackson-core:2.18.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming rgxgen-1.4.jar (com.github.curious-odd-man:rgxgen:1.4) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jna-5.13.0.jar (net.java.dev.jna:jna:5.13.0) with MergeInstrumentationAnalysisTransform
+Transforming caffeine-2.9.3.jar (com.github.ben-manes.caffeine:caffeine:2.9.3) with InstrumentationAnalysisTransform
+Transforming caffeine-2.9.3.jar (com.github.ben-manes.caffeine:caffeine:2.9.3) with MergeInstrumentationAnalysisTransform
+Transforming jna-5.13.0.jar (net.java.dev.jna:jna:5.13.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commons-cli-1.5.0.jar (commons-cli:commons-cli:1.5.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commons-lang3-3.14.0.jar (org.apache.commons:commons-lang3:3.14.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming maven-resolver-util-1.9.18.jar (org.apache.maven.resolver:maven-resolver-util:1.9.18) with ExternalDependencyInstrumentingArtifactTransform
+Transforming caffeine-2.9.3.jar (com.github.ben-manes.caffeine:caffeine:2.9.3) with ExternalDependencyInstrumentingArtifactTransform
+Transforming lombok-1.18.30.jar (org.projectlombok:lombok:1.18.30) with InstrumentationAnalysisTransform
+Transforming lombok-1.18.30.jar (org.projectlombok:lombok:1.18.30) with MergeInstrumentationAnalysisTransform
+Transforming httpcore5-h2-5.3.1.jar (org.apache.httpcomponents.core5:httpcore5-h2:5.3.1) with InstrumentationAnalysisTransform
+Transforming httpcore5-h2-5.3.1.jar (org.apache.httpcomponents.core5:httpcore5-h2:5.3.1) with MergeInstrumentationAnalysisTransform
+Transforming httpcore5-5.3.1.jar (org.apache.httpcomponents.core5:httpcore5:5.3.1) with InstrumentationAnalysisTransform
+Transforming httpcore5-5.3.1.jar (org.apache.httpcomponents.core5:httpcore5:5.3.1) with MergeInstrumentationAnalysisTransform
+Transforming httpcore5-h2-5.3.1.jar (org.apache.httpcomponents.core5:httpcore5-h2:5.3.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming lombok-1.18.30.jar (org.projectlombok:lombok:1.18.30) with ExternalDependencyInstrumentingArtifactTransform
+Transforming httpcore5-5.3.1.jar (org.apache.httpcomponents.core5:httpcore5:5.3.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming antlr4-runtime-4.7.2.jar (org.antlr:antlr4-runtime:4.7.2) with InstrumentationAnalysisTransform
+Transforming antlr4-runtime-4.7.2.jar (org.antlr:antlr4-runtime:4.7.2) with MergeInstrumentationAnalysisTransform
+Transforming msg-simple-1.2.jar (com.github.java-json-tools:msg-simple:1.2) with InstrumentationAnalysisTransform
+Transforming msg-simple-1.2.jar (com.github.java-json-tools:msg-simple:1.2) with MergeInstrumentationAnalysisTransform
+Transforming btf-1.3.jar (com.github.java-json-tools:btf:1.3) with InstrumentationAnalysisTransform
+Transforming antlr4-runtime-4.7.2.jar (org.antlr:antlr4-runtime:4.7.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming msg-simple-1.2.jar (com.github.java-json-tools:msg-simple:1.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming btf-1.3.jar (com.github.java-json-tools:btf:1.3) with MergeInstrumentationAnalysisTransform
+Transforming jsr305-3.0.2.jar (com.google.code.findbugs:jsr305:3.0.2) with InstrumentationAnalysisTransform
+Transforming jsr305-3.0.2.jar (com.google.code.findbugs:jsr305:3.0.2) with MergeInstrumentationAnalysisTransform
+Transforming snakeyaml-2.3.jar (org.yaml:snakeyaml:2.3) with InstrumentationAnalysisTransform
+Transforming jsr305-3.0.2.jar (com.google.code.findbugs:jsr305:3.0.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming snakeyaml-2.3.jar (org.yaml:snakeyaml:2.3) with MergeInstrumentationAnalysisTransform
+Transforming maven-resolver-api-1.9.18.jar (org.apache.maven.resolver:maven-resolver-api:1.9.18) with InstrumentationAnalysisTransform
+Transforming btf-1.3.jar (com.github.java-json-tools:btf:1.3) with ExternalDependencyInstrumentingArtifactTransform
+Transforming snakeyaml-2.3.jar (org.yaml:snakeyaml:2.3) with ExternalDependencyInstrumentingArtifactTransform
+Transforming maven-resolver-api-1.9.18.jar (org.apache.maven.resolver:maven-resolver-api:1.9.18) with MergeInstrumentationAnalysisTransform
+Transforming failureaccess-1.0.1.jar (com.google.guava:failureaccess:1.0.1) with InstrumentationAnalysisTransform
+Transforming maven-resolver-api-1.9.18.jar (org.apache.maven.resolver:maven-resolver-api:1.9.18) with ExternalDependencyInstrumentingArtifactTransform
+Transforming failureaccess-1.0.1.jar (com.google.guava:failureaccess:1.0.1) with MergeInstrumentationAnalysisTransform
+Transforming listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar (com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava) with InstrumentationAnalysisTransform
+Transforming listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar (com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava) with MergeInstrumentationAnalysisTransform
+Transforming failureaccess-1.0.1.jar (com.google.guava:failureaccess:1.0.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming checker-qual-3.37.0.jar (org.checkerframework:checker-qual:3.37.0) with InstrumentationAnalysisTransform
+Transforming listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar (com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava) with ExternalDependencyInstrumentingArtifactTransform
+Transforming checker-qual-3.37.0.jar (org.checkerframework:checker-qual:3.37.0) with MergeInstrumentationAnalysisTransform
+Transforming error_prone_annotations-2.21.1.jar (com.google.errorprone:error_prone_annotations:2.21.1) with InstrumentationAnalysisTransform
+Transforming error_prone_annotations-2.21.1.jar (com.google.errorprone:error_prone_annotations:2.21.1) with MergeInstrumentationAnalysisTransform
+Transforming automaton-1.11-8.jar (dk.brics.automaton:automaton:1.11-8) with InstrumentationAnalysisTransform
+Transforming checker-qual-3.37.0.jar (org.checkerframework:checker-qual:3.37.0) with ExternalDependencyInstrumentingArtifactTransform
+Transforming error_prone_annotations-2.21.1.jar (com.google.errorprone:error_prone_annotations:2.21.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming automaton-1.11-8.jar (dk.brics.automaton:automaton:1.11-8) with MergeInstrumentationAnalysisTransform
+Transforming joda-time-2.12.7.jar (joda-time:joda-time:2.12.7) with InstrumentationAnalysisTransform
+Transforming automaton-1.11-8.jar (dk.brics.automaton:automaton:1.11-8) with ExternalDependencyInstrumentingArtifactTransform
+Transforming joda-time-2.12.7.jar (joda-time:joda-time:2.12.7) with MergeInstrumentationAnalysisTransform
+Transforming threetenbp-1.6.8.jar (org.threeten:threetenbp:1.6.8) with InstrumentationAnalysisTransform
+Transforming threetenbp-1.6.8.jar (org.threeten:threetenbp:1.6.8) with MergeInstrumentationAnalysisTransform
+Transforming jakarta.xml.bind-api-2.3.3.jar (jakarta.xml.bind:jakarta.xml.bind-api:2.3.3) with InstrumentationAnalysisTransform
+Transforming joda-time-2.12.7.jar (joda-time:joda-time:2.12.7) with ExternalDependencyInstrumentingArtifactTransform
+Transforming threetenbp-1.6.8.jar (org.threeten:threetenbp:1.6.8) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jakarta.xml.bind-api-2.3.3.jar (jakarta.xml.bind:jakarta.xml.bind-api:2.3.3) with MergeInstrumentationAnalysisTransform
+Transforming httpclient-4.5.14.jar (org.apache.httpcomponents:httpclient:4.5.14) with InstrumentationAnalysisTransform
+Transforming httpclient-4.5.14.jar (org.apache.httpcomponents:httpclient:4.5.14) with MergeInstrumentationAnalysisTransform
+Transforming swagger-annotations-2.2.21.jar (io.swagger.core.v3:swagger-annotations:2.2.21) with InstrumentationAnalysisTransform
+Transforming swagger-annotations-2.2.21.jar (io.swagger.core.v3:swagger-annotations:2.2.21) with MergeInstrumentationAnalysisTransform
+Transforming httpclient-4.5.14.jar (org.apache.httpcomponents:httpclient:4.5.14) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jakarta.xml.bind-api-2.3.3.jar (jakarta.xml.bind:jakarta.xml.bind-api:2.3.3) with ExternalDependencyInstrumentingArtifactTransform
+Transforming swagger-annotations-2.2.21.jar (io.swagger.core.v3:swagger-annotations:2.2.21) with ExternalDependencyInstrumentingArtifactTransform
+Transforming jakarta.validation-api-2.0.2.jar (jakarta.validation:jakarta.validation-api:2.0.2) with InstrumentationAnalysisTransform
+Transforming jakarta.validation-api-2.0.2.jar (jakarta.validation:jakarta.validation-api:2.0.2) with MergeInstrumentationAnalysisTransform
+Transforming jakarta.activation-api-1.2.2.jar (jakarta.activation:jakarta.activation-api:1.2.2) with InstrumentationAnalysisTransform
+Transforming jakarta.activation-api-1.2.2.jar (jakarta.activation:jakarta.activation-api:1.2.2) with MergeInstrumentationAnalysisTransform
+Transforming swagger-annotations-1.6.14.jar (io.swagger:swagger-annotations:1.6.14) with InstrumentationAnalysisTransform
+Transforming swagger-annotations-1.6.14.jar (io.swagger:swagger-annotations:1.6.14) with MergeInstrumentationAnalysisTransform
+Transforming jakarta.validation-api-2.0.2.jar (jakarta.validation:jakarta.validation-api:2.0.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming validation-api-1.1.0.Final.jar (javax.validation:validation-api:1.1.0.Final) with InstrumentationAnalysisTransform
+Transforming jakarta.activation-api-1.2.2.jar (jakarta.activation:jakarta.activation-api:1.2.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming validation-api-1.1.0.Final.jar (javax.validation:validation-api:1.1.0.Final) with MergeInstrumentationAnalysisTransform
+Transforming swagger-annotations-1.6.14.jar (io.swagger:swagger-annotations:1.6.14) with ExternalDependencyInstrumentingArtifactTransform
+Transforming libphonenumber-8.11.1.jar (com.googlecode.libphonenumber:libphonenumber:8.11.1) with InstrumentationAnalysisTransform
+Transforming validation-api-1.1.0.Final.jar (javax.validation:validation-api:1.1.0.Final) with ExternalDependencyInstrumentingArtifactTransform
+Transforming libphonenumber-8.11.1.jar (com.googlecode.libphonenumber:libphonenumber:8.11.1) with MergeInstrumentationAnalysisTransform
+Transforming jopt-simple-5.0.4.jar (net.sf.jopt-simple:jopt-simple:5.0.4) with InstrumentationAnalysisTransform
+Transforming jopt-simple-5.0.4.jar (net.sf.jopt-simple:jopt-simple:5.0.4) with MergeInstrumentationAnalysisTransform
+Transforming httpcore-4.4.16.jar (org.apache.httpcomponents:httpcore:4.4.16) with InstrumentationAnalysisTransform
+Transforming httpcore-4.4.16.jar (org.apache.httpcomponents:httpcore:4.4.16) with MergeInstrumentationAnalysisTransform
+Transforming libphonenumber-8.11.1.jar (com.googlecode.libphonenumber:libphonenumber:8.11.1) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commons-logging-1.2.jar (commons-logging:commons-logging:1.2) with InstrumentationAnalysisTransform
+Transforming commons-logging-1.2.jar (commons-logging:commons-logging:1.2) with MergeInstrumentationAnalysisTransform
+Transforming commons-codec-1.11.jar (commons-codec:commons-codec:1.11) with InstrumentationAnalysisTransform
+Transforming jopt-simple-5.0.4.jar (net.sf.jopt-simple:jopt-simple:5.0.4) with ExternalDependencyInstrumentingArtifactTransform
+Transforming httpcore-4.4.16.jar (org.apache.httpcomponents:httpcore:4.4.16) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commons-codec-1.11.jar (commons-codec:commons-codec:1.11) with MergeInstrumentationAnalysisTransform
+Transforming rhino-1.7.7.2.jar (org.mozilla:rhino:1.7.7.2) with InstrumentationAnalysisTransform
+Transforming rhino-1.7.7.2.jar (org.mozilla:rhino:1.7.7.2) with MergeInstrumentationAnalysisTransform
+Transforming commons-logging-1.2.jar (commons-logging:commons-logging:1.2) with ExternalDependencyInstrumentingArtifactTransform
+Transforming commons-codec-1.11.jar (commons-codec:commons-codec:1.11) with ExternalDependencyInstrumentingArtifactTransform
+Transforming rhino-1.7.7.2.jar (org.mozilla:rhino:1.7.7.2) with ExternalDependencyInstrumentingArtifactTransform
+Applying dependency management to configuration 'annotationProcessor' in project 'comasys'
+Applying dependency management to configuration 'apiElements' in project 'comasys'
+Applying dependency management to configuration 'archives' in project 'comasys'
+Applying dependency management to configuration 'bootArchives' in project 'comasys'
+Applying dependency management to configuration 'compileClasspath' in project 'comasys'
+Applying dependency management to configuration 'compileOnly' in project 'comasys'
+Applying dependency management to configuration 'default' in project 'comasys'
+Applying dependency management to configuration 'developmentOnly' in project 'comasys'
+Applying dependency management to configuration 'implementation' in project 'comasys'
+Applying dependency management to configuration 'mainSourceElements' in project 'comasys'
+Applying dependency management to configuration 'productionRuntimeClasspath' in project 'comasys'
+Applying dependency management to configuration 'runtimeClasspath' in project 'comasys'
+Applying dependency management to configuration 'runtimeElements' in project 'comasys'
+Applying dependency management to configuration 'runtimeOnly' in project 'comasys'
+Applying dependency management to configuration 'testAndDevelopmentOnly' in project 'comasys'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'comasys'
+Applying dependency management to configuration 'testCompileClasspath' in project 'comasys'
+Applying dependency management to configuration 'testCompileOnly' in project 'comasys'
+Applying dependency management to configuration 'testImplementation' in project 'comasys'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'comasys'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'comasys'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'comasys'
+Applying dependency management to configuration 'jacocoAgent' in project 'comasys'
+Applying dependency management to configuration 'jacocoAnt' in project 'comasys'
+Applying dependency management to configuration 'coverageDataElementsForTest' in project 'comasys'
+All projects evaluated.
+Task name matched 'testClasses'
+Selected primary task 'testClasses' from project :
+Starting process 'command '/usr/libexec/java_home''. Working directory: /Users/soroshnazari/.gradle/daemon/8.11.1 Command: /usr/libexec/java_home -V
+Successfully started process 'command '/usr/libexec/java_home''
+Excluding []
+Resolving global dependency management for project 'comasys'
+Excluding []
+Excluding []
+Excluding []
+Excluding []
+Tasks to be executed: [task ':openApiGenerate', task ':compileJava', task ':processResources', task ':classes', task ':compileTestJava', task ':processTestResources', task ':testClasses']
+Tasks that were excluded: []
+Resolve mutations for :openApiGenerate (Thread[#5016,Execution worker,5,main]) started.
+:openApiGenerate (Thread[#5016,Execution worker,5,main]) started.
+
+> Task :openApiGenerate UP-TO-DATE
+Caching disabled for task ':openApiGenerate' because:
+  Build cache is disabled
+  Gradle does not know how file 'build/generated/sources' was created (output property 'outputDir'). Task output caching requires exclusive access to output paths to guarantee correctness (i.e. multiple tasks are not allowed to produce output in the same location).
+Skipping task ':openApiGenerate' as it is up-to-date.
+Resolve mutations for :compileJava (Thread[#5016,Execution worker,5,main]) started.
+:compileJava (Thread[#5016,Execution worker,5,main]) started.
+
+> Task :compileJava UP-TO-DATE
+Custom actions are attached to task ':compileJava'.
+Caching disabled for task ':compileJava' because:
+  Build cache is disabled
+Skipping task ':compileJava' as it is up-to-date.
+Resolve mutations for :processResources (Thread[#5016,Execution worker,5,main]) started.
+:processResources (Thread[#5016,Execution worker,5,main]) started.
+
+> Task :processResources UP-TO-DATE
+Caching disabled for task ':processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':processResources' as it is up-to-date.
+Resolve mutations for :classes (Thread[#5016,Execution worker,5,main]) started.
+:classes (Thread[#5016,Execution worker,5,main]) started.
+
+> Task :classes UP-TO-DATE
+Skipping task ':classes' as it has no actions.
+Resolve mutations for :compileTestJava (Thread[#5016,Execution worker,5,main]) started.
+:compileTestJava (Thread[#5016,Execution worker,5,main]) started.
+
+> Task :compileTestJava
+Custom actions are attached to task ':compileTestJava'.
+Caching disabled for task ':compileTestJava' because:
+  Build cache is disabled
+Task ':compileTestJava' is not up-to-date because:
+  Task has failed previously.
+The input changes require a full rebuild for incremental task ':compileTestJava'.
+Compilation mode: in-process compilation
+Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
+Compiling with toolchain '/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home'.
+Compiling with JDK Java compiler API.
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.RoomJpaEntity;
+                                                               ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                         ^
+  Symbol: Klasse Room
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:14: Fehler: Symbol nicht gefunden
+    private final RoomMapper mapper = Mappers.getMapper(RoomMapper.class);
+                  ^
+  Symbol: Klasse RoomMapper
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.TalkJpaEntity;
+                                                               ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                         ^
+  Symbol: Klasse Talk
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:5: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.TalkStatus;
+                                                         ^
+  Symbol: Klasse TalkStatus
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:17: Fehler: Symbol nicht gefunden
+    private final TalkMapper mapper = Mappers.getMapper(TalkMapper.class);
+                  ^
+  Symbol: Klasse TalkMapper
+  Ort: Klasse TalkMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.ConferenceJpaEntity;
+                                                               ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:15: Fehler: Symbol nicht gefunden
+    private final ConferenceMapper mapper = Mappers.getMapper(ConferenceMapper.class);
+                  ^
+  Symbol: Klasse ConferenceMapper
+  Ort: Klasse ConferenceMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.adapter.in.web.mapper.RoomWebMapper;
+                                                      ^
+  Symbol: Klasse RoomWebMapper
+  Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateRoomRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.RoomDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:7: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                         ^
+  Symbol: Klasse Room
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.ManageRoomUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.RoomPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:42: Fehler: Symbol nicht gefunden
+    private ManageRoomUseCase manageRoomUseCase;
+            ^
+  Symbol: Klasse ManageRoomUseCase
+  Ort: Klasse RoomControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:45: Fehler: Symbol nicht gefunden
+    private RoomPersistencePort roomPersistencePort;
+            ^
+  Symbol: Klasse RoomPersistencePort
+  Ort: Klasse RoomControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:48: Fehler: Symbol nicht gefunden
+    private RoomWebMapper roomWebMapper;
+            ^
+  Symbol: Klasse RoomWebMapper
+  Ort: Klasse RoomControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.adapter.in.web.mapper.ConferenceWebMapper;
+                                                      ^
+  Symbol: Klasse ConferenceWebMapper
+  Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.ConferenceDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:7: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:42: Fehler: Symbol nicht gefunden
+        private CreateConferenceUseCase createConferenceUseCase;
+                ^
+  Symbol: Klasse CreateConferenceUseCase
+  Ort: Klasse ConferenceControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:45: Fehler: Symbol nicht gefunden
+        private ConferencePersistencePort conferencePersistencePort;
+                ^
+  Symbol: Klasse ConferencePersistencePort
+  Ort: Klasse ConferenceControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:48: Fehler: Symbol nicht gefunden
+        private ConferenceWebMapper conferenceWebMapper;
+                ^
+  Symbol: Klasse ConferenceWebMapper
+  Ort: Klasse ConferenceControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.adapter.in.web.mapper.TalkWebMapper;
+                                                      ^
+  Symbol: Klasse TalkWebMapper
+  Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateTalkRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:7: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDetailDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:8: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                         ^
+  Symbol: Klasse Talk
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:10: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:11: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.DeleteTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:12: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.GiveFeedbackUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:13: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:14: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.UpdateTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:15: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.UploadSlidesUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:16: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.VoteForTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:17: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.TalkPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:50: Fehler: Symbol nicht gefunden
+        private CreateTalkUseCase createTalkUseCase;
+                ^
+  Symbol: Klasse CreateTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:52: Fehler: Symbol nicht gefunden
+        private UpdateTalkUseCase updateTalkUseCase;
+                ^
+  Symbol: Klasse UpdateTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:54: Fehler: Symbol nicht gefunden
+        private DeleteTalkUseCase deleteTalkUseCase;
+                ^
+  Symbol: Klasse DeleteTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:56: Fehler: Symbol nicht gefunden
+        private ScheduleTalkUseCase scheduleTalkUseCase;
+                ^
+  Symbol: Klasse ScheduleTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:58: Fehler: Symbol nicht gefunden
+        private VoteForTalkUseCase voteForTalkUseCase;
+                ^
+  Symbol: Klasse VoteForTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:60: Fehler: Symbol nicht gefunden
+        private UploadSlidesUseCase uploadSlidesUseCase;
+                ^
+  Symbol: Klasse UploadSlidesUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:62: Fehler: Symbol nicht gefunden
+        private GiveFeedbackUseCase giveFeedbackUseCase;
+                ^
+  Symbol: Klasse GiveFeedbackUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:64: Fehler: Symbol nicht gefunden
+        private TalkPersistencePort talkPersistencePort;
+                ^
+  Symbol: Klasse TalkPersistencePort
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:66: Fehler: Symbol nicht gefunden
+        private TalkWebMapper talkWebMapper;
+                ^
+  Symbol: Klasse TalkWebMapper
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.ConferenceDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:5: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:17: Fehler: Symbol nicht gefunden
+    private final ConferenceWebMapper mapper = Mappers.getMapper(ConferenceWebMapper.class);
+                  ^
+  Symbol: Klasse ConferenceWebMapper
+  Ort: Klasse ConferenceWebMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.RoomDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                         ^
+  Symbol: Klasse Room
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:14: Fehler: Symbol nicht gefunden
+    private final RoomWebMapper mapper = Mappers.getMapper(RoomWebMapper.class);
+                  ^
+  Symbol: Klasse RoomWebMapper
+  Ort: Klasse RoomWebMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateTalkRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.ScheduleTalkRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDetailDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:7: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                         ^
+  Symbol: Klasse Talk
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:20: Fehler: Symbol nicht gefunden
+    private final TalkWebMapper mapper = Mappers.getMapper(TalkWebMapper.class);
+                  ^
+  Symbol: Klasse TalkWebMapper
+  Ort: Klasse TalkWebMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.repository ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.out.persistence.repository.ConferenceRepository;
+                                                                   ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:37: Fehler: Symbol nicht gefunden
+    private ConferenceRepository conferenceRepository;
+            ^
+  Symbol: Klasse ConferenceRepository
+  Ort: Klasse ConferenceControllerIntegrationTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:3: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                         ^
+  Symbol: Klasse Room
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.RoomPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:19: Fehler: Symbol nicht gefunden
+    private RoomPersistencePort persistencePort;
+            ^
+  Symbol: Klasse RoomPersistencePort
+  Ort: Klasse RoomServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:20: Fehler: Symbol nicht gefunden
+    private RoomService service;
+            ^
+  Symbol: Klasse RoomService
+  Ort: Klasse RoomServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:3: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                         ^
+  Symbol: Klasse Talk
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:7: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.FeedbackPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.TalkPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:27: Fehler: Symbol nicht gefunden
+    private TalkPersistencePort talkPort;
+            ^
+  Symbol: Klasse TalkPersistencePort
+  Ort: Klasse TalkServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:28: Fehler: Symbol nicht gefunden
+    private ConferencePersistencePort conferencePort;
+            ^
+  Symbol: Klasse ConferencePersistencePort
+  Ort: Klasse TalkServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:29: Fehler: Symbol nicht gefunden
+    private FeedbackPersistencePort feedbackPort;
+            ^
+  Symbol: Klasse FeedbackPersistencePort
+  Ort: Klasse TalkServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:30: Fehler: Symbol nicht gefunden
+    private TalkService service;
+            ^
+  Symbol: Klasse TalkService
+  Ort: Klasse TalkServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:3: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:20: Fehler: Symbol nicht gefunden
+    private ConferencePersistencePort persistencePort;
+            ^
+  Symbol: Klasse ConferencePersistencePort
+  Ort: Klasse ConferenceServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:21: Fehler: Symbol nicht gefunden
+    private ConferenceService service;
+            ^
+  Symbol: Klasse ConferenceService
+  Ort: Klasse ConferenceServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:31: Fehler: Symbol nicht gefunden
+@WebMvcTest(RoomController.class)
+            ^
+  Symbol: Klasse RoomController
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:31: Fehler: Symbol nicht gefunden
+@WebMvcTest(ConferenceController.class)
+            ^
+  Symbol: Klasse ConferenceController
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:39: Fehler: Symbol nicht gefunden
+@WebMvcTest(TalkController.class)
+            ^
+  Symbol: Klasse TalkController
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:14: Fehler: Symbol nicht gefunden
+    private final RoomMapper mapper = Mappers.getMapper(RoomMapper.class);
+                                                        ^
+  Symbol: Klasse RoomMapper
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:20: Fehler: Symbol nicht gefunden
+        Room room = new Room(id, "Auditorium A", 300);
+        ^
+  Symbol: Klasse Room
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:20: Fehler: Symbol nicht gefunden
+        Room room = new Room(id, "Auditorium A", 300);
+                        ^
+  Symbol: Klasse Room
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:23: Fehler: Symbol nicht gefunden
+        RoomJpaEntity entity = mapper.toEntity(room);
+        ^
+  Symbol: Klasse RoomJpaEntity
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:36: Fehler: Symbol nicht gefunden
+        RoomJpaEntity entity = new RoomJpaEntity(id, "Workshop Room 1", 25);
+        ^
+  Symbol: Klasse RoomJpaEntity
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:36: Fehler: Symbol nicht gefunden
+        RoomJpaEntity entity = new RoomJpaEntity(id, "Workshop Room 1", 25);
+                                   ^
+  Symbol: Klasse RoomJpaEntity
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:39: Fehler: Symbol nicht gefunden
+        Room room = mapper.toDomain(entity);
+        ^
+  Symbol: Klasse Room
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:41: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+    @MockBean
+     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:44: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+    @MockBean
+     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:47: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+    @MockBean
+     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:41: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:44: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:47: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:49: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:51: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:53: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:55: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:57: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:59: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:61: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:63: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:65: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+100 Fehler
+15 Warnungen
+
+> Task :compileTestJava FAILED
+[Incubating] Problems report is available at: file:///Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler output below.
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:31: Fehler: Symbol nicht gefunden
+  @WebMvcTest(RoomController.class)
+              ^
+    Symbol: Klasse RoomController
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:31: Fehler: Symbol nicht gefunden
+  @WebMvcTest(ConferenceController.class)
+              ^
+    Symbol: Klasse ConferenceController
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:39: Fehler: Symbol nicht gefunden
+  @WebMvcTest(TalkController.class)
+              ^
+    Symbol: Klasse TalkController
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:41: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+      @MockBean
+       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:44: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+      @MockBean
+       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:47: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+      @MockBean
+       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:41: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:44: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:47: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:49: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:51: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:53: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:55: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:57: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:59: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:61: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:63: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:65: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.RoomJpaEntity;
+                                                                 ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.TalkJpaEntity;
+                                                                 ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.ConferenceJpaEntity;
+                                                                 ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateRoomRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.RoomDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.ManageRoomUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.RoomPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.ConferenceDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateTalkRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:7: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDetailDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:10: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:11: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.DeleteTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:12: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.GiveFeedbackUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:13: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:14: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.UpdateTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:15: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.UploadSlidesUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:16: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.VoteForTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:17: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.TalkPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.ConferenceDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.RoomDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateTalkRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.ScheduleTalkRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDetailDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.repository ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.out.persistence.repository.ConferenceRepository;
+                                                                     ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.RoomPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:7: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.FeedbackPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.TalkPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                           ^
+    Symbol: Klasse Room
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:14: Fehler: Symbol nicht gefunden
+      private final RoomMapper mapper = Mappers.getMapper(RoomMapper.class);
+                    ^
+    Symbol: Klasse RoomMapper
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                           ^
+    Symbol: Klasse Talk
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:5: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.TalkStatus;
+                                                           ^
+    Symbol: Klasse TalkStatus
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:17: Fehler: Symbol nicht gefunden
+      private final TalkMapper mapper = Mappers.getMapper(TalkMapper.class);
+                    ^
+    Symbol: Klasse TalkMapper
+    Ort: Klasse TalkMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:15: Fehler: Symbol nicht gefunden
+      private final ConferenceMapper mapper = Mappers.getMapper(ConferenceMapper.class);
+                    ^
+    Symbol: Klasse ConferenceMapper
+    Ort: Klasse ConferenceMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.adapter.in.web.mapper.RoomWebMapper;
+                                                        ^
+    Symbol: Klasse RoomWebMapper
+    Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:7: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                           ^
+    Symbol: Klasse Room
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:42: Fehler: Symbol nicht gefunden
+      private ManageRoomUseCase manageRoomUseCase;
+              ^
+    Symbol: Klasse ManageRoomUseCase
+    Ort: Klasse RoomControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:45: Fehler: Symbol nicht gefunden
+      private RoomPersistencePort roomPersistencePort;
+              ^
+    Symbol: Klasse RoomPersistencePort
+    Ort: Klasse RoomControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:48: Fehler: Symbol nicht gefunden
+      private RoomWebMapper roomWebMapper;
+              ^
+    Symbol: Klasse RoomWebMapper
+    Ort: Klasse RoomControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.adapter.in.web.mapper.ConferenceWebMapper;
+                                                        ^
+    Symbol: Klasse ConferenceWebMapper
+    Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:7: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:42: Fehler: Symbol nicht gefunden
+          private CreateConferenceUseCase createConferenceUseCase;
+                  ^
+    Symbol: Klasse CreateConferenceUseCase
+    Ort: Klasse ConferenceControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:45: Fehler: Symbol nicht gefunden
+          private ConferencePersistencePort conferencePersistencePort;
+                  ^
+    Symbol: Klasse ConferencePersistencePort
+    Ort: Klasse ConferenceControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:48: Fehler: Symbol nicht gefunden
+          private ConferenceWebMapper conferenceWebMapper;
+                  ^
+    Symbol: Klasse ConferenceWebMapper
+    Ort: Klasse ConferenceControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.adapter.in.web.mapper.TalkWebMapper;
+                                                        ^
+    Symbol: Klasse TalkWebMapper
+    Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:8: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                           ^
+    Symbol: Klasse Talk
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:50: Fehler: Symbol nicht gefunden
+          private CreateTalkUseCase createTalkUseCase;
+                  ^
+    Symbol: Klasse CreateTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:52: Fehler: Symbol nicht gefunden
+          private UpdateTalkUseCase updateTalkUseCase;
+                  ^
+    Symbol: Klasse UpdateTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:54: Fehler: Symbol nicht gefunden
+          private DeleteTalkUseCase deleteTalkUseCase;
+                  ^
+    Symbol: Klasse DeleteTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:56: Fehler: Symbol nicht gefunden
+          private ScheduleTalkUseCase scheduleTalkUseCase;
+                  ^
+    Symbol: Klasse ScheduleTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:58: Fehler: Symbol nicht gefunden
+          private VoteForTalkUseCase voteForTalkUseCase;
+                  ^
+    Symbol: Klasse VoteForTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:60: Fehler: Symbol nicht gefunden
+          private UploadSlidesUseCase uploadSlidesUseCase;
+                  ^
+    Symbol: Klasse UploadSlidesUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:62: Fehler: Symbol nicht gefunden
+          private GiveFeedbackUseCase giveFeedbackUseCase;
+                  ^
+    Symbol: Klasse GiveFeedbackUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:64: Fehler: Symbol nicht gefunden
+          private TalkPersistencePort talkPersistencePort;
+                  ^
+    Symbol: Klasse TalkPersistencePort
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:66: Fehler: Symbol nicht gefunden
+          private TalkWebMapper talkWebMapper;
+                  ^
+    Symbol: Klasse TalkWebMapper
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:5: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:17: Fehler: Symbol nicht gefunden
+      private final ConferenceWebMapper mapper = Mappers.getMapper(ConferenceWebMapper.class);
+                    ^
+    Symbol: Klasse ConferenceWebMapper
+    Ort: Klasse ConferenceWebMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                           ^
+    Symbol: Klasse Room
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:14: Fehler: Symbol nicht gefunden
+      private final RoomWebMapper mapper = Mappers.getMapper(RoomWebMapper.class);
+                    ^
+    Symbol: Klasse RoomWebMapper
+    Ort: Klasse RoomWebMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:7: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                           ^
+    Symbol: Klasse Talk
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:20: Fehler: Symbol nicht gefunden
+      private final TalkWebMapper mapper = Mappers.getMapper(TalkWebMapper.class);
+                    ^
+    Symbol: Klasse TalkWebMapper
+    Ort: Klasse TalkWebMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:37: Fehler: Symbol nicht gefunden
+      private ConferenceRepository conferenceRepository;
+              ^
+    Symbol: Klasse ConferenceRepository
+    Ort: Klasse ConferenceControllerIntegrationTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:3: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                           ^
+    Symbol: Klasse Room
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:19: Fehler: Symbol nicht gefunden
+      private RoomPersistencePort persistencePort;
+              ^
+    Symbol: Klasse RoomPersistencePort
+    Ort: Klasse RoomServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:20: Fehler: Symbol nicht gefunden
+      private RoomService service;
+              ^
+    Symbol: Klasse RoomService
+    Ort: Klasse RoomServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:3: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                           ^
+    Symbol: Klasse Talk
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:27: Fehler: Symbol nicht gefunden
+      private TalkPersistencePort talkPort;
+              ^
+    Symbol: Klasse TalkPersistencePort
+    Ort: Klasse TalkServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:28: Fehler: Symbol nicht gefunden
+      private ConferencePersistencePort conferencePort;
+              ^
+    Symbol: Klasse ConferencePersistencePort
+    Ort: Klasse TalkServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:29: Fehler: Symbol nicht gefunden
+      private FeedbackPersistencePort feedbackPort;
+              ^
+    Symbol: Klasse FeedbackPersistencePort
+    Ort: Klasse TalkServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:30: Fehler: Symbol nicht gefunden
+      private TalkService service;
+              ^
+    Symbol: Klasse TalkService
+    Ort: Klasse TalkServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:3: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:20: Fehler: Symbol nicht gefunden
+      private ConferencePersistencePort persistencePort;
+              ^
+    Symbol: Klasse ConferencePersistencePort
+    Ort: Klasse ConferenceServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:21: Fehler: Symbol nicht gefunden
+      private ConferenceService service;
+              ^
+    Symbol: Klasse ConferenceService
+    Ort: Klasse ConferenceServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:14: Fehler: Symbol nicht gefunden
+      private final RoomMapper mapper = Mappers.getMapper(RoomMapper.class);
+                                                          ^
+    Symbol: Klasse RoomMapper
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:20: Fehler: Symbol nicht gefunden
+          Room room = new Room(id, "Auditorium A", 300);
+          ^
+    Symbol: Klasse Room
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:20: Fehler: Symbol nicht gefunden
+          Room room = new Room(id, "Auditorium A", 300);
+                          ^
+    Symbol: Klasse Room
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:23: Fehler: Symbol nicht gefunden
+          RoomJpaEntity entity = mapper.toEntity(room);
+          ^
+    Symbol: Klasse RoomJpaEntity
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:36: Fehler: Symbol nicht gefunden
+          RoomJpaEntity entity = new RoomJpaEntity(id, "Workshop Room 1", 25);
+          ^
+    Symbol: Klasse RoomJpaEntity
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:36: Fehler: Symbol nicht gefunden
+          RoomJpaEntity entity = new RoomJpaEntity(id, "Workshop Room 1", 25);
+                                     ^
+    Symbol: Klasse RoomJpaEntity
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:39: Fehler: Symbol nicht gefunden
+          Room room = mapper.toDomain(entity);
+          ^
+    Symbol: Klasse Room
+    Ort: Klasse RoomMapperTest
+  100 Fehler
+  15 Warnungen
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 8s
+4 actionable tasks: 1 executed, 3 up-to-date
+Watched directory hierarchies: [/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main]

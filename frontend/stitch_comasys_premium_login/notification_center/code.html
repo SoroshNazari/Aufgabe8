@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Center - CoMaSys</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .unread-bg {
+            background-color: rgba(47, 117, 228, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen text-[#111417] dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dcdfe5] dark:border-gray-700 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z"></path></svg>
+</div>
+<h2 class="text-[#111417] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">CoMaSys</h2>
+</div>
+<div class="flex items-center gap-9">
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Conferences</a>
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Schedule</a>
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Papers</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full border border-gray-200 dark:border-gray-700">
+<div class="text-[#647187] flex bg-[#f0f2f4] dark:bg-gray-800 items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-[#f0f2f4] dark:bg-gray-800 text-[#111417] dark:text-white focus:ring-0 h-full placeholder:text-[#647187] px-4 rounded-r-xl text-sm font-normal" placeholder="Search notifications" value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-[#f0f2f4] dark:bg-gray-800 text-[#111417] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-primary/10 text-primary relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-red-500"></span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuATsFA8gqSskjuRQDkNHzAHl6TiOVxkdR9vTsgh-zeYcOuREEXen3UIvWjy9CiFexRfyvflKhfClSMMKtIjpWj0EEYeWXvCBdjLEOPDLq6dkIlKF2zedutnHLL1m5j8KxW8MobGgayz5hmTw1PQ4zxdHXUvAH3GixFij8AVmhSl3v9Z2_hjLxkT8BQt2xu9MuLUf_T6BR0SWyvUHg0DQCVPQA7wM20vKm29NBOGweCuyiCFM0stKdGOm584zMnB0rKgc7QWdrDIIvY");'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col w-full max-w-[960px] px-6">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 mb-2">
+<a class="text-[#647187] dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">Home</a>
+<span class="text-[#647187] dark:text-gray-400 text-sm font-medium">/</span>
+<span class="text-[#111417] dark:text-white text-sm font-medium">Notification Center</span>
+</div>
+<!-- PageHeading -->
+<div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<h1 class="text-[#111417] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Notification Center</h1>
+<p class="text-[#647187] dark:text-gray-400 text-base">Stay updated with the latest activity from your conferences.</p>
+</div>
+<button class="flex min-w-[120px] items-center justify-center rounded-xl h-11 px-5 bg-[#f0f2f4] dark:bg-gray-800 text-[#111417] dark:text-white text-sm font-bold border border-transparent hover:border-gray-300 transition-all">
+<span class="material-symbols-outlined mr-2 text-lg">done_all</span>
+<span class="truncate">Mark all as read</span>
+</button>
+</div>
+<!-- Tabs -->
+<div class="mb-4">
+<div class="flex border-b border-[#dcdfe5] dark:border-gray-700 gap-8">
+<a class="flex items-center justify-center border-b-[3px] border-primary text-primary pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">All Notifications</p>
+<span class="ml-2 bg-primary/10 text-primary text-xs px-2 py-0.5 rounded-full">12</span>
+</a>
+<a class="flex items-center justify-center border-b-[3px] border-transparent text-[#647187] dark:text-gray-400 pb-3 pt-2 hover:text-primary transition-colors" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">Unread</p>
+<span class="ml-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs px-2 py-0.5 rounded-full">4</span>
+</a>
+<a class="flex items-center justify-center border-b-[3px] border-transparent text-[#647187] dark:text-gray-400 pb-3 pt-2 hover:text-primary transition-colors" href="#">
+<p class="text-sm font-bold tracking-[0.015em]">Important</p>
+</a>
+</div>
+</div>
+<!-- Notification List -->
+<div class="flex flex-col gap-1 bg-white dark:bg-gray-900 rounded-xl border border-[#dcdfe5] dark:border-gray-700 overflow-hidden">
+<!-- Unread Notification: Talk Approved -->
+<div class="group flex items-start gap-4 px-6 py-5 unread-bg dark:bg-primary/5 hover:bg-primary/10 dark:hover:bg-primary/10 transition-colors border-b border-gray-100 dark:border-gray-800 relative">
+<div class="absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-primary rounded-full"></div>
+<div class="text-green-600 flex items-center justify-center rounded-lg bg-green-50 dark:bg-green-900/20 shrink-0 size-12 border border-green-100 dark:border-green-800">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111417] dark:text-white text-base font-bold leading-tight">Talk Approved: AI in Healthcare</h3>
+<span class="text-[#647187] dark:text-gray-400 text-xs font-medium">15m ago</span>
+</div>
+<p class="text-[#647187] dark:text-gray-300 text-sm font-normal leading-relaxed max-w-[600px]">Your submission for the AI in Healthcare track has been officially approved. You can now start uploading your presentation materials.</p>
+<div class="flex gap-4 mt-2">
+<button class="text-primary text-xs font-bold hover:underline">View Details</button>
+<button class="text-[#647187] dark:text-gray-400 text-xs font-bold hover:underline">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Unread Notification: Schedule Change -->
+<div class="group flex items-start gap-4 px-6 py-5 unread-bg dark:bg-primary/5 hover:bg-primary/10 dark:hover:bg-primary/10 transition-colors border-b border-gray-100 dark:border-gray-800 relative">
+<div class="absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-primary rounded-full"></div>
+<div class="text-amber-600 flex items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-900/20 shrink-0 size-12 border border-amber-100 dark:border-amber-800">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111417] dark:text-white text-base font-bold leading-tight">Room Change: Track B shifted to Hall 4</h3>
+<span class="text-[#647187] dark:text-gray-400 text-xs font-medium">45m ago</span>
+</div>
+<p class="text-[#647187] dark:text-gray-300 text-sm font-normal leading-relaxed max-w-[600px]">Due to technical issues, all afternoon sessions for Track B have been moved from Hall 2 to Hall 4. Times remain unchanged.</p>
+</div>
+</div>
+<!-- Read Notification: Paper Review -->
+<div class="group flex items-start gap-4 px-6 py-5 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors border-b border-gray-100 dark:border-gray-800">
+<div class="text-blue-600 flex items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-900/20 shrink-0 size-12 border border-blue-100 dark:border-blue-800">
+<span class="material-symbols-outlined">rate_review</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111417] dark:text-white text-base font-semibold leading-tight">New Review Received</h3>
+<span class="text-[#647187] dark:text-gray-400 text-xs font-medium">3h ago</span>
+</div>
+<p class="text-[#647187] dark:text-gray-300 text-sm font-normal leading-relaxed max-w-[600px]">The second review for your paper "Neural Networks in Bio-informatics" is now available for your feedback.</p>
+</div>
+</div>
+<!-- Read Notification: System Update -->
+<div class="group flex items-start gap-4 px-6 py-5 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors border-b border-gray-100 dark:border-gray-800">
+<div class="text-purple-600 flex items-center justify-center rounded-lg bg-purple-50 dark:bg-purple-900/20 shrink-0 size-12 border border-purple-100 dark:border-purple-800">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111417] dark:text-white text-base font-semibold leading-tight">CoMaSys maintenance scheduled</h3>
+<span class="text-[#647187] dark:text-gray-400 text-xs font-medium">Yesterday</span>
+</div>
+<p class="text-[#647187] dark:text-gray-300 text-sm font-normal leading-relaxed max-w-[600px]">The system will be down for scheduled maintenance on Sunday from 2 AM to 4 AM UTC. Please save your work accordingly.</p>
+</div>
+</div>
+<!-- Read Notification: Speaker Registration -->
+<div class="group flex items-start gap-4 px-6 py-5 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors border-b border-gray-100 dark:border-gray-800">
+<div class="text-teal-600 flex items-center justify-center rounded-lg bg-teal-50 dark:bg-teal-900/20 shrink-0 size-12 border border-teal-100 dark:border-teal-800">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111417] dark:text-white text-base font-semibold leading-tight">Registration Confirmed</h3>
+<span class="text-[#647187] dark:text-gray-400 text-xs font-medium">2 days ago</span>
+</div>
+<p class="text-[#647187] dark:text-gray-300 text-sm font-normal leading-relaxed max-w-[600px]">Your registration for the International Conference on Applied Robotics has been successfully processed. See you in Zurich!</p>
+</div>
+</div>
+</div>
+<!-- Footer Controls -->
+<div class="mt-8 flex justify-center">
+<button class="text-primary text-sm font-bold flex items-center gap-2 hover:bg-primary/5 px-4 py-2 rounded-lg transition-all">
+                            Load older notifications
+                            <span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

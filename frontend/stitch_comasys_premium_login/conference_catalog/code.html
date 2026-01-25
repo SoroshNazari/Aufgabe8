@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conference Catalog - CoMaSys</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen">
+<!-- Header & Navigation -->
+<header class="sticky top-0 z-50 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800">
+<div class="max-w-[1200px] mx-auto px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">event_seat</span>
+</div>
+<h1 class="text-[#111417] dark:text-white text-xl font-bold leading-tight tracking-tight">CoMaSys</h1>
+</div>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary text-sm font-semibold border-b-2 border-primary pb-1" href="#">Conferences</a>
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors" href="#">Venues</a>
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors" href="#">Schedule</a>
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors" href="#">Attendees</a>
+</nav>
+<div class="bg-gray-200 rounded-full size-10 border-2 border-white dark:border-gray-700 bg-cover bg-center" data-alt="User profile avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDoIPbMu8WuxHIrq9ubyQ6lvjqpZ-GjYaKU7u4rbophvukOT495T1LZRN_cEsw8e-vXvq67VoTEkWQHo9KBX-QlbbwOD_bUJnaHd7YHF3jUhDTFNewOQixBMAC4W1nkui_Ocv49wKlxGaXieToD3gJmWCMl2Y1OSBji7nwqbZJ_iYlCB7ONN7TKkyhmIPM964A1dIKspxhbWPAcnrdT9xhj4U7faPTAHAaywgMAeRpYOQzyFu4nP2qQBcl2D_rVaqlqX23NhhkQjBI");'>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-6 py-8">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 mb-2 text-sm">
+<a class="text-gray-500 dark:text-gray-400 font-medium hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-xs text-gray-400">chevron_right</span>
+<span class="text-gray-900 dark:text-white font-semibold">Conferences</span>
+</div>
+<!-- Page Heading & Toolbar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+<p class="text-gray-900 dark:text-white text-4xl font-black tracking-tight">Conferences</p>
+<div class="flex flex-wrap items-center gap-4">
+<!-- Search Bar -->
+<div class="w-full lg:w-[400px]">
+<div class="relative flex items-center h-11 w-full">
+<span class="material-symbols-outlined absolute left-4 text-gray-400 text-xl">search</span>
+<input class="w-full pl-11 pr-4 h-full rounded-xl border-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary shadow-sm text-sm" placeholder="Search conferences by name or location..."/>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white font-bold py-2.5 px-6 rounded-xl flex items-center gap-2 transition-all shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Create Conference</span>
+</button>
+</div>
+</div>
+<!-- Filter Pills -->
+<div class="flex gap-2 mb-8 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-5 py-2 bg-primary text-white text-sm font-semibold rounded-full shadow-sm">All</button>
+<button class="px-5 py-2 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-sm font-medium rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">Upcoming</button>
+<button class="px-5 py-2 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-sm font-medium rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">In Progress</button>
+<button class="px-5 py-2 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-sm font-medium rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">Past</button>
+</div>
+<!-- Conference Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100 dark:border-gray-700">
+<div class="h-32 bg-gradient-to-r from-blue-500 to-indigo-600 relative" data-alt="Blue and indigo linear gradient background">
+<div class="absolute -bottom-6 left-6">
+<div class="size-16 rounded-full border-4 border-white dark:border-gray-800 bg-white overflow-hidden bg-cover bg-center" data-alt="Tech conference logo design" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuApyTLDlrXriM53fVz2S9mgx9EMGcUE0bjN2pupZfFzpBWSlqwmZtQKJlvuZrTQhxcNJGJ9Iu2FMUTSzqP7WHfxWR7JQdefia3yjHjir_QSz-o3cJJ4zYz6j4Bimbx7gwUxZUlpBSyHHOH-H1n-67oerAkVpnJmHd2qDvpZd_c9C3DZ-JDhJtLtSrzVOwdw9T9EFh6m5S-v1a9iKLieMms4K7LmHUDwBYwH9DE614iufmZvbCGcCWTtQh6k7Nae-wPswNRm6njLMCc");'>
+</div>
+</div>
+<div class="absolute top-4 right-4">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">Upcoming</span>
+</div>
+</div>
+<div class="pt-10 px-6 pb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Global Tech Summit 2024</h3>
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-sm mb-4">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>Oct 12 - Oct 15, 2024</span>
+</div>
+<div class="flex items-center gap-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">record_voice_over</span>
+<span class="text-sm font-semibold">24 Talks</span>
+</div>
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">meeting_room</span>
+<span class="text-sm font-semibold">6 Rooms</span>
+</div>
+</div>
+</div>
+<!-- Admin Controls (shown on hover) -->
+<div class="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100 dark:border-gray-700">
+<div class="h-32 bg-gradient-to-r from-emerald-500 to-teal-600 relative" data-alt="Emerald and teal linear gradient background">
+<div class="absolute -bottom-6 left-6">
+<div class="size-16 rounded-full border-4 border-white dark:border-gray-800 bg-white overflow-hidden bg-cover bg-center" data-alt="Design conference creative logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBWVXKXJ-SNbKWNoYyzmnJ1iCxDFGHPtl1XrYjFbwR_h7GSheN6n1RGng5a3zn62gTpeIKMgDGPASjc8yDZYv0qIG75mFVrwjAZK6NiIb-LaCstrrS_1lgNLXB-_vIYV50GQPppBQU7JBYRfduFw70NbcmZxNQjEbPcl-pTD2CYGhWz_3l_zoptUAouqd8DdHnGKlPgqC3C9AIAXXPszCCkFw_koC_Gbvit3BWekNJVH2XHSyLKp76QUcR2QxjMdn0x8QGNzclXcPg");'>
+</div>
+</div>
+<div class="absolute top-4 right-4">
+<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider">In Progress</span>
+</div>
+</div>
+<div class="pt-10 px-6 pb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">UX Design Retreat</h3>
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-sm mb-4">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>Now - Sept 20, 2024</span>
+</div>
+<div class="flex items-center gap-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">record_voice_over</span>
+<span class="text-sm font-semibold">12 Talks</span>
+</div>
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">meeting_room</span>
+<span class="text-sm font-semibold">2 Rooms</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100 dark:border-gray-700">
+<div class="h-32 bg-gradient-to-r from-orange-400 to-pink-500 relative" data-alt="Orange and pink linear gradient background">
+<div class="absolute -bottom-6 left-6">
+<div class="size-16 rounded-full border-4 border-white dark:border-gray-800 bg-white overflow-hidden bg-cover bg-center" data-alt="Marketing summit logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBTk-RI40gTMx8zf0SjYduGKCEH3QDeuqrQ0x3mG-sNkTYnY0FTwteUxg7wZ36Yv6jdVWpp6GnNOiNt_OFnm1vAjVFvDIDXoPF95wpLLjYzHiz6FR3RonuqSN3UusR82kP_a_uVNyoMJMPXl02lwFBimbx2syq-1Nbxd-YK6zLnRDzM84luGi-yRhgyRlz-q7avXX11FsofBd6U55TThpNNfq-KzSMavgPni_dd_rPzAnfg0UlDtAUfIK5yhmUsZp_FHnkoPIjlLyU");'>
+</div>
+</div>
+<div class="absolute top-4 right-4">
+<span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-bold uppercase tracking-wider">Past</span>
+</div>
+</div>
+<div class="pt-10 px-6 pb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">AI &amp; Future Frontiers</h3>
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-sm mb-4">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>Aug 05 - Aug 08, 2024</span>
+</div>
+<div class="flex items-center gap-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">record_voice_over</span>
+<span class="text-sm font-semibold">45 Talks</span>
+</div>
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">meeting_room</span>
+<span class="text-sm font-semibold">12 Rooms</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100 dark:border-gray-700">
+<div class="h-32 bg-gradient-to-r from-violet-500 to-purple-600 relative" data-alt="Violet and purple linear gradient background">
+<div class="absolute -bottom-6 left-6">
+<div class="size-16 rounded-full border-4 border-white dark:border-gray-800 bg-white overflow-hidden bg-cover bg-center" data-alt="Science conference logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuApeiBLu76z3A5I55nND9MAKg7QAas2jjtNM79qcC1gZA8YVbg_7QqFR1sHtTOH3w0ONKMtOR82GrQtFroz3ceXCqgZDyIeVj5US38NQpMn2xXkAL9BA0-bmILI7lBvi3CS6tAj-2bkP7hQ8NzVewzDiDcJ6PA_MtqMJWNB_x7K62wbKIY6w7Z0fePRchkk7XF1P3YndQcYgJUOxaVGFXKI8jMQYPeVihDN4eSw6hZTCjJKf3O1MPfrTcvx4_MoYz01BLcF6n7ic0g");'>
+</div>
+</div>
+<div class="absolute top-4 right-4">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">Upcoming</span>
+</div>
+</div>
+<div class="pt-10 px-6 pb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Quantum Physics Expo</h3>
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-sm mb-4">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>Nov 20 - Nov 23, 2024</span>
+</div>
+<div class="flex items-center gap-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">record_voice_over</span>
+<span class="text-sm font-semibold">32 Talks</span>
+</div>
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">meeting_room</span>
+<span class="text-sm font-semibold">4 Rooms</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100 dark:border-gray-700">
+<div class="h-32 bg-gradient-to-r from-red-400 to-rose-500 relative" data-alt="Red and rose linear gradient background">
+<div class="absolute -bottom-6 left-6">
+<div class="size-16 rounded-full border-4 border-white dark:border-gray-800 bg-white overflow-hidden bg-cover bg-center" data-alt="Digital marketing event logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDZqDaEnTu3F_Gf4nQ3Xtv8it-UbXW0RnAQDyxsS9RfU7t7OdLETmWYDjq3500Jpa0hrMElkEWgezqAUOV5QF6ryPPcOjxG8Hq4DrAp_LkhRXW0oUdIL5GKIJcW-lR1skSlDcb_e7hZ4mdSZJHgwvxVzmNSH4kWZUmN0PmVIRLWkY8VYXdNCIP12KTNvQO4dTLxL8pP8QQ-F_oikbVvaJoBb5yzIUpny6PaA-gWi54cpBl3sdz6IGCO7hJBjHpksqHn1SgJ5OlSIJA");'>
+</div>
+</div>
+<div class="absolute top-4 right-4">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">Upcoming</span>
+</div>
+</div>
+<div class="pt-10 px-6 pb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Marketing Masters 2025</h3>
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-sm mb-4">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>Jan 15 - Jan 18, 2025</span>
+</div>
+<div class="flex items-center gap-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">record_voice_over</span>
+<span class="text-sm font-semibold">18 Talks</span>
+</div>
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">meeting_room</span>
+<span class="text-sm font-semibold">3 Rooms</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover border border-gray-100 dark:border-gray-700">
+<div class="h-32 bg-gradient-to-r from-sky-400 to-blue-500 relative" data-alt="Sky blue and blue linear gradient background">
+<div class="absolute -bottom-6 left-6">
+<div class="size-16 rounded-full border-4 border-white dark:border-gray-800 bg-white overflow-hidden bg-cover bg-center" data-alt="Cloud computing summit logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKoKutvg_ltcKo_tLBFI3YL9tz_ggd9e8p2EtAvGEwpWJZd_QA0ZBTI5YNOvApwk8gxtyARZ-Y8ajh3rnqk9SgbHAFxwLVX9e4vbrCoSth3ite9Kn_Qp5O4sYUcg06POPTRrUJPjCS9PQoXT5qgGKmGJia_SK5Jh6_PvVA1xVzb72TMTLUbjOOe6oAlUHsgbfyltpAE8anGglqURtEXbtK4mQCohq5N7xZCfz1nkzPBkBnsnWC7ywwQGpyJgTI4PRwqPq9nGGKUtY");'>
+</div>
+</div>
+<div class="absolute top-4 right-4">
+<span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-bold uppercase tracking-wider">Past</span>
+</div>
+</div>
+<div class="pt-10 px-6 pb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">Cloud Native Summit</h3>
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-sm mb-4">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span>May 02 - May 05, 2024</span>
+</div>
+<div class="flex items-center gap-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">record_voice_over</span>
+<span class="text-sm font-semibold">52 Talks</span>
+</div>
+<div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-primary text-xl">meeting_room</span>
+<span class="text-sm font-semibold">15 Rooms</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="size-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex items-center justify-center gap-4">
+<button class="size-10 rounded-lg flex items-center justify-center bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="size-10 rounded-lg bg-primary text-white font-bold shadow-md shadow-primary/20">1</button>
+<button class="size-10 rounded-lg bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">2</button>
+<button class="size-10 rounded-lg bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">3</button>
+<span class="text-gray-400 px-2">...</span>
+<button class="size-10 rounded-lg bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">12</button>
+</div>
+<button class="size-10 rounded-lg flex items-center justify-center bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+<footer class="mt-20 py-10 bg-white dark:bg-background-dark border-t border-gray-100 dark:border-gray-800">
+<div class="max-w-[1200px] mx-auto px-6 text-center">
+<p class="text-gray-500 dark:text-gray-400 text-sm">© 2024 CoMaSys - Conference Management System. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

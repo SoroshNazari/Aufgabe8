@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CoMaSys - Dashboard Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2f75e4",
+                "background-light": "#f6f7f8",
+                "background-dark": "#111721",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111417] dark:text-white transition-colors duration-300">
+<!-- Sticky Top Navigation -->
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-background-dark border-b border-[#e5e7eb] dark:border-gray-800">
+<div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+<!-- Logo & Brand -->
+<div class="flex items-center gap-3 shrink-0">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">account_tree</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">CoMaSys</h1>
+</div>
+<!-- Main Navigation Tabs -->
+<nav class="hidden lg:flex items-center gap-1">
+<a class="px-4 py-2 text-primary font-semibold text-sm rounded-lg bg-primary/10" href="#">Dashboard</a>
+<a class="px-4 py-2 text-gray-600 dark:text-gray-400 font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">Conferences</a>
+<a class="px-4 py-2 text-gray-600 dark:text-gray-400 font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">Talks</a>
+<a class="px-4 py-2 text-gray-600 dark:text-gray-400 font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">Rooms</a>
+<a class="px-4 py-2 text-gray-600 dark:text-gray-400 font-medium text-sm hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">Profile</a>
+</nav>
+<!-- Search & User Actions -->
+<div class="flex items-center gap-4 flex-1 justify-end">
+<div class="relative max-w-xs w-full hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">search</span>
+<input class="w-full bg-gray-100 dark:bg-gray-800 border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/50" placeholder="Search events..." type="text"/>
+</div>
+<button class="relative p-2 bg-gray-100 dark:bg-gray-800 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-gray-800"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-gray-200 dark:border-gray-800">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none">Alex Morgan</p>
+<p class="text-[10px] font-bold text-primary uppercase tracking-wider mt-1 bg-primary/10 px-1.5 py-0.5 rounded inline-block">Administrator</p>
+</div>
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-primary/20" data-alt="User profile avatar of Alex Morgan" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0ogtu6e_CrdMEojkCWAs5lqbEs4GhITWAVY7uyA_LEsCCop3wtdZLN8gYafbjCymXterHyafN9wElb5z3_uceBxE9jNr00VarE51kPFr2osn7eDq_kkdickdN8InTybfnI2dTarNRNiK-Bccuwqqc3-xt-IdWOz6WP-rada-pz6OyYQNMD2pB3IlXF8ixzljp-AIDbk0urefjrVf_0pmrZTT-v_qRmLR-UxLEuRLnqzbx70q_ulv4E-TArebhGI6XmkE4S1Xrtjw')"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto p-6 space-y-6">
+<!-- Row 1: Quick Stat Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-xl">
+<span class="material-symbols-outlined text-2xl">event</span>
+</div>
+<span class="flex items-center text-emerald-600 text-sm font-bold bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs mr-1">trending_up</span>+12%
+                    </span>
+</div>
+<div>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Conferences</p>
+<h3 class="text-3xl font-bold mt-1 tracking-tight">24</h3>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-purple-50 dark:bg-purple-900/20 text-purple-600 rounded-xl">
+<span class="material-symbols-outlined text-2xl">mic</span>
+</div>
+<span class="flex items-center text-emerald-600 text-sm font-bold bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs mr-1">trending_up</span>+5%
+                    </span>
+</div>
+<div>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Live Talks</p>
+<h3 class="text-3xl font-bold mt-1 tracking-tight">142</h3>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-amber-50 dark:bg-amber-900/20 text-amber-600 rounded-xl">
+<span class="material-symbols-outlined text-2xl">meeting_room</span>
+</div>
+<span class="flex items-center text-red-600 text-sm font-bold bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs mr-1">trending_down</span>-2%
+                    </span>
+</div>
+<div>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Active Rooms</p>
+<h3 class="text-3xl font-bold mt-1 tracking-tight">18</h3>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 rounded-xl">
+<span class="material-symbols-outlined text-2xl">star</span>
+</div>
+<span class="flex items-center text-emerald-600 text-sm font-bold bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs mr-1">trending_up</span>+0.4%
+                    </span>
+</div>
+<div>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Avg. Rating</p>
+<h3 class="text-3xl font-bold mt-1 tracking-tight">4.8</h3>
+</div>
+</div>
+</div>
+<!-- Row 2: Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left 2/3: Upcoming Talks Timeline -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<div class="bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+<h2 class="text-lg font-bold">Upcoming Talks</h2>
+<button class="text-sm font-semibold text-primary">View Schedule</button>
+</div>
+<div class="p-6 space-y-0">
+<!-- Timeline Item 1 -->
+<div class="flex gap-4 relative pb-8">
+<div class="absolute left-3 top-8 bottom-0 w-px bg-gray-200 dark:bg-gray-800"></div>
+<div class="relative z-10 size-6 bg-emerald-500 rounded-full flex items-center justify-center ring-4 ring-white dark:ring-background-dark shrink-0">
+<span class="material-symbols-outlined text-white text-[14px]">play_arrow</span>
+</div>
+<div class="flex-1 border-l-4 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-900/10 p-4 rounded-r-xl">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mb-1 flex items-center gap-1">
+<span class="size-1.5 bg-emerald-600 rounded-full animate-pulse"></span> Live Now
+                                        </p>
+<h4 class="font-bold text-gray-900 dark:text-white">AI in Healthcare: Future Perspectives</h4>
+<p class="text-sm text-gray-500 mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span> 10:00 AM - 11:30 AM
+                                            <span class="material-symbols-outlined text-sm ml-2">location_on</span> Main Hall
+                                        </p>
+</div>
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-cover bg-center" data-alt="Speaker avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdYH4UkigySrNTrFo2n49B1BJgf9wPraD-nFr5P7iBZ9mvn0t1YOV6HEMI0BlYJOLMZNjnseYeeKokgpYPslkt6WFFGviCfZYm9il8hUW43jvHuOmBcd4wlzG4OuFu-mI48FzP2vY3Vf3YmHwAqsy_EZHMhy1VAFLIfDwh5fJ7Yi0Vpd8KRcxXKNXCvosAVSTxYTwuIqprCLVivx-3XJocOWNfCW74-eGTj29YoIAyOTDCOcTHXBgNimNfnkNPsML6z-906wd1xZc')"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="flex gap-4 relative pb-8">
+<div class="absolute left-3 top-8 bottom-0 w-px bg-gray-200 dark:bg-gray-800"></div>
+<div class="relative z-10 size-6 bg-primary rounded-full flex items-center justify-center ring-4 ring-white dark:ring-background-dark shrink-0">
+<span class="material-symbols-outlined text-white text-[14px]">calendar_today</span>
+</div>
+<div class="flex-1 border-l-4 border-primary bg-white dark:bg-gray-800/50 p-4 rounded-r-xl border border-gray-100 dark:border-gray-800 border-l-0 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-primary mb-1">Scheduled</p>
+<h4 class="font-bold text-gray-900 dark:text-white">The Evolution of Fintech in 2024</h4>
+<p class="text-sm text-gray-500 mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span> 01:00 PM - 02:30 PM
+                                            <span class="material-symbols-outlined text-sm ml-2">location_on</span> Room 204
+                                        </p>
+</div>
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-cover bg-center" data-alt="Speaker avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAw5i61L7A-X0FTR1bMyeSuIyUvQ2nd0hE_l0QJi5inPJoz_RRMYESXk_csI_fftUXgViPLQnGmR0BlWW0o444eevfr-b8IXAJJ8djny5FZyoCRji7-qtuBFysj_nLDMu2lhJa57w_E06FE5vuwgOq2ix-_jb1JwXOY0JUGnggLQhJXwvwfgS1aJQE6sxFNZl52PsJQLtFj8dSsCFXwpLBcl0Id0iMm4Z9sHgiBENJXuQ8a2BY9hPDl4AyWZsOEcniuJaJtpohOizw')"></div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="flex gap-4 relative">
+<div class="relative z-10 size-6 bg-primary rounded-full flex items-center justify-center ring-4 ring-white dark:ring-background-dark shrink-0">
+<span class="material-symbols-outlined text-white text-[14px]">calendar_today</span>
+</div>
+<div class="flex-1 border-l-4 border-primary bg-white dark:bg-gray-800/50 p-4 rounded-r-xl border border-gray-100 dark:border-gray-800 border-l-0 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-primary mb-1">Scheduled</p>
+<h4 class="font-bold text-gray-900 dark:text-white">Cybersecurity Best Practices for Organizations</h4>
+<p class="text-sm text-gray-500 mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span> 03:00 PM - 04:30 PM
+                                            <span class="material-symbols-outlined text-sm ml-2">location_on</span> Room 101
+                                        </p>
+</div>
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-cover bg-center" data-alt="Speaker avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIEoZcAF1YFe2DL6yo5LsTuImd89sxBcR8zEbsawuZ0wf2zFLNw4cXmikirM5OHn7TGa9_5m22BkRROS1durihyZ_5d2XM8ZSgrwh8ypA-tOsVC6_P0bMKvleFLP5gET-Sd5tGeWSl_TXpoNiHvrRSup5iPTpDG2hhPl4DK6VgbKYho0-zvbPG62YNGHVOverqaH-4_UfB7QVWxudwcQUM9xOMNe4yfc3myhQHK5xe2MHhZPL5uVb5Ga_xLjQ7HCFqshlsjE1EsTI')"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right 1/3: Sidebar -->
+<div class="space-y-6">
+<!-- Quick Actions Panel -->
+<div class="bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6">
+<h2 class="text-lg font-bold mb-4">Quick Actions</h2>
+<div class="grid grid-cols-1 gap-3">
+<button class="flex items-center gap-3 w-full bg-primary hover:bg-primary/90 text-white font-semibold py-2.5 px-4 rounded-xl transition-all shadow-md shadow-primary/20">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Create Conference</span>
+</button>
+<button class="flex items-center gap-3 w-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold py-2.5 px-4 rounded-xl transition-all">
+<span class="material-symbols-outlined">person_add</span>
+<span>Invite Speaker</span>
+</button>
+<button class="flex items-center gap-3 w-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold py-2.5 px-4 rounded-xl transition-all">
+<span class="material-symbols-outlined">ios_share</span>
+<span>Export Report</span>
+</button>
+</div>
+</div>
+<!-- Recent Activity Feed -->
+<div class="bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6">
+<h2 class="text-lg font-bold mb-4">Recent Activity</h2>
+<div class="space-y-6">
+<div class="flex gap-3">
+<div class="size-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">edit</span>
+</div>
+<div>
+<p class="text-sm text-gray-900 dark:text-white"><span class="font-bold">John Doe</span> updated Talk A in Main Hall</p>
+<p class="text-[11px] text-gray-500 mt-0.5">2 minutes ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="size-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+</div>
+<div>
+<p class="text-sm text-gray-900 dark:text-white"><span class="font-bold">Sarah Chen</span> approved a new session</p>
+<p class="text-[11px] text-gray-500 mt-0.5">15 minutes ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="size-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">mail</span>
+</div>
+<div>
+<p class="text-sm text-gray-900 dark:text-white"><span class="font-bold">System</span> sent reminder to 4 speakers</p>
+<p class="text-[11px] text-gray-500 mt-0.5">1 hour ago</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-primary transition-colors py-2 border border-dashed border-gray-200 dark:border-gray-800 rounded-lg">View All History</button>
+</div>
+</div>
+</div>
+<!-- Row 3: Analytics Line Chart -->
+<div class="bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-6">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+<div>
+<h2 class="text-lg font-bold">Conference Statistics</h2>
+<p class="text-sm text-gray-500 mt-1">Daily engagement and registration trends</p>
+</div>
+<div class="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-bold bg-white dark:bg-gray-700 rounded-md shadow-sm">30 Days</button>
+<button class="px-3 py-1 text-xs font-bold text-gray-500">90 Days</button>
+<button class="px-3 py-1 text-xs font-bold text-gray-500">Year</button>
+</div>
+</div>
+<!-- Chart Placeholder Area -->
+<div class="relative h-64 w-full bg-gray-50 dark:bg-gray-900/50 rounded-xl overflow-hidden group">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between p-4 opacity-50">
+<div class="w-full h-px bg-gray-200 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-200 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-200 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-200 dark:bg-gray-800"></div>
+</div>
+<!-- SVG Line Graph Mockup -->
+<svg class="absolute bottom-0 left-0 w-full h-full drop-shadow-xl" preserveaspectratio="none" viewbox="0 0 1000 250">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#2f75e4" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#2f75e4" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,200 Q100,150 200,180 T400,100 T600,140 T800,60 T1000,80 L1000,250 L0,250 Z" fill="url(#chartGradient)"></path>
+<path d="M0,200 Q100,150 200,180 T400,100 T600,140 T800,60 T1000,80" fill="none" stroke="#2f75e4" stroke-linecap="round" stroke-width="4"></path>
+<!-- Data points -->
+<circle class="cursor-pointer" cx="200" cy="180" fill="#2f75e4" r="6" stroke="white" stroke-width="2"></circle>
+<circle class="cursor-pointer" cx="400" cy="100" fill="#2f75e4" r="6" stroke="white" stroke-width="2"></circle>
+<circle class="cursor-pointer" cx="800" cy="60" fill="#2f75e4" r="6" stroke="white" stroke-width="2"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<div class="bg-gray-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-xl">
+                        Registration Peak: +42% on Oct 14
+                    </div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex justify-between mt-4 px-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+<span>Oct 01</span>
+<span>Oct 07</span>
+<span>Oct 14</span>
+<span>Oct 21</span>
+<span>Oct 30</span>
+</div>
+</div>
+</main>
+<!-- Footer Meta -->
+<footer class="max-w-[1440px] mx-auto p-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 text-xs border-t border-gray-200 dark:border-gray-800 mt-8">
+<p>© 2024 CoMaSys - Professional Conference Management System</p>
+<div class="flex items-center gap-4">
+<a class="hover:text-primary" href="#">Documentation</a>
+<a class="hover:text-primary" href="#">Support</a>
+<a class="hover:text-primary" href="#">API</a>
+</div>
+</footer>
+</body></html>

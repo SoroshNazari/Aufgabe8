@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Talk Detail View - CoMaSys</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111417] dark:text-white font-display">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-[#f0f2f4] dark:border-gray-800">
+<div class="max-w-[1280px] mx-auto flex items-center justify-between px-6 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z"></path></svg>
+</div>
+<h2 class="text-lg font-bold tracking-tight">CoMaSys</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Schedule</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Speakers</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Venues</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">My Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">search</span>
+<input class="bg-[#f0f2f4] dark:bg-gray-800 border-none rounded-xl pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search sessions..."/>
+</div>
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-primary/20" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUc3-o-7sSx94QuDhCCvow08dli07v4mddW0EiY-UuCfX5VOvJ_OV-DuH2enODknRxy_-UxzbCcPOO0q5InBhb445QDft5n-ZYqoI2q-M2S0mnFL5pv-DZCoBpL395xHM0kZFiZySbI2qytqchd2BZ-JWTUfVahHGniT2l_gNjFCJsvjIafqyKczGJ5KDEeEin9hAXr86BURpEizB6CqTAnfqTRmK4bdvO4GHTT7yvTEZhUc_Se6J9hgM8IWbxZ797EUrBIsSofe0");'></div>
+</div>
+</div>
+</header>
+<main class="w-full">
+<!-- Immersive Header -->
+<section class="w-full bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border-b border-gray-200 dark:border-gray-800">
+<div class="max-w-[1280px] mx-auto px-6 py-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-6">
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">Conference 2024</a>
+<span class="material-symbols-outlined text-sm text-gray-400">chevron_right</span>
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">Sessions</a>
+<span class="material-symbols-outlined text-sm text-gray-400">chevron_right</span>
+<span class="text-primary text-sm font-semibold">Talk Details</span>
+</nav>
+<h1 class="text-4xl font-extrabold tracking-tight mb-6 max-w-4xl">Architecting Scalable Microservices with Kubernetes: Best Practices for 2024</h1>
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-2 bg-white dark:bg-gray-800 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+<span class="material-symbols-outlined text-green-500">check_circle</span>
+<span class="text-sm font-bold">Status: Live</span>
+</div>
+<div class="flex items-center gap-2 bg-white dark:bg-gray-800 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+<span class="text-sm font-bold">Oct 24, 2024</span>
+</div>
+<div class="flex items-center gap-2 bg-white dark:bg-gray-800 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="text-sm font-bold">14:00 - 14:45</span>
+</div>
+<div class="flex items-center gap-2 bg-white dark:bg-gray-800 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700">
+<span class="material-symbols-outlined text-primary">meeting_room</span>
+<span class="text-sm font-bold">Grand Ballroom A</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Action Bar -->
+<div class="sticky top-[65px] z-40 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 shadow-sm">
+<div class="max-w-[1280px] mx-auto px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-sm font-medium text-gray-600 dark:text-gray-300">Room Capacity: <span class="font-bold text-gray-900 dark:text-white">84% Full</span></span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg text-gray-600 dark:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg text-gray-600 dark:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg text-gray-600 dark:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-base fill">star</span>
+                        Give Feedback
+                    </button>
+</div>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="max-w-[1280px] mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Main Content -->
+<div class="lg:col-span-2 space-y-10">
+<!-- Slide Viewer -->
+<section>
+<div class="aspect-video w-full rounded-2xl overflow-hidden relative group bg-black shadow-2xl">
+<div class="absolute inset-0 flex items-center justify-center opacity-80" data-alt="Presentation slide preview" style='background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuD2MKaf2iF0UNICTMHKY1DV4INmpUbU6i5dQx_4jpOVsADXLWaSanXYwZM_UU0O3zby1H9c9EiC_OeGx-wVVK2W9jJMx1NlB4HwFp3Ceh--SLmBHRi3vsJM1g1grRcQxAJ4F6gLdrtgHyyxKBnvLc6DzdMz9Bm5Q1V2LQroM4sHMVVgqvXIGpQVX2tQciW_l1V4cEmyPPWU9yJ250sgLffFhq_Qas5uL7Q0XBJodRGJwAfb2hGblRPEppBeIOaJ-JPnkTDdZZYa9x4"); background-size: cover;'>
+<button class="bg-white/20 hover:bg-white/30 backdrop-blur-md p-6 rounded-full text-white transition-all scale-100 hover:scale-110">
+<span class="material-symbols-outlined text-5xl">play_circle</span>
+</button>
+</div>
+<div class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white/90">
+<span class="text-sm font-medium bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm">Slide 1 of 42</span>
+<div class="flex gap-2">
+<button class="p-2 bg-black/50 hover:bg-black/70 rounded-lg backdrop-blur-sm"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 bg-black/50 hover:bg-black/70 rounded-lg backdrop-blur-sm"><span class="material-symbols-outlined">chevron_right</span></button>
+<button class="p-2 bg-black/50 hover:bg-black/70 rounded-lg backdrop-blur-sm"><span class="material-symbols-outlined">fullscreen</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section>
+<h3 class="text-2xl font-bold mb-4">About this Talk</h3>
+<div class="prose prose-blue dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed">
+<p>In this comprehensive session, we dive deep into the complexities of managing high-traffic microservices within a Kubernetes ecosystem. As organizations scale, the challenges of service discovery, load balancing, and observability become increasingly critical.</p>
+<p class="mt-4">We will explore practical strategies for implementing service meshes, optimizing resource allocation through horizontal pod autoscaling, and ensuring zero-downtime deployments. Key takeaways include:</p>
+<ul class="list-disc pl-5 mt-4 space-y-2">
+<li>Advanced ingress controller configurations for traffic shaping.</li>
+<li>Real-world debugging techniques for distributed tracing.</li>
+<li>Cost-optimization patterns for managed Kubernetes services (EKS, GKE, AKS).</li>
+</ul>
+</div>
+</section>
+<!-- Ratings & Feedback Section -->
+<section class="bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-sm">
+<h3 class="text-2xl font-bold mb-8">Ratings &amp; Feedback</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-10">
+<!-- Rating Summary -->
+<div class="flex items-center gap-8">
+<div class="text-center">
+<div class="text-6xl font-black text-primary">4.8</div>
+<div class="flex items-center justify-center gap-0.5 mt-2 text-primary">
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill text-gray-300 dark:text-gray-600" style="font-variation-settings: 'FILL' 0.5;">star_half</span>
+</div>
+<div class="text-sm text-gray-500 mt-2 font-medium">124 Reviews</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold w-4">5</span>
+<div class="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full"></div>
+</div>
+<span class="text-xs text-gray-500 w-8">85%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold w-4">4</span>
+<div class="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[10%] rounded-full"></div>
+</div>
+<span class="text-xs text-gray-500 w-8">10%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold w-4">3</span>
+<div class="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[3%] rounded-full"></div>
+</div>
+<span class="text-xs text-gray-500 w-8">3%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold w-4">2</span>
+<div class="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[1%] rounded-full"></div>
+</div>
+<span class="text-xs text-gray-500 w-8">1%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold w-4">1</span>
+<div class="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[1%] rounded-full"></div>
+</div>
+<span class="text-xs text-gray-500 w-8">1%</span>
+</div>
+</div>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 rounded-xl p-6 border border-primary/10">
+<h4 class="font-bold mb-2">Speaker Interaction</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Users praised the Q&amp;A session for being particularly insightful.</p>
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-cover" data-alt="Reviewer avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCDdw6aWtPxhttDpD0-Iox-R3rtFCRHOEockDLabP_1JxEarkquJAF7EZbaQyMTKbJk_E3kbVqsKCKAgfxq9BcU_sd9ggr9qSeu-S6ETJmDej32FYciaQ1muV7goi6773obr_fdbc7jU1QJz9a3WPLKxTMYIfWlzLX31xvkLpae98unPJ7Hl-bwahJmKFjcsUVne_NJCYvdlxCjWymVSjmFn8Mhz6u9C7o8TGdH_lWjrwDQMJsKQfDn6rK1_ui5xv2z32VI-phPJzo");'></div>
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-cover" data-alt="Reviewer avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByESZJ9-_ZTv_89hsHe10-eIBSJ3O7GBY3j_FWL0aC__lTk3zkijTlirZUqndQFo2LbGk88nGM4zZQh3OaewDfdMSBhPtX9mGvsWocPA1Cc8m_F-VmmsqcL7X82XtHvgbmlmxjBbaS7mcNFMDglxYtOHSi5oH2q8AEqa6PsQfDYKp9OBxR--OSzhQ242ZB5Qi1adKU5f_IBKs975bu64tM3CIO4lSL8Jb6tRBwNAn_NTZskwWOiFRFSg8Uc-Bc2hPK6jXhxrUFIVA");'></div>
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-cover" data-alt="Reviewer avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIPculoFk33eXZvxXb4KLbp9haj7Cb5Yr_CmGGRNscNQzBDh5VXtYZ2DP4cV4m4Qq_xd0sg6AjnxrHGrfcz1Dh8koZtacO3lkSxoCfxWFfP9JBUSMfpWHfxfkAjaGRcftwwjBAxN5RttlLFGoPRGlIHBBNan9fNGHgVNVv473AKIMr6CMupcjC1xL71B7CmaCJ1T8wcQZk0eZAwoDQbJTBOt5unImN_VESh5ynjG2KTwQw1tcKLt4lzIXyY2NlgicHyTZkgedAxiM");'></div>
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-gray-200 flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+</div>
+</div>
+<!-- Individual Comments -->
+<div class="space-y-6 pt-8 border-t border-gray-100 dark:border-gray-700">
+<div class="flex gap-4">
+<div class="size-12 rounded-full bg-cover flex-shrink-0" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8wIyULtJ6IAak7jCb-Dc3rJQb34ptZsRprscoasGqYFnzS0TUHXQEyaB3_nfDarSm8UrgEbTeJVbugyyOrkl_z5lUhsEmExgdGh4ugqNwwzTYEdSYbBj2M8xbbQ0doBhbD74wXWRp2tKuC9lr41d7cJGSfglYhcRQqioz-XKFY5wpXc3MYs_4onnDK5xiZHvajjeC4DyuBq2D5155ENDiFy7zqr40oL7iTDEsxpYeTWhwAaF2YJPVum5J2PvF4-CMvwSE8iNv7jc");'></div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h5 class="font-bold text-sm">Sarah Jenkins</h5>
+<span class="text-xs text-gray-400">2 hours ago</span>
+</div>
+<div class="flex gap-0.5 text-yellow-400 mb-2 scale-75 origin-left">
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-normal">Incredible depth. The comparison between service mesh architectures was exactly what I needed for our current project. Thanks for the clear diagrams!</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-12 rounded-full bg-cover flex-shrink-0" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA2OYccatnd6ToIpX1n08XrR7wwDWWo0mDd9ysm7GQmE4FKwdLz9jDtuXUSVLsrJBv_x7EVJJjOf8ebEo5GDZTTZH45H2PLbX099S0I9HwoAXruBwe_i3oxyrZrXGzRgkVbNtkWKSKjoCIHa9FrJrcHAIo3z5wGaWpE54NmpyS8lMvFE42bY1sXYSMiHXilWjnbpJ6OP0rqthMcx7hMLef7upuEUwBj9xOQUMPZAp5jOqFZODy3xyl-73l1y2Q_7iGTmF7W6HOAm_4");'></div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h5 class="font-bold text-sm">Marcus Stone</h5>
+<span class="text-xs text-gray-400">5 hours ago</span>
+</div>
+<div class="flex gap-0.5 text-yellow-400 mb-2 scale-75 origin-left">
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-normal">Great content, though the pace was a bit fast during the Helm chart optimization section. Hope the recording will be available soon.</p>
+</div>
+</div>
+<button class="w-full py-3 text-sm font-bold text-primary hover:bg-primary/5 rounded-xl transition-colors border border-dashed border-primary/20">
+                            Load More Reviews
+                        </button>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="space-y-8">
+<!-- Speaker Bio Card -->
+<div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm overflow-hidden">
+<div class="flex items-center gap-4 mb-4">
+<div class="size-16 rounded-full bg-cover border-4 border-primary/10" data-alt="Speaker headshot" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBno7J4wTaPX5Ze_Nqmt2RqRGNgWnhkL6lRnOx1lOckRNdbaa0unoXoVL10hlJIhgWY95zK_RZCZYAcM0ZIjQKX2jd2dcKFuWmT9lNXO0wEofTE53j8ICtNYgCq8pxMAMRiN1iTPzrtypaPzbx7ekauQI-Sa3V7WjbtBo9IeMv3YRjsH5da7xGVBY8y4is-4aMLlMR5DvrLkqw-b5qBhR2nhRbQlKfLNbXQ8Mo8oMx-_CEo2bHNxLCVEz-BfvkEtImA7ZVXqRdJoy8");'></div>
+<div>
+<h4 class="font-bold text-lg">Dr. Elena Rodriguez</h4>
+<p class="text-sm text-primary font-medium">Principal SRE, CloudScale</p>
+</div>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                        Elena has over 15 years of experience in distributed systems and cloud infrastructure. She is a frequent contributor to the CNCF ecosystem and has authored three books on container orchestration.
+                    </p>
+<div class="flex gap-3">
+<button class="flex-1 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-sm font-bold flex items-center justify-center gap-2 hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined text-lg">link</span> Follow
+                        </button>
+<button class="flex-1 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-sm font-bold flex items-center justify-center gap-2 hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined text-lg">contact_mail</span> Message
+                        </button>
+</div>
+</div>
+<!-- Quick Stats -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center">
+<div class="text-2xl font-black text-gray-900 dark:text-white">1.2k</div>
+<div class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Views</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center">
+<div class="text-2xl font-black text-primary">458</div>
+<div class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Upvotes</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center">
+<div class="text-2xl font-black text-gray-900 dark:text-white">92%</div>
+<div class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Satisfaction</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center">
+<div class="text-2xl font-black text-gray-900 dark:text-white">15</div>
+<div class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Resources</div>
+</div>
+</div>
+<!-- Related Talks -->
+<div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+<h4 class="font-bold text-lg mb-6 flex items-center justify-between">
+                        Related Talks
+                        <a class="text-xs text-primary font-bold" href="#">See all</a>
+</h4>
+<div class="space-y-6">
+<a class="group flex gap-3 items-start" href="#">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div>
+<h5 class="text-sm font-bold leading-tight group-hover:text-primary transition-colors">Serverless Patterns with AWS Lambda</h5>
+<p class="text-xs text-gray-400 mt-1">Room B • 15:30 Today</p>
+</div>
+</a>
+<a class="group flex gap-3 items-start" href="#">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<h5 class="text-sm font-bold leading-tight group-hover:text-primary transition-colors">Zero Trust Networking in Cloud-Native</h5>
+<p class="text-xs text-gray-400 mt-1">Main Stage • Tomorrow</p>
+</div>
+</a>
+<a class="group flex gap-3 items-start" href="#">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<div>
+<h5 class="text-sm font-bold leading-tight group-hover:text-primary transition-colors">Observability at Scale: OpenTelemetry</h5>
+<p class="text-xs text-gray-400 mt-1">Grand Ballroom C • Today</p>
+</div>
+</a>
+</div>
+</div>
+<!-- Support/Help Banner -->
+<div class="bg-gradient-to-br from-primary to-blue-600 rounded-2xl p-6 text-white shadow-lg shadow-primary/20">
+<h4 class="font-bold mb-2">Need Help?</h4>
+<p class="text-xs text-white/80 leading-relaxed mb-4">Are you having trouble with the session? Contact the room moderator or visit the help desk in the main hall.</p>
+<button class="w-full py-2 rounded-lg bg-white/20 hover:bg-white/30 text-sm font-bold transition-colors backdrop-blur-sm">
+                        Request Assistance
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 py-12 mt-12">
+<div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3 opacity-50">
+<div class="size-5 text-gray-900 dark:text-white">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z"></path></svg>
+</div>
+<h2 class="text-sm font-bold tracking-tight">CoMaSys © 2024</h2>
+</div>
+<div class="flex gap-8 text-sm font-medium text-gray-400">
+<a class="hover:text-primary" href="#">Code of Conduct</a>
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Contact Organizers</a>
+</div>
+</div>
+</footer>
+</body></html>

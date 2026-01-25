@@ -1,0 +1,398 @@
+# Conference Managment System Projektplanung
+## Projekt E
+
+### Repositories
+
+Habe mich für ein getrenntes Frontend und Backend Repo entschieden, um besser um eine Schnittstelle Herum zu Entwickeln.
+
+Frontend: https://git.haw-hamburg.de/tim.haase/comasys_frontend.git
+Backend: https://git.haw-hamburg.de/tim.haase/comasys.git
+
+### Ablaufplan 
+
+1. Stichpunktartig die Anforderungen Abstecken und eine kleine Domänenanalyse. Hierbei soll Fokus auf folgenden Punkten liegen: 
+- Wartbarkeit (um mit dem Projekt später weiterarbeiten zu können. Hierfür ist es wichtig den Code Überblick zu behalten und keine Commits anzunehmen wo nicht genau klar ist, wie es funktioniert.)
+- Test Covarage (Hier sind Test Line Coverage sowie teilweise E2E Tests nötig)
+- Funktionalität (Hier wichtig, die Features die drin sind MÜSSEN auch funktionieren. Zumindest ist das der Anspruch, den ich hier setzen wollen würde.)
+- Security (Mindesten aware sein, was Potentielle Security Probleme sind, im besten Fall möglichst wenig zulassen)
+- Eine Vernünftige Architecktur und Dokumentation. (Ich würde für dieses Projekt gerne die Hexagonale Architektur umsetzen. Das gilt für Backend)
+2. Festlegen auf Architektur und Technik, die genutzt wird. 
+3. Ein UML Diagramm, auf dem klar wird, was für Klassen wir brauchen und wie diese miteinander Arbeiten
+4. Eine gut Swagger Schnittstellendefinition. Auf Basis dieser soll dann Frontend und Backend Seperat entwickelt werden können. Es ist klar, was Frontend zu erwarten hat und was das Backend Liefern muss.
+5. Prompt Engineering. Einen guten Standard Prompt, vor jeder Nachricht und einen Spezifischen Anfangsprompt.  
+6. Implementierung nach UML und Schnittstellendefinition. Für Frontend wäre Schritt 4.5 mit Google Stitch generierte Wireframens. 
+7. Eine Testing Pipeline gerne auch mit E2E test zwischen den 2 Repos 
+
+## 1. Anforderungen an die Software 
+### Funktionale Anforderungen 
+### Must Haves MVP
+- Schedule Management:
+
+    Organisatoren können Vorträge (Talks) anlegen, bearbeiten und löschen. Talks können Räumen und Zeiten zugewiesen werden. Besucher (Attendees) können den Zeitplan (Schedule) einsehen.
+
+- Speaker Management: 
+
+    Speaker können ihre eigenen Vorträge verwalten (Titel, Beschreibung). Speaker können Slides (PDFs) hochladen.
+
+- Access Control (RBAC):
+
+    Unterscheidung der Rollen: Admin/Organizer, Speaker, Attendee, Staff. Nur registrierte Attendees haben Zugriff auf die Slides.
+
+- Voting:
+
+    Attendees können Talks mit Up-/Downvotes bewerten.
+    
+### Should Have
+- Notifications:
+
+    Organisatoren können Nachrichten an alle Attendees senden (z.B. bei Raumänderung). Technische Umsetzung: In-App Notification (Glocke) oder E-Mail.
+
+- Evaluation:
+
+    Nach einem Talk können Attendees ein Feedback-Formular ausfüllen (Web-basiert).
+    
+### COULD HAVE
+- Multi-Tenancy (Branding):
+
+    Anforderung: "each conference can be branded independently".
+
+    Realitäts-Check: Das ist komplex. Mach es einfach konfigurierbar (Logo/Farbe im Backend hinterlegt), aber bau kein komplettes CMS-Baukasten-System.
+
+- Waitlist / Capacity:
+
+    Begrenzung der Raumkapazitäten.
+    
+### WON'T HAVE
+- SMS und Telefon-Integration für Evaluationen.
+- Payment-Processing (Tickets kaufen) 
+- Beides wird nur gemockt
+
+## Domänen-Analyse (Entwurf)
+
+Bevor wir Schnittstellen definieren, müssen die Entitäten klar sein:
+
+- **Conference:** Root-Element. Hat Branding-Infos.
+- **Talk:** Gehört zu einer Conference. Hat einen Zeitslot und Raum.
+- **Speaker:** Hält Talks.
+- **Attendee:** Besucht Conference, votet für Talks, sieht Slides.
+- **Room:** Hat Kapazität.
+
+## 2. Tech Stack
+2. Tech Stack
+
+- Frontend (Client)
+
+    Core: React (via Vite)
+
+    Language: TypeScript (Strict Mode enabled! Keine any-Typen erlaubt).
+
+    State Management / Data Fetching: TanStack Query (React Query).
+
+    Begründung: Da wir API-First arbeiten, ist 90% unseres "States" eigentlich nur Server-Cache. Redux wäre hier Overkill und Boilerplate-Hölle.
+
+    UI Library: Mantine oder Material UI (MUI).
+
+    Begründung: Nicht CSS selbst schreiben. Wir nutzen fertige Komponenten für Grid, Inputs, Modals, um Zeit zu sparen.
+
+    API Client: Generiert aus der OpenAPI (Swagger) Definition (z.B. mit openapi-typescript-codegen).
+
+    Testing: Vitest (Unit), Playwright (E2E).
+
+- Backend (Server)
+
+    Core: Java 21 (LTS), Spring Boot 3.x.
+
+    Architecture: Hexagonal Architecture (Ports & Adapters).
+
+    Wichtig: Klare Trennung von Domain (Business Logic), Application (Use Cases) und Infrastructure (Web/DB).
+
+    Database: PostgreSQL (Lokal via Docker Compose).
+
+    Begründung: H2 ist nett, aber PostgreSQL ist der Industriestandard.
+
+    Persistence: Spring Data JPA (Hibernate).
+
+    Validation: Hibernate Validator (Bean Validation) – Input Validierung ist Security!
+
+    Mapper: MapStruct.
+
+    Begründung: Bei Hexagonal Arch musst du ständig mappen (DTO -> Domain -> Entity). Ohne MapStruct schreibst du dich tot.
+
+    Documentation: SpringDoc OpenAPI (generiert openapi.yaml).
+
+- Infrastructure / Tools
+
+    Docker Compose
+    
+## 3. Plant UML 
+![](https://doc.yandrik.dev/uploads/upload_701c6685643d030c293d53f1bbd2b44a.png)
+
+## 4. Schnittstellendefinition Swagger Open API 
+Diese Definition ist die "Single Source of Truth".
+Design-Entscheidungen:
+
+- RESTful URLs: Ressourcen-basiert (/conferences/{id}/talks).
+
+- UUIDs: Wir nutzen UUIDs statt fortlaufender Zahlen (Sicherheit, keine ID-Enumeration möglich).
+
+- Date-Handling: ISO-8601 Strings (date-time).
+
+- Error Handling: Standardisiert. Frontend weiß immer, dass ein Fehler message und code hat.
+
+
+openapi: 3.0.3
+info:
+  title: Conference Management API
+  description: API für das Projekt E (Conference Management System).
+  version: 1.0.0
+  contact:
+    name: Tim Haase
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local Development Server
+
+tags:
+  - name: Conferences
+    description: Management der Konferenzen
+  - name: Talks
+    description: Management der Vorträge und Slots
+
+paths:
+  # --- CONFERENCE ENDPOINTS ---
+  /conferences:
+    get:
+      tags:
+        - Conferences
+      summary: Liste alle Konferenzen
+      operationId: getConferences
+      responses:
+        '200':
+          description: Erfolgreiche Abfrage
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConferenceDTO'
+
+  /conferences/{conferenceId}/talks:
+    get:
+      tags:
+        - Talks
+      summary: Hole den Schedule (Talks) für eine Konferenz
+      operationId: getTalksForConference
+      parameters:
+        - name: conferenceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Der Schedule
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TalkDTO'
+    
+    post:
+      tags:
+        - Talks
+      summary: Einen neuen Talk einreichen
+      operationId: createTalk
+      parameters:
+        - name: conferenceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTalkRequest'
+      responses:
+        '201':
+          description: Talk erfolgreich angelegt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --- SINGLE TALK OPERATIONS ---
+  /talks/{talkId}:
+    get:
+      tags:
+        - Talks
+      summary: Details eines Talks abrufen
+      operationId: getTalkDetails
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Talk Details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDetailDTO'
+    
+    put:
+      tags:
+        - Talks
+      summary: Update eines Talks (nur Organizer/Speaker)
+      operationId: updateTalk
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTalkRequest'
+      responses:
+        '200':
+          description: Update erfolgreich
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDTO'
+
+components:
+  responses:
+    BadRequest:
+      description: Ungültige Eingabe
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Ressource nicht gefunden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    # --- DTOs ---
+    ConferenceDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: "Javaland 2025"
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+      required:
+        - id
+        - name
+
+    TalkDTO:
+      type: object
+      description: Leichte Version für Listenansichten
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          example: "Clean Architecture mit Spring"
+        speakerName:
+          type: string
+          example: "Tim Haase"
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        roomName:
+          type: string
+        status:
+          $ref: '#/components/schemas/TalkStatus'
+      required:
+        - id
+        - title
+        - status
+
+    TalkDetailDTO:
+      allOf:
+        - $ref: '#/components/schemas/TalkDTO'
+        - type: object
+          properties:
+            description:
+              type: string
+            slideUrl:
+              type: string
+            avgRating:
+              type: number
+              format: float
+              
+    CreateTalkRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 5
+        description:
+          type: string
+        speakerId:
+          type: string
+          format: uuid
+        durationMinutes:
+          type: integer
+          example: 45
+      required:
+        - title
+        - speakerId
+
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+          example: 400
+        error:
+          type: string
+          example: "Bad Request"
+        message:
+          type: string
+          example: "Validation failed: Title is too short"
+        path:
+          type: string
+
+    # --- ENUMS ---
+    TalkStatus:
+      type: string
+      enum: [DRAFT, PROPOSED, ACCEPTED, REJECTED, CANCELED]
+
+

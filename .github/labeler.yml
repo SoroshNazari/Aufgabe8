@@ -1,0 +1,19 @@
+# Auto-labeling configuration
+backend:
+  - comasys-main/**/*
+
+frontend:
+  - frontend/**/*
+
+docker:
+  - docker-compose.yml
+  - **/Dockerfile
+  - **/.dockerignore
+
+ci:
+  - .github/workflows/**/*
+
+docs:
+  - README*.md
+  - docs/**/*
+  - .github/**/*.md

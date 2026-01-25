@@ -1,0 +1,60 @@
+name: Docker Compose Integration Test
+
+on:
+  push:
+    branches: [ main, develop, master ]
+  pull_request:
+    branches: [ main, develop, master ]
+
+jobs:
+  docker-compose-test:
+    name: Test Docker Compose Setup
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      
+      - name: Build images
+        run: |
+          docker-compose build
+      
+      - name: Start services
+        run: |
+          docker-compose up -d
+      
+      - name: Wait for services to be ready
+        run: |
+          echo "Waiting for backend to be ready..."
+          timeout 120 bash -c 'until curl -f http://localhost:8080/api/v1/conferences 2>/dev/null; do sleep 2; done'
+          echo "Backend is ready!"
+          
+          echo "Waiting for frontend to be ready..."
+          timeout 30 bash -c 'until curl -f http://localhost:3000 2>/dev/null; do sleep 2; done'
+          echo "Frontend is ready!"
+      
+      - name: Test backend API endpoint
+        run: |
+          curl -f http://localhost:8080/api/v1/conferences || exit 1
+      
+      - name: Test frontend
+        run: |
+          curl -f http://localhost:3000 || exit 1
+      
+      - name: Check backend logs
+        if: always()
+        run: |
+          docker-compose logs backend
+      
+      - name: Check frontend logs
+        if: always()
+        run: |
+          docker-compose logs frontend
+      
+      - name: Stop services
+        if: always()
+        run: |
+          docker-compose down -v

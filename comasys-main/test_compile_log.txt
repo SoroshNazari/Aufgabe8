@@ -1,0 +1,21 @@
+> Task :compileTestJava
+Custom actions are attached to task ':compileTestJava'.
+Caching disabled for task ':compileTestJava' because:
+  Build cache is disabled
+Task ':compileTestJava' is not up-to-date because:
+  Task has failed previously.
+The input changes require a full rebuild for incremental task ':compileTestJava'.
+Compilation mode: in-process compilation
+Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
+Compiling with toolchain '/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home'.
+Compiling with JDK Java compiler API.
+
+> Task :compileTestJava FAILED
+Resolve mutations for :processTestResources (Thread[#5118,Execution worker,5,main]) started.
+:processTestResources (Thread[#5122,Execution worker Thread 5,5,main]) started.
+
+> Task :processTestResources NO-SOURCE
+Skipping task ':processTestResources' as it has no source files and no previous output files.
+[Incubating] Problems report is available at: file:///Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/build/reports/problems/problems-report.html
+4 actionable tasks: 1 executed, 3 up-to-date
+Watched directory hierarchies: [/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main]

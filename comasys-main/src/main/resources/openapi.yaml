@@ -1,0 +1,709 @@
+openapi: 3.0.3
+info:
+  title: Conference Management API
+  description: API für das Projekt E (Conference Management System).
+  version: 1.0.0
+  contact:
+    name: Tim Haase
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local Development Server
+
+tags:
+  - name: Conferences
+    description: Management der Konferenzen
+  - name: Talks
+    description: Management der Vorträge und Slots
+
+paths:
+  # --- CONFERENCE ENDPOINTS ---
+  /conferences:
+    get:
+      tags:
+        - Conferences
+      summary: Liste alle Konferenzen
+      operationId: getConferences
+      responses:
+        '200':
+          description: Erfolgreiche Abfrage
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConferenceDTO'
+
+    post:
+      tags:
+        - Conferences
+      summary: Eine neue Konferenz anlegen
+      operationId: createConference
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateConferenceRequest'
+      responses:
+        '201':
+          description: Konferenz erfolgreich angelegt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConferenceDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /conferences/{conferenceId}:
+    delete:
+      tags:
+        - Conferences
+      summary: Eine Konferenz löschen
+      operationId: deleteConference
+      parameters:
+        - name: conferenceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Konferenz erfolgreich gelöscht
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      tags:
+        - Conferences
+      summary: Eine Konferenz aktualisieren
+      operationId: updateConference
+      parameters:
+        - name: conferenceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateConferenceRequest'
+      responses:
+        '200':
+          description: Konferenz erfolgreich aktualisiert
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConferenceDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /conferences/{conferenceId}/talks:
+    get:
+      tags:
+        - Talks
+      summary: Hole den Schedule (Talks) für eine Konferenz
+      operationId: getTalksForConference
+      parameters:
+        - name: conferenceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Der Schedule
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TalkDTO'
+
+    post:
+      tags:
+        - Talks
+      summary: Einen neuen Talk einreichen
+      operationId: createTalk
+      parameters:
+        - name: conferenceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTalkRequest'
+      responses:
+        '201':
+          description: Talk erfolgreich angelegt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # --- SINGLE TALK OPERATIONS ---
+  /talks/{talkId}:
+    get:
+      tags:
+        - Talks
+      summary: Details eines Talks abrufen
+      operationId: getTalkDetails
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Talk Details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDetailDTO'
+
+    put:
+      tags:
+        - Talks
+      summary: Update eines Talks (nur Organizer/Speaker)
+      operationId: updateTalk
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTalkRequest'
+      responses:
+        '200':
+          description: Update erfolgreich
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDTO'
+
+    delete:
+      tags:
+        - Talks
+      summary: Einen Talk löschen
+      operationId: deleteTalk
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Erfolgreich gelöscht
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /talks/{talkId}/schedule:
+    post:
+      tags:
+        - Talks
+      summary: Einen Talk planen (Raum und Zeit zuweisen)
+      operationId: scheduleTalk
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleTalkRequest'
+      responses:
+        '200':
+          description: Talk erfolgreich geplant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /talks/{talkId}/vote:
+    post:
+      tags:
+        - Talks
+      summary: Für einen Talk abstimmen (1-5 Sterne)
+      operationId: voteTalk
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoteTalkRequest'
+      responses:
+        '200':
+          description: Stimme erfolgreich gezählt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDetailDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /talks/{talkId}/slides:
+    post:
+      tags:
+        - Talks
+      summary: Slides (PDF) für einen Talk hochladen
+      operationId: uploadSlides
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Upload erfolgreich
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TalkDetailDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /conferences/{conferenceId}/notifications:
+    post:
+      tags:
+        - Conferences
+      summary: Eine Nachricht an alle Teilnehmer senden
+      operationId: sendNotification
+      parameters:
+        - name: conferenceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationRequest'
+      responses:
+        '202':
+          description: Nachricht wurde in die Warteschlange gestellt
+        '403':
+          description: Nur für Organisatoren erlaubt
+
+  /rooms:
+    get:
+      tags:
+        - Rooms
+      summary: Liste alle Räume
+      operationId: getRooms
+      responses:
+        '200':
+          description: Liste der Räume
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomDTO'
+    post:
+      tags:
+        - Rooms
+      summary: Neuen Raum anlegen
+      operationId: createRoom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoomRequest'
+      responses:
+        '201':
+          description: Raum angelegt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomDTO'
+
+  /rooms/{roomId}:
+    put:
+      tags:
+        - Rooms
+      summary: Raum aktualisieren
+      operationId: updateRoom
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoomRequest'
+      responses:
+        '200':
+          description: Raum aktualisiert
+    delete:
+      tags:
+        - Rooms
+      summary: Raum löschen
+      operationId: deleteRoom
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Raum gelöscht
+
+  /talks/{talkId}/feedback:
+    get:
+      tags:
+        - Talks
+      summary: Alle Feedbacks zu einem Talk abrufen
+      operationId: getFeedbacks
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Liste aller Feedbacks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeedbackDTO'
+    post:
+      tags:
+        - Talks
+      summary: Ausführliches Feedback zu einem Talk geben
+      operationId: giveFeedback
+      parameters:
+        - name: talkId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackRequest'
+      responses:
+        '201':
+          description: Feedback erfolgreich gespeichert
+
+components:
+  responses:
+    BadRequest:
+      description: Ungültige Eingabe
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Ressource nicht gefunden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    # --- DTOs ---
+    ConferenceDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: "Javaland 2025"
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        logoUrl:
+          type: string
+        primaryColor:
+          type: string
+          example: "#3f51b5"
+      required:
+        - id
+        - name
+
+    # NEU: Request Body für Conference Creation
+    CreateConferenceRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 3
+          example: "Javaland 2026"
+        startDate:
+          type: string
+          format: date
+          example: "2026-05-01"
+        endDate:
+          type: string
+          format: date
+          example: "2026-05-03"
+        logoUrl:
+          type: string
+        primaryColor:
+          type: string
+      required:
+        - name
+        - startDate
+        - endDate
+
+    TalkDTO:
+      type: object
+      description: Leichte Version für Listenansichten
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          example: "Clean Architecture mit Spring"
+        speakerName:
+          type: string
+          example: "Tim Haase"
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        roomName:
+          type: string
+        status:
+          $ref: '#/components/schemas/TalkStatus'
+        conferenceId:
+          type: string
+          format: uuid
+      required:
+        - id
+        - title
+        - status
+
+    TalkDetailDTO:
+      allOf:
+        - $ref: '#/components/schemas/TalkDTO'
+        - type: object
+          properties:
+            description:
+              type: string
+            slideUrl:
+              type: string
+            avgRating:
+              type: number
+              format: float
+            ratingCount:
+              type: integer
+              description: "Anzahl der abgegebenen Votes"
+
+    CreateTalkRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 5
+        description:
+          type: string
+        speakerId:
+          type: string
+          format: uuid
+        speakerName:
+          type: string
+          example: "John Doe"
+        durationMinutes:
+          type: integer
+          example: 45
+      required:
+        - title
+        - speakerId
+        - speakerName
+
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+          example: 400
+        error:
+          type: string
+          example: "Bad Request"
+        message:
+          type: string
+          example: "Validation failed: Title is too short"
+        path:
+          type: string
+
+    ScheduleTalkRequest:
+      type: object
+      properties:
+        roomId:
+          type: string
+          format: uuid
+        startTime:
+          type: string
+          format: date-time
+      required:
+        - roomId
+        - startTime
+
+    VoteTalkRequest:
+      type: object
+      properties:
+        score:
+          type: integer
+          description: "Bewertung (1-5 Sterne)"
+          minimum: 1
+          maximum: 5
+      required:
+        - score
+
+    RoomDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        capacity:
+          type: integer
+      required:
+        - id
+        - name
+        - capacity
+
+    CreateRoomRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        capacity:
+          type: integer
+      required:
+        - name
+        - capacity
+
+    NotificationRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        message:
+          type: string
+      required:
+        - title
+        - message
+
+    FeedbackRequest:
+      type: object
+      properties:
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+      required:
+        - rating
+        - comment
+
+    FeedbackDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        talkId:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+
+    # --- ENUMS ---
+    TalkStatus:
+      type: string
+      enum: [DRAFT, PROPOSED, ACCEPTED, REJECTED, CANCELED]

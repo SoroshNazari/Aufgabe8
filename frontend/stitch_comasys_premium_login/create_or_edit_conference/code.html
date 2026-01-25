@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create or Edit Conference - CoMaSys</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-solid border-[#e5e7eb] dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-4 md:px-10 py-3">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4 text-[#111417] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6H42L36 24L42 42H6L12 24L6 6Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">CoMaSys</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-semibold hover:text-primary transition-colors" href="#">Conferences</a>
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Schedule</a>
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Speakers</a>
+</nav>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200" data-alt="User profile avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqVbYfQohzcfEJKJ_Bn8STvCXrcs_NdCEtbDjKSTCFGTQmH7NZDaN5bUeDRilJaqExSrT29w5M9tMHkvt3kQ5Bkum4ZbxlYrevIBLDVO_CTzH40fM4YZBjBwP1h33LQ8PsUBzXYWvnAQw4XBilD5Nr6U74ZUd73ENYtt7TzzV1kO4HO5qv98FP_Cx-WIP9s4Dqk_SA9i30Z-zAz5aDscfLI0Y0lUOO9Z8N6WZYArv8j1tCEJaqq_Yuf85IcCutCoArUaVL5wOvckE");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full pb-24">
+<div class="max-w-[800px] mx-auto px-4 py-8">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-4">
+<a class="text-[#647187] dark:text-gray-400 text-sm font-medium hover:underline" href="#">Dashboard</a>
+<span class="text-[#647187] dark:text-gray-500 text-sm font-medium">/</span>
+<span class="text-[#111417] dark:text-white text-sm font-medium">Create Conference</span>
+</div>
+<!-- Page Heading -->
+<div class="mb-8">
+<h1 class="text-[#111417] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Create Conference</h1>
+<p class="text-[#647187] dark:text-gray-400 text-base font-normal mt-1">Fill in the details below to set up your new event.</p>
+</div>
+<!-- Form Content -->
+<div class="space-y-8">
+<!-- Section: Basic Details -->
+<section class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-sm">
+<div class="p-6 border-b border-gray-100 dark:border-gray-800">
+<h2 class="text-[#111417] dark:text-white text-xl font-bold leading-tight">Basic Details</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400">Core information about your conference.</p>
+</div>
+<div class="p-6 space-y-6">
+<!-- Conference Name -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111417] dark:text-white text-sm font-semibold">Conference Name</label>
+<input class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-[#111417] dark:text-white h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-gray-400" placeholder="e.g. Global Tech Summit 2024" type="text"/>
+</div>
+<!-- Date Range -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-[#111417] dark:text-white text-sm font-semibold">Start Date</label>
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-[#111417] dark:text-white h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[#111417] dark:text-white text-sm font-semibold">End Date</label>
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-[#111417] dark:text-white h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary" type="date"/>
+</div>
+</div>
+</div>
+<!-- Description (Rich Text Mockup) -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111417] dark:text-white text-sm font-semibold">Description</label>
+<div class="border border-gray-300 dark:border-gray-700 rounded-lg overflow-hidden">
+<div class="bg-gray-50 dark:bg-gray-800 border-b border-gray-300 dark:border-gray-700 p-2 flex gap-2">
+<button class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors text-gray-600 dark:text-gray-300" type="button">
+<span class="material-symbols-outlined text-sm">format_bold</span>
+</button>
+<button class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors text-gray-600 dark:text-gray-300" type="button">
+<span class="material-symbols-outlined text-sm">format_italic</span>
+</button>
+<button class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors text-gray-600 dark:text-gray-300" type="button">
+<span class="material-symbols-outlined text-sm">format_list_bulleted</span>
+</button>
+<button class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition-colors text-gray-600 dark:text-gray-300" type="button">
+<span class="material-symbols-outlined text-sm">link</span>
+</button>
+</div>
+<textarea class="w-full p-4 min-h-[160px] bg-white dark:bg-gray-800 text-[#111417] dark:text-white border-none focus:ring-0 placeholder:text-gray-400" placeholder="Describe the purpose, themes, and goals of this conference..."></textarea>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Branding -->
+<section class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-sm">
+<div class="p-6 border-b border-gray-100 dark:border-gray-800">
+<h2 class="text-[#111417] dark:text-white text-xl font-bold leading-tight">Branding</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400">Customize the look and feel of your event page.</p>
+</div>
+<div class="p-6 space-y-6">
+<!-- Logo Upload -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111417] dark:text-white text-sm font-semibold">Conference Logo</label>
+<div class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl p-8 flex flex-col items-center justify-center text-center bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer group">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">upload_file</span>
+</div>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-200">Click to upload or drag and drop</p>
+<p class="text-xs text-gray-500 mt-1">PNG, JPG or SVG (max. 2MB)</p>
+</div>
+</div>
+<!-- Primary Color -->
+<div class="flex flex-col gap-2 max-w-[240px]">
+<label class="text-[#111417] dark:text-white text-sm font-semibold">Primary Theme Color</label>
+<div class="flex items-center gap-3">
+<input class="size-10 rounded-md border-none cursor-pointer bg-transparent" type="color" value="#2f75e4"/>
+<input class="flex-1 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-[#111417] dark:text-white h-10 px-3 text-sm font-mono uppercase focus:ring-1 focus:ring-primary" type="text" value="#2f75e4"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Settings -->
+<section class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-sm">
+<div class="p-6 border-b border-gray-100 dark:border-gray-800">
+<h2 class="text-[#111417] dark:text-white text-xl font-bold leading-tight">Settings</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400">Configure participation limits and accessibility.</p>
+</div>
+<div class="p-6 space-y-6">
+<!-- Max Talks -->
+<div class="flex flex-col gap-2 max-w-[200px]">
+<label class="text-[#111417] dark:text-white text-sm font-semibold">Max Talks per Speaker</label>
+<input class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-[#111417] dark:text-white h-12 px-4 focus:ring-2 focus:ring-primary focus:border-primary" max="10" min="1" type="number" value="2"/>
+</div>
+<!-- Public Registration Toggle -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-gray-800/50">
+<div class="flex flex-col">
+<span class="text-[#111417] dark:text-white text-sm font-semibold">Enable Public Registration</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Allow anyone with the link to sign up for this conference.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-300 dark:bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Sticky Footer -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 py-4 px-6 z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+<div class="max-w-[800px] mx-auto flex items-center justify-between gap-4">
+<button class="px-6 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 text-[#111417] dark:text-white text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                Cancel
+            </button>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-lg bg-gray-200 dark:bg-gray-700 text-[#111417] dark:text-white text-sm font-semibold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                    Save as Draft
+                </button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-blue-600 transition-all shadow-md active:scale-[0.98]">
+                    Create Conference
+                </button>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,16 @@
+# Code Owners
+# Diese Datei definiert, wer für verschiedene Teile des Codes verantwortlich ist
+# Format: Pfad @username
+
+# Backend
+/comasys-main/ @your-username
+
+# Frontend
+/frontend/ @your-username
+
+# GitHub Workflows
+/.github/ @your-username
+
+# Docker
+/docker-compose.yml @your-username
+/*/Dockerfile @your-username

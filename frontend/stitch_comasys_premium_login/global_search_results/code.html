@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Search Results - CoMaSys</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .highlight {
+            background-color: rgba(47, 117, 228, 0.1);
+            color: #2f75e4;
+            font-weight: 600;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111417] dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f2f4] dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#111417] dark:text-white">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">dataset</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">CoMaSys</h2>
+</div>
+<label class="flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+<div class="text-[#647187] flex border-none bg-[#f0f2f4] dark:bg-slate-800 items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-[#f0f2f4] dark:bg-slate-800 text-[#111417] dark:text-white focus:ring-0 h-full placeholder:text-[#647187] px-4 rounded-r-xl pl-2 text-sm font-normal" placeholder="Search..." value="Architecture"/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Schedule</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Speakers</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Venues</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-[#f0f2f4] dark:bg-slate-800 text-[#111417] dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-[#f0f2f4] dark:bg-slate-800 text-[#111417] dark:text-white">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCjDPTg9Qi8tSshT1DE1m2R6twAoQKUTPX2RLQNDAICVHYZE4eiRxK8ma5p7OxywDWrapljT3xAPiGXbXPgIMZK8baVOAvd5mDuna2ncHvQ7FtxJwr6M9C4onPktEElK9GNpk85fWl5k-a4_2iA_bjKdNBJGZe2c9YTlc-MkGCb_EnlBSM-Q6hOwY3UeP7ljTMAiWXJPwzBHUibLons-sjb8SjpnXL3Mv4thQ2CL1tW1rdWXmN1IAF-cca-XASQupd_MxMFeWvC9JA");'></div>
+</div>
+</header>
+<main class="max-w-[1400px] mx-auto flex gap-8 px-10 py-8">
+<!-- Side Navigation/Filters -->
+<aside class="w-64 flex flex-col gap-6 shrink-0">
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap gap-2 mb-2">
+<a class="text-[#647187] text-xs font-medium" href="#">Home</a>
+<span class="text-[#647187] text-xs">/</span>
+<span class="text-primary text-xs font-medium">Search Results</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-xl font-bold">Filters</h1>
+<p class="text-[#647187] text-sm">Narrow your search results</p>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-xs font-bold text-[#647187] uppercase tracking-wider mb-2">Type</h3>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
+<span class="material-symbols-outlined text-lg">search</span>
+<p class="text-sm font-semibold">All Results</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-[#647187]">
+<span class="material-symbols-outlined text-lg">mic</span>
+<p class="text-sm font-medium">Talks</p>
+<span class="ml-auto text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">12</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-[#647187]">
+<span class="material-symbols-outlined text-lg">person</span>
+<p class="text-sm font-medium">Users</p>
+<span class="ml-auto text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">8</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-[#647187]">
+<span class="material-symbols-outlined text-lg">door_open</span>
+<p class="text-sm font-medium">Rooms</p>
+<span class="ml-auto text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">4</span>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+<h3 class="text-xs font-bold text-[#647187] uppercase tracking-wider mb-4">Date Range</h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-[#647187] group-hover:text-[#111417] dark:group-hover:text-white">Day 1 - Oct 12</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-[#647187] group-hover:text-[#111417] dark:group-hover:text-white">Day 2 - Oct 13</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-[#647187] group-hover:text-[#111417] dark:group-hover:text-white">Day 3 - Oct 14</span>
+</label>
+</div>
+</div>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-slate-200 dark:border-slate-800 pt-4">
+<div class="flex items-center gap-3 px-3 py-2 text-[#647187] hover:text-[#111417] dark:hover:text-white cursor-pointer"><span class="material-symbols-outlined">help</span><p class="text-sm font-medium">Help Center</p></div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#647187] hover:text-[#111417] dark:hover:text-white cursor-pointer"><span class="material-symbols-outlined">logout</span><p class="text-sm font-medium">Sign Out</p></div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col gap-6">
+<!-- Search Results Header -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<p class="text-3xl font-black leading-tight tracking-[-0.033em]">Results for '<span class="text-primary">Architecture</span>'</p>
+<p class="text-[#647187] text-base">Showing 24 matches across talks, users, and rooms</p>
+</div>
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#647187]">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full pl-12 pr-12 py-3 rounded-xl border-none bg-background-light dark:bg-slate-800 text-lg focus:ring-2 focus:ring-primary/50" type="text" value="Architecture"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer text-[#647187]">
+<span class="material-symbols-outlined">cancel</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Categorized Results -->
+<div class="flex flex-col gap-8">
+<!-- Section: Talks -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">mic</span>
+                            Talks &amp; Presentations
+                        </h2>
+<a class="text-sm font-semibold text-primary" href="#">View all talks</a>
+</div>
+<div class="grid gap-4">
+<!-- Result Item -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">The Modern <span class="highlight">Architecture</span> of Microservices in 2024</h3>
+<span class="bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 px-3 py-1 rounded-full text-xs font-bold uppercase">Main Stage</span>
+</div>
+<p class="text-sm text-[#647187] mb-3">By <span class="font-semibold text-[#111417] dark:text-white">Dr. Sarah Chen</span> • Oct 12, 10:00 AM</p>
+<p class="text-sm text-[#647187] leading-relaxed">
+                                ...exploring how system <span class="highlight">architecture</span> dictates scalability and deployment frequency in large-scale cloud environments. We will review hexagonal <span class="highlight">architecture</span> patterns...
+                            </p>
+</div>
+<!-- Result Item -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Clean <span class="highlight">Architecture</span>: Lessons from 10 Years in Production</h3>
+<span class="bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400 px-3 py-1 rounded-full text-xs font-bold uppercase">Workshop</span>
+</div>
+<p class="text-sm text-[#647187] mb-3">By <span class="font-semibold text-[#111417] dark:text-white">Robert 'Uncle' Miller</span> • Oct 13, 2:30 PM</p>
+<p class="text-sm text-[#647187] leading-relaxed">
+                                ...the fundamental principles of software <span class="highlight">architecture</span> and why "boring" code is often the most successful. Hands-on exercises for decoupling services...
+                            </p>
+</div>
+</div>
+</div>
+<!-- Section: Users -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">group</span>
+                            Users &amp; Speakers
+                        </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- User Card -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="size-14 rounded-full bg-cover bg-center border border-slate-100" data-alt="Alice Smith portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIwGdG5g5ZEDawXSYTW0KXbDKMK5o-BFTPPi74u4Sd5msEVfxT9HX364FWr3acahdonexRlAmBoEZPT5ykv6Yw50fKwyrT3YiBUAcQvdwh03BNCHRgeatCpbH60GX76txCXqR6ny6-64x9j-4hIMB4srMzebDoJua1f1Wh8ybPLfdm9Qa64c9x2vjJYCFLFVaMLrnWYplAyqlcp2h6s6FmqYWsbb4T6416JCp6aeC2uV9O_pOnSQhQRTTFEEp-w8MgfD6FPhlmGd8')"></div>
+<div class="flex flex-col">
+<h4 class="font-bold">Alice Smith</h4>
+<p class="text-xs text-primary font-bold mb-1">Speaker</p>
+<p class="text-sm text-[#647187]">Solutions <span class="highlight">Architect</span> at TechCorp</p>
+</div>
+<button class="ml-auto text-primary p-2 hover:bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+<!-- User Card -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="size-14 rounded-full bg-cover bg-center border border-slate-100" data-alt="Marcus Wong portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0Jc3JtIaOR3_BytjJzzZDUhJptSRhzUTEH5yY-ErrKZjf__nEfywcX9px4JjiB-b_UQnmHSMDb8fcB_0-U2Tx2ISpnN_QeZmeqM5SVeQxrSKtqmd8yLBKEAf-czxIZbIBaTrOAqugvO_1WnKl-4Z0HHOb3B5-AfkZXe04MfK6kps7u-EB_mmgjAU26dlFgTE6jCY9fCoAoqNlaJ5Vd7z2aHGj9tGhVsr1XgBR0BFoOwQjRTwPmqP2jKOoeYyvmxDBh3hAA1taX8Q')"></div>
+<div class="flex flex-col">
+<h4 class="font-bold">Marcus Wong</h4>
+<p class="text-xs text-[#647187] font-bold mb-1">Attendee</p>
+<p class="text-sm text-[#647187]">Principal <span class="highlight">Architect</span>, AI Global</p>
+</div>
+<button class="ml-auto text-primary p-2 hover:bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section: Rooms -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">meeting_room</span>
+                            Venues &amp; Rooms
+                        </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Room Card -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-start justify-between mb-4">
+<div class="bg-primary/10 text-primary p-3 rounded-xl">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-xs font-bold text-[#647187] uppercase tracking-tighter">Capacity</span>
+<div class="flex items-center gap-1 text-[#111417] dark:text-white">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="font-bold">250</span>
+</div>
+</div>
+</div>
+<h4 class="font-bold text-lg mb-1">Main Hall - <span class="highlight">Architecture</span> Wing</h4>
+<p class="text-sm text-[#647187]">Building A, Level 2</p>
+</div>
+<!-- Room Card -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-start justify-between mb-4">
+<div class="bg-primary/10 text-primary p-3 rounded-xl">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-xs font-bold text-[#647187] uppercase tracking-tighter">Capacity</span>
+<div class="flex items-center gap-1 text-[#111417] dark:text-white">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="font-bold">45</span>
+</div>
+</div>
+</div>
+<h4 class="font-bold text-lg mb-1">Lab 402: UI <span class="highlight">Architecture</span></h4>
+<p class="text-sm text-[#647187]">Design Annex, Level 4</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-center py-8">
+<nav class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-[#647187] hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-[#647187] hover:bg-white transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-[#647187] hover:bg-white transition-colors">3</button>
+<span class="px-2 text-[#647187]">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-[#647187] hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-12 py-8 px-10">
+<div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-slate-400 rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">dataset</span>
+</div>
+<span class="text-sm font-bold text-[#647187]">CoMaSys © 2024</span>
+</div>
+<div class="flex gap-6 text-sm text-[#647187]">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>

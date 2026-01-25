@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Broadcast Announcement Tool | CoMaSys Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #d1d5db;
+            border-radius: 10px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #374151;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#111417] dark:text-gray-100">
+<div class="layout-container flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e5e7eb] dark:border-gray-800 bg-white dark:bg-gray-900 px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-[#111417] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">CoMaSys Admin</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Conferences</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Users</a>
+<a class="text-sm font-bold text-primary" href="#">Broadcasts</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-[#111417] dark:text-gray-300">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-[#111417] dark:text-gray-300">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Admin user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuARcVS0Q9gV1RCQADEi6LAUHfDtgZCw-j6V77eQfMI-TUu6Kd6EPZmev1NdRMnyuvvsiABAxWU6ngUm0-fTk7we14c5PeKYcqoIb-MzQ7mETgjrtCTkvQ8uB_di540nMVJlKQIZiljVoGzs32lGYiRocKExLxb0T2cWAwwBSENCagLqCG23Y63gPfjn0qBzc8OZQv6YDxbfBKGEIXLLeeokX-HT7N14uyDENMH5Lc4LQhL2PAnfHDDqDzeilLmcwn-F8dMpxxdg9aI");'></div>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-10 px-4">
+<!-- Main Content Container (Max-width 700px) -->
+<div class="w-full max-w-[700px] flex flex-col gap-6">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 px-1">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-black leading-tight tracking-tight text-gray-900 dark:text-white">Broadcast Announcement</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm">Targeted notification system for conference stakeholders.</p>
+</div>
+<button class="flex items-center justify-center rounded-xl h-9 px-4 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-bold hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined text-[18px] mr-2">history</span>
+                        View History
+                    </button>
+</div>
+<!-- Recipient Selection Section -->
+<section class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 shadow-sm">
+<h3 class="text-base font-bold text-gray-900 dark:text-white mb-4 flex items-center">
+<span class="material-symbols-outlined text-primary mr-2">groups</span>
+                        Target Audience
+                    </h3>
+<div class="flex flex-col gap-4">
+<label class="flex flex-col">
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300 pb-2">Select Recipient Groups</p>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="Search groups e.g. 'All Speakers'" type="text"/>
+</div>
+</label>
+<!-- Chips Container -->
+<div class="flex gap-2 flex-wrap">
+<div class="flex h-8 items-center gap-x-2 rounded-lg bg-primary/10 border border-primary/20 pl-3 pr-2 text-primary">
+<p class="text-xs font-semibold">All Speakers</p>
+<button class="hover:bg-primary/20 rounded-full p-0.5 flex items-center"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="flex h-8 items-center gap-x-2 rounded-lg bg-primary/10 border border-primary/20 pl-3 pr-2 text-primary">
+<p class="text-xs font-semibold">Session Chairs</p>
+<button class="hover:bg-primary/20 rounded-full p-0.5 flex items-center"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="flex h-8 items-center gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent pl-3 pr-2 text-gray-600 dark:text-gray-400 italic">
+<p class="text-xs">Approx. 420 recipients</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Message Composition Section -->
+<section class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 shadow-sm">
+<h3 class="text-base font-bold text-gray-900 dark:text-white mb-4 flex items-center">
+<span class="material-symbols-outlined text-primary mr-2">edit_note</span>
+                        Message Content
+                    </h3>
+<div class="flex flex-col gap-4">
+<!-- Subject Field -->
+<label class="flex flex-col">
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300 pb-2">Announcement Heading</p>
+<input class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="e.g. Important Update Regarding Day 2 Keynote" type="text"/>
+</label>
+<!-- Composer Tabs & Toolbar -->
+<div class="mt-2 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+<div class="flex items-center justify-between px-3 py-2 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+<div class="flex gap-4">
+<button class="text-sm font-bold text-primary border-b-2 border-primary pb-1">Markdown Editor</button>
+<button class="text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 pb-1">Preview</button>
+</div>
+<div class="flex gap-2 text-gray-400">
+<span class="material-symbols-outlined text-[18px] cursor-pointer hover:text-gray-600">format_bold</span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer hover:text-gray-600">format_italic</span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer hover:text-gray-600">link</span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer hover:text-gray-600">list</span>
+</div>
+</div>
+<textarea class="w-full p-4 border-none bg-white dark:bg-gray-900 focus:ring-0 text-sm resize-none custom-scrollbar" placeholder="Enter your message here. Markdown supported..." rows="8"></textarea>
+<div class="flex justify-end p-2 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+<span class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">0 / 2000 characters</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Delivery Options Section -->
+<section class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 shadow-sm">
+<h3 class="text-base font-bold text-gray-900 dark:text-white mb-4 flex items-center">
+<span class="material-symbols-outlined text-primary mr-2">send_and_archive</span>
+                        Delivery &amp; Scheduling
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-3">
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Channels</p>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="size-5 rounded border border-gray-300 dark:border-gray-600 flex items-center justify-center group-hover:border-primary bg-white dark:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-primary text-[14px] font-bold">check</span>
+</div>
+<span class="text-sm text-gray-700 dark:text-gray-300">In-App Notification</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="size-5 rounded border border-primary bg-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-[14px] font-bold">check</span>
+</div>
+<span class="text-sm text-gray-700 dark:text-gray-300">Email Delivery</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Scheduling</p>
+<label class="flex flex-col gap-2">
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+<span class="material-symbols-outlined text-[18px] text-gray-400">calendar_today</span>
+<select class="bg-transparent border-none text-sm focus:ring-0 p-0 w-full text-gray-700 dark:text-gray-300">
+<option>Send Immediately</option>
+<option>Schedule for later...</option>
+</select>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- Actions Footer -->
+<div class="flex flex-col-reverse sm:flex-row gap-3 pt-2">
+<button class="flex-1 rounded-xl h-12 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-bold hover:bg-gray-200 transition-colors">
+                        Save as Draft
+                    </button>
+<button class="flex-[2] rounded-xl h-12 bg-primary text-white font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">send</span>
+                        Send Broadcast
+                    </button>
+</div>
+<!-- Live Preview State (Empty State Example) -->
+<div class="mt-4 p-8 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl flex flex-col items-center justify-center opacity-50">
+<span class="material-symbols-outlined text-[40px] text-gray-300 mb-2">visibility_off</span>
+<p class="text-sm text-gray-400 font-medium">Message preview will appear here</p>
+</div>
+</div>
+</main>
+<!-- Tooltip/Info Bar Footer -->
+<footer class="py-4 border-t border-gray-200 dark:border-gray-800 flex justify-center text-[11px] text-gray-400 dark:text-gray-500 uppercase font-bold tracking-[0.1em]">
+            CoMaSys v4.2 • Secure Broadcast Module • 2024
+        </footer>
+</div>
+</body></html>

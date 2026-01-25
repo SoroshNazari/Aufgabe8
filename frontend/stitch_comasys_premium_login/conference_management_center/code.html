@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conference Management Center | CoMaSys</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #2f75e4 0%, #1e4ea1 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111417] dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dcdfe5] dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">CoMaSys Admin</h2>
+</div>
+<label class="flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+<div class="text-[#647187] flex border-none bg-[#f0f2f4] dark:bg-slate-800 items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-[#f0f2f4] dark:bg-slate-800 text-[#111417] dark:text-white focus:ring-0 h-full placeholder:text-[#647187] px-4 rounded-r-xl pl-2 text-sm" placeholder="Search events, talks..."/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<nav class="flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-bold text-primary" href="#">Conferences</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Users</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex items-center gap-3">
+<button class="size-10 flex items-center justify-center rounded-full bg-[#f0f2f4] dark:bg-slate-800">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvfCno0yl55y1EWGdK_DMG0lLMbAZ8TutvLwk0gHpJRAU31gXxQNxALHMPlIf6_ca668gaUoNVTLKeaBBV0OCYkoJ1GhI85Dr-0SV91ETcmR7f2Q1dLjLQDHcDkf4PobNKzg6nW1MwsBHP-p-JyPNw5POa6GydVpuMpHAHNVavhCQoG-apymRi3mBTuDpF1jZTp9wbwCaRlONTfONzXH-631KBdJJfgqDJeNIYO4736jIHbt6dtRtwJvS_1VPr7n2DGM54MR5o8j4");'></div>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto py-8 px-6">
+<!-- High Impact Profile Header -->
+<div class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-[#dcdfe5] dark:border-slate-800 mb-6">
+<div class="h-32 hero-gradient relative">
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 24px 24px;"></div>
+</div>
+<div class="px-8 pb-8 -mt-12 relative z-10">
+<div class="flex flex-col @container">
+<div class="flex w-full flex-col gap-6 @[720px]:flex-row @[720px]:justify-between items-end">
+<div class="flex gap-6 items-end">
+<div class="bg-white dark:bg-slate-800 p-2 rounded-2xl shadow-lg">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-32" data-alt="Tech conference branding logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBotSzrb4WuBQjIkbSDgFCNKZrZ-8zFAoEgjZbb9jf0U-rSdSRNHWQ16QcrFKTOIaXrCcyZZKiXY-eDj-1C9p6K0mYpvU8WPCZxhAC3Q6m2m6oZrzPIHAyf5JmmlsWnae7UqlJsxhQqshAzqDMF7fHDD5J-0blkyVtHUxG88cVaAPwTOLb8RHeYFtfCN9zEQy9XsCN7z9rgb8-Uiu2dpDG5-_9fWjRkEYOeWZuI2zHZK6GV3Zey2v3q-zzG4e_JfaxG2oHj0TwtZA0");'></div>
+</div>
+<div class="flex flex-col pb-2">
+<div class="flex items-center gap-3 mb-1">
+<h1 class="text-3xl font-bold tracking-tight">Global Tech Innovators 2024</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-bold uppercase tracking-wider border border-green-200">Live</span>
+</div>
+<div class="flex items-center gap-4 text-[#647187] dark:text-slate-400">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<p class="text-sm font-medium">Oct 15-17, 2024</p>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<p class="text-sm font-medium">San Francisco Convention Center</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex w-full max-w-[480px] gap-3 @[480px]:w-auto pb-2">
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center gap-2 rounded-xl h-11 px-6 bg-[#f0f2f4] dark:bg-slate-800 text-[#111417] dark:text-white text-sm font-bold transition-all hover:bg-gray-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+<span class="truncate">Edit Details</span>
+</button>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center gap-2 rounded-xl h-11 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+<span class="truncate">Promote Event</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-[#dcdfe5] dark:border-slate-800 mb-8">
+<div class="flex border-b border-[#dcdfe5] dark:border-slate-800 px-6 gap-8">
+<a class="flex items-center gap-2 border-b-[3px] border-primary text-primary pb-[13px] pt-4" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<p class="text-sm font-bold tracking-[0.015em]">Overview</p>
+</a>
+<a class="flex items-center gap-2 border-b-[3px] border-transparent text-[#647187] dark:text-slate-400 pb-[13px] pt-4 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<p class="text-sm font-bold tracking-[0.015em]">Schedule</p>
+</a>
+<a class="flex items-center gap-2 border-b-[3px] border-transparent text-[#647187] dark:text-slate-400 pb-[13px] pt-4 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+<p class="text-sm font-bold tracking-[0.015em]">Talks</p>
+</a>
+<a class="flex items-center gap-2 border-b-[3px] border-transparent text-[#647187] dark:text-slate-400 pb-[13px] pt-4 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">meeting_room</span>
+<p class="text-sm font-bold tracking-[0.015em]">Rooms</p>
+</a>
+<a class="flex items-center gap-2 border-b-[3px] border-transparent text-[#647187] dark:text-slate-400 pb-[13px] pt-4 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<p class="text-sm font-bold tracking-[0.015em]">Statistics</p>
+</a>
+</div>
+<!-- Dashboard Content: Overview Tab -->
+<div class="p-8">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Details & Milestones -->
+<div class="lg:col-span-2 space-y-8">
+<div>
+<h2 class="text-xl font-bold mb-4">About the Conference</h2>
+<p class="text-[#647187] dark:text-slate-400 leading-relaxed">
+                                Global Tech Innovators 2024 is the premier gathering for software architects, product designers, and engineering leaders. This year, we're focusing on the intersection of generative AI, sustainable infrastructure, and the next decade of decentralized computing. With over 50 sessions and 3 tracks, attendees will gain deep insights into the technologies shaping our digital future.
+                            </p>
+</div>
+<div class="bg-[#f8fafc] dark:bg-slate-800/50 rounded-xl p-6 border border-slate-100 dark:border-slate-800">
+<h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">flag</span>
+                                Conference Milestones
+                            </h3>
+<div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-700">
+<div class="flex gap-4 relative">
+<div class="size-6 rounded-full bg-primary flex items-center justify-center z-10 ring-4 ring-white dark:ring-slate-900">
+<span class="material-symbols-outlined text-white text-[14px]">check</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">Call for Papers Opened</p>
+<p class="text-xs text-[#647187] dark:text-slate-400">March 15, 2024 • Completed</p>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="size-6 rounded-full bg-primary flex items-center justify-center z-10 ring-4 ring-white dark:ring-slate-900">
+<span class="material-symbols-outlined text-white text-[14px]">check</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">Early Bird Registration Ends</p>
+<p class="text-xs text-[#647187] dark:text-slate-400">June 20, 2024 • Completed</p>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="size-6 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center z-10 ring-4 ring-white dark:ring-slate-900">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+</div>
+<div class="flex-1">
+<p class="font-bold text-sm">Final Agenda Announcement</p>
+<p class="text-xs text-primary font-medium">September 1, 2024 • In Progress</p>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="size-6 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center z-10 ring-4 ring-white dark:ring-slate-900"></div>
+<div class="flex-1">
+<p class="font-bold text-sm text-[#647187] dark:text-slate-400">Conference Start Date</p>
+<p class="text-xs text-[#647187] dark:text-slate-400">October 15, 2024 • Upcoming</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Quick Stats & Organizer -->
+<div class="space-y-6">
+<div class="grid grid-cols-1 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-[#dcdfe5] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#647187] dark:text-slate-400 text-sm font-medium leading-normal">Total Revenue</p>
+<span class="material-symbols-outlined text-green-500">trending_up</span>
+</div>
+<p class="tracking-tight text-2xl font-bold leading-tight">$124,500</p>
+<p class="text-[#07883b] text-sm font-bold leading-normal">+12.4% <span class="text-slate-400 font-normal ml-1">vs last month</span></p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-[#dcdfe5] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#647187] dark:text-slate-400 text-sm font-medium leading-normal">Total Registrations</p>
+<span class="material-symbols-outlined text-primary">group</span>
+</div>
+<p class="tracking-tight text-2xl font-bold leading-tight">1,240</p>
+<p class="text-[#07883b] text-sm font-bold leading-normal">+5.2% <span class="text-slate-400 font-normal ml-1">of target (1.5k)</span></p>
+</div>
+</div>
+<div class="rounded-xl border border-[#dcdfe5] dark:border-slate-800 p-6 space-y-4">
+<h4 class="font-bold text-sm uppercase tracking-wider text-[#647187] dark:text-slate-400">Main Organizers</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<p class="text-sm font-bold">Sarah Jenkins</p>
+<p class="text-xs text-[#647187] dark:text-slate-400">Head of Operations</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<p class="text-sm font-bold">David Chen</p>
+<p class="text-xs text-[#647187] dark:text-slate-400">Content Director</p>
+</div>
+</div>
+</div>
+<button class="w-full py-2 text-primary text-sm font-bold border border-primary/20 bg-primary/5 rounded-lg hover:bg-primary/10 transition-colors">
+                                Manage Team
+                            </button>
+</div>
+<div class="rounded-xl bg-slate-900 p-6 text-white relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 size-24 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/40 transition-colors"></div>
+<h4 class="font-bold mb-2 relative z-10">Quick Actions</h4>
+<div class="grid grid-cols-2 gap-3 relative z-10">
+<button class="flex flex-col items-center gap-2 p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span class="text-[10px] uppercase font-bold">Blast Email</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="text-[10px] uppercase font-bold">Export List</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Talks Preview Table (Integration example) -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-[#dcdfe5] dark:border-slate-800 overflow-hidden mb-8">
+<div class="px-6 py-5 border-b border-[#dcdfe5] dark:border-slate-800 flex justify-between items-center">
+<h3 class="text-lg font-bold">Recent Speaker Submissions</h3>
+<a class="text-primary text-sm font-bold hover:underline" href="#">View all talks</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-[#f8fafc] dark:bg-slate-800/50 text-[#647187] dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Speaker</th>
+<th class="px-6 py-4">Talk Title</th>
+<th class="px-6 py-4">Track</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200" data-alt="Speaker headshot thumbnail"></div>
+<span class="text-sm font-medium">Dr. Helena Vogt</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold block max-w-xs truncate">Quantum Computing: A Decadal Outlook</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded-md">Deep Tech</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wider">Pending</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200" data-alt="Speaker headshot thumbnail"></div>
+<span class="text-sm font-medium">Marcus Aurelius</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold block max-w-xs truncate">The Ethics of Generative AI in Production</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded-md">Ethics &amp; AI</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-wider">Accepted</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="max-w-[1200px] mx-auto py-12 px-6 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined">auto_awesome</span>
+<p class="text-sm font-medium">© 2024 CoMaSys Conference Management System. All rights reserved.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-sm font-medium text-slate-400 hover:text-primary" href="#">Help Center</a>
+<a class="text-sm font-medium text-slate-400 hover:text-primary" href="#">API Documentation</a>
+<a class="text-sm font-medium text-slate-400 hover:text-primary" href="#">Privacy Policy</a>
+</div>
+</footer>
+</body></html>

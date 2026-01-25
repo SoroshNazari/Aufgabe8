@@ -1,0 +1,939 @@
+> Task :openApiGenerate UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :compileTestJava
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.RoomJpaEntity;
+                                                               ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                         ^
+  Symbol: Klasse Room
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:14: Fehler: Symbol nicht gefunden
+    private final RoomMapper mapper = Mappers.getMapper(RoomMapper.class);
+                  ^
+  Symbol: Klasse RoomMapper
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.TalkJpaEntity;
+                                                               ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                         ^
+  Symbol: Klasse Talk
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:5: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.TalkStatus;
+                                                         ^
+  Symbol: Klasse TalkStatus
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:17: Fehler: Symbol nicht gefunden
+    private final TalkMapper mapper = Mappers.getMapper(TalkMapper.class);
+                  ^
+  Symbol: Klasse TalkMapper
+  Ort: Klasse TalkMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.ConferenceJpaEntity;
+                                                               ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:15: Fehler: Symbol nicht gefunden
+    private final ConferenceMapper mapper = Mappers.getMapper(ConferenceMapper.class);
+                  ^
+  Symbol: Klasse ConferenceMapper
+  Ort: Klasse ConferenceMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.adapter.in.web.mapper.RoomWebMapper;
+                                                      ^
+  Symbol: Klasse RoomWebMapper
+  Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateRoomRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.RoomDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:7: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                         ^
+  Symbol: Klasse Room
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.ManageRoomUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.RoomPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:42: Fehler: Symbol nicht gefunden
+    private ManageRoomUseCase manageRoomUseCase;
+            ^
+  Symbol: Klasse ManageRoomUseCase
+  Ort: Klasse RoomControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:45: Fehler: Symbol nicht gefunden
+    private RoomPersistencePort roomPersistencePort;
+            ^
+  Symbol: Klasse RoomPersistencePort
+  Ort: Klasse RoomControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:48: Fehler: Symbol nicht gefunden
+    private RoomWebMapper roomWebMapper;
+            ^
+  Symbol: Klasse RoomWebMapper
+  Ort: Klasse RoomControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.adapter.in.web.mapper.ConferenceWebMapper;
+                                                      ^
+  Symbol: Klasse ConferenceWebMapper
+  Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.ConferenceDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:7: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:42: Fehler: Symbol nicht gefunden
+        private CreateConferenceUseCase createConferenceUseCase;
+                ^
+  Symbol: Klasse CreateConferenceUseCase
+  Ort: Klasse ConferenceControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:45: Fehler: Symbol nicht gefunden
+        private ConferencePersistencePort conferencePersistencePort;
+                ^
+  Symbol: Klasse ConferencePersistencePort
+  Ort: Klasse ConferenceControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:48: Fehler: Symbol nicht gefunden
+        private ConferenceWebMapper conferenceWebMapper;
+                ^
+  Symbol: Klasse ConferenceWebMapper
+  Ort: Klasse ConferenceControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.adapter.in.web.mapper.TalkWebMapper;
+                                                      ^
+  Symbol: Klasse TalkWebMapper
+  Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateTalkRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:7: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDetailDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:8: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                         ^
+  Symbol: Klasse Talk
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:10: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:11: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.DeleteTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:12: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.GiveFeedbackUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:13: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:14: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.UpdateTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:15: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.UploadSlidesUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:16: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.VoteForTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:17: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.TalkPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:50: Fehler: Symbol nicht gefunden
+        private CreateTalkUseCase createTalkUseCase;
+                ^
+  Symbol: Klasse CreateTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:52: Fehler: Symbol nicht gefunden
+        private UpdateTalkUseCase updateTalkUseCase;
+                ^
+  Symbol: Klasse UpdateTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:54: Fehler: Symbol nicht gefunden
+        private DeleteTalkUseCase deleteTalkUseCase;
+                ^
+  Symbol: Klasse DeleteTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:56: Fehler: Symbol nicht gefunden
+        private ScheduleTalkUseCase scheduleTalkUseCase;
+                ^
+  Symbol: Klasse ScheduleTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:58: Fehler: Symbol nicht gefunden
+        private VoteForTalkUseCase voteForTalkUseCase;
+                ^
+  Symbol: Klasse VoteForTalkUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:60: Fehler: Symbol nicht gefunden
+        private UploadSlidesUseCase uploadSlidesUseCase;
+                ^
+  Symbol: Klasse UploadSlidesUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:62: Fehler: Symbol nicht gefunden
+        private GiveFeedbackUseCase giveFeedbackUseCase;
+                ^
+  Symbol: Klasse GiveFeedbackUseCase
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:64: Fehler: Symbol nicht gefunden
+        private TalkPersistencePort talkPersistencePort;
+                ^
+  Symbol: Klasse TalkPersistencePort
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:66: Fehler: Symbol nicht gefunden
+        private TalkWebMapper talkWebMapper;
+                ^
+  Symbol: Klasse TalkWebMapper
+  Ort: Klasse TalkControllerTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.ConferenceDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:5: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:17: Fehler: Symbol nicht gefunden
+    private final ConferenceWebMapper mapper = Mappers.getMapper(ConferenceWebMapper.class);
+                  ^
+  Symbol: Klasse ConferenceWebMapper
+  Ort: Klasse ConferenceWebMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.RoomDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                         ^
+  Symbol: Klasse Room
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:14: Fehler: Symbol nicht gefunden
+    private final RoomWebMapper mapper = Mappers.getMapper(RoomWebMapper.class);
+                  ^
+  Symbol: Klasse RoomWebMapper
+  Ort: Klasse RoomWebMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateTalkRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.ScheduleTalkRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDetailDTO;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:7: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                         ^
+  Symbol: Klasse Talk
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:20: Fehler: Symbol nicht gefunden
+    private final TalkWebMapper mapper = Mappers.getMapper(TalkWebMapper.class);
+                  ^
+  Symbol: Klasse TalkWebMapper
+  Ort: Klasse TalkWebMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.repository ist nicht vorhanden
+import de.hawhamburg.tim.comasys.adapter.out.persistence.repository.ConferenceRepository;
+                                                                   ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:37: Fehler: Symbol nicht gefunden
+    private ConferenceRepository conferenceRepository;
+            ^
+  Symbol: Klasse ConferenceRepository
+  Ort: Klasse ConferenceControllerIntegrationTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:3: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                         ^
+  Symbol: Klasse Room
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.RoomPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:19: Fehler: Symbol nicht gefunden
+    private RoomPersistencePort persistencePort;
+            ^
+  Symbol: Klasse RoomPersistencePort
+  Ort: Klasse RoomServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:20: Fehler: Symbol nicht gefunden
+    private RoomService service;
+            ^
+  Symbol: Klasse RoomService
+  Ort: Klasse RoomServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:3: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:4: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                         ^
+  Symbol: Klasse Talk
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:7: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.FeedbackPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.TalkPersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:27: Fehler: Symbol nicht gefunden
+    private TalkPersistencePort talkPort;
+            ^
+  Symbol: Klasse TalkPersistencePort
+  Ort: Klasse TalkServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:28: Fehler: Symbol nicht gefunden
+    private ConferencePersistencePort conferencePort;
+            ^
+  Symbol: Klasse ConferencePersistencePort
+  Ort: Klasse TalkServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:29: Fehler: Symbol nicht gefunden
+    private FeedbackPersistencePort feedbackPort;
+            ^
+  Symbol: Klasse FeedbackPersistencePort
+  Ort: Klasse TalkServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:30: Fehler: Symbol nicht gefunden
+    private TalkService service;
+            ^
+  Symbol: Klasse TalkService
+  Ort: Klasse TalkServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:3: Fehler: Symbol nicht gefunden
+import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                         ^
+  Symbol: Klasse Conference
+  Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceCommand;
+                                                    ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:20: Fehler: Symbol nicht gefunden
+    private ConferencePersistencePort persistencePort;
+            ^
+  Symbol: Klasse ConferencePersistencePort
+  Ort: Klasse ConferenceServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:21: Fehler: Symbol nicht gefunden
+    private ConferenceService service;
+            ^
+  Symbol: Klasse ConferenceService
+  Ort: Klasse ConferenceServiceTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:31: Fehler: Symbol nicht gefunden
+@WebMvcTest(RoomController.class)
+            ^
+  Symbol: Klasse RoomController
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:31: Fehler: Symbol nicht gefunden
+@WebMvcTest(ConferenceController.class)
+            ^
+  Symbol: Klasse ConferenceController
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:39: Fehler: Symbol nicht gefunden
+@WebMvcTest(TalkController.class)
+            ^
+  Symbol: Klasse TalkController
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:14: Fehler: Symbol nicht gefunden
+    private final RoomMapper mapper = Mappers.getMapper(RoomMapper.class);
+                                                        ^
+  Symbol: Klasse RoomMapper
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:20: Fehler: Symbol nicht gefunden
+        Room room = new Room(id, "Auditorium A", 300);
+        ^
+  Symbol: Klasse Room
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:20: Fehler: Symbol nicht gefunden
+        Room room = new Room(id, "Auditorium A", 300);
+                        ^
+  Symbol: Klasse Room
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:23: Fehler: Symbol nicht gefunden
+        RoomJpaEntity entity = mapper.toEntity(room);
+        ^
+  Symbol: Klasse RoomJpaEntity
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:36: Fehler: Symbol nicht gefunden
+        RoomJpaEntity entity = new RoomJpaEntity(id, "Workshop Room 1", 25);
+        ^
+  Symbol: Klasse RoomJpaEntity
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:36: Fehler: Symbol nicht gefunden
+        RoomJpaEntity entity = new RoomJpaEntity(id, "Workshop Room 1", 25);
+                                   ^
+  Symbol: Klasse RoomJpaEntity
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:39: Fehler: Symbol nicht gefunden
+        Room room = mapper.toDomain(entity);
+        ^
+  Symbol: Klasse Room
+  Ort: Klasse RoomMapperTest
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:41: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+    @MockBean
+     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:44: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+    @MockBean
+     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:47: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+    @MockBean
+     ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:41: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:44: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:47: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:49: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:51: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:53: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:55: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:57: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:59: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:61: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:63: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+/Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:65: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+        @MockBean
+         ^
+100 Fehler
+15 Warnungen
+
+> Task :compileTestJava FAILED
+> Task :processTestResources NO-SOURCE
+[Incubating] Problems report is available at: file:///Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler output below.
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:31: Fehler: Symbol nicht gefunden
+  @WebMvcTest(RoomController.class)
+              ^
+    Symbol: Klasse RoomController
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:31: Fehler: Symbol nicht gefunden
+  @WebMvcTest(ConferenceController.class)
+              ^
+    Symbol: Klasse ConferenceController
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:39: Fehler: Symbol nicht gefunden
+  @WebMvcTest(TalkController.class)
+              ^
+    Symbol: Klasse TalkController
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:41: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+      @MockBean
+       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:44: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+      @MockBean
+       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:47: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+      @MockBean
+       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:41: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:44: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:47: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:49: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:51: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:53: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:55: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:57: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:59: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:61: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:63: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:65: Warnung: [removal] MockBean in org.springframework.boot.test.mock.mockito ist veraltet und wurde zum Entfernen markiert
+          @MockBean
+           ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.RoomJpaEntity;
+                                                                 ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.TalkJpaEntity;
+                                                                 ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.entity ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.out.persistence.entity.ConferenceJpaEntity;
+                                                                 ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateRoomRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.RoomDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.ManageRoomUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.RoomPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.ConferenceDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateTalkRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:7: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDetailDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:10: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:11: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.DeleteTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:12: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.GiveFeedbackUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:13: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:14: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.UpdateTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:15: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.UploadSlidesUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:16: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.VoteForTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:17: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.TalkPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.ConferenceDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.RoomDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:3: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateTalkRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.ScheduleTalkRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.TalkDetailDTO;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.adapter.in.web.model ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.in.web.model.CreateConferenceRequest;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.adapter.out.persistence.repository ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.adapter.out.persistence.repository.ConferenceRepository;
+                                                                     ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.RoomPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateTalkCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:6: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.ScheduleTalkUseCase;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:7: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:8: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.FeedbackPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:9: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.TalkPersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:4: Fehler: Package de.hawhamburg.tim.comasys.application.port.in ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.in.CreateConferenceCommand;
+                                                      ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:5: Fehler: Package de.hawhamburg.tim.comasys.application.port.out ist nicht vorhanden
+  import de.hawhamburg.tim.comasys.application.port.out.ConferencePersistencePort;
+                                                       ^
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                           ^
+    Symbol: Klasse Room
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:14: Fehler: Symbol nicht gefunden
+      private final RoomMapper mapper = Mappers.getMapper(RoomMapper.class);
+                    ^
+    Symbol: Klasse RoomMapper
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                           ^
+    Symbol: Klasse Talk
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:5: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.TalkStatus;
+                                                           ^
+    Symbol: Klasse TalkStatus
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/TalkMapperTest.java:17: Fehler: Symbol nicht gefunden
+      private final TalkMapper mapper = Mappers.getMapper(TalkMapper.class);
+                    ^
+    Symbol: Klasse TalkMapper
+    Ort: Klasse TalkMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/ConferenceMapperTest.java:15: Fehler: Symbol nicht gefunden
+      private final ConferenceMapper mapper = Mappers.getMapper(ConferenceMapper.class);
+                    ^
+    Symbol: Klasse ConferenceMapper
+    Ort: Klasse ConferenceMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.adapter.in.web.mapper.RoomWebMapper;
+                                                        ^
+    Symbol: Klasse RoomWebMapper
+    Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:7: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                           ^
+    Symbol: Klasse Room
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:42: Fehler: Symbol nicht gefunden
+      private ManageRoomUseCase manageRoomUseCase;
+              ^
+    Symbol: Klasse ManageRoomUseCase
+    Ort: Klasse RoomControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:45: Fehler: Symbol nicht gefunden
+      private RoomPersistencePort roomPersistencePort;
+              ^
+    Symbol: Klasse RoomPersistencePort
+    Ort: Klasse RoomControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/RoomControllerTest.java:48: Fehler: Symbol nicht gefunden
+      private RoomWebMapper roomWebMapper;
+              ^
+    Symbol: Klasse RoomWebMapper
+    Ort: Klasse RoomControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.adapter.in.web.mapper.ConferenceWebMapper;
+                                                        ^
+    Symbol: Klasse ConferenceWebMapper
+    Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:7: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:42: Fehler: Symbol nicht gefunden
+          private CreateConferenceUseCase createConferenceUseCase;
+                  ^
+    Symbol: Klasse CreateConferenceUseCase
+    Ort: Klasse ConferenceControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:45: Fehler: Symbol nicht gefunden
+          private ConferencePersistencePort conferencePersistencePort;
+                  ^
+    Symbol: Klasse ConferencePersistencePort
+    Ort: Klasse ConferenceControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerTest.java:48: Fehler: Symbol nicht gefunden
+          private ConferenceWebMapper conferenceWebMapper;
+                  ^
+    Symbol: Klasse ConferenceWebMapper
+    Ort: Klasse ConferenceControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.adapter.in.web.mapper.TalkWebMapper;
+                                                        ^
+    Symbol: Klasse TalkWebMapper
+    Ort: Package de.hawhamburg.tim.comasys.adapter.in.web.mapper
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:8: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                           ^
+    Symbol: Klasse Talk
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:50: Fehler: Symbol nicht gefunden
+          private CreateTalkUseCase createTalkUseCase;
+                  ^
+    Symbol: Klasse CreateTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:52: Fehler: Symbol nicht gefunden
+          private UpdateTalkUseCase updateTalkUseCase;
+                  ^
+    Symbol: Klasse UpdateTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:54: Fehler: Symbol nicht gefunden
+          private DeleteTalkUseCase deleteTalkUseCase;
+                  ^
+    Symbol: Klasse DeleteTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:56: Fehler: Symbol nicht gefunden
+          private ScheduleTalkUseCase scheduleTalkUseCase;
+                  ^
+    Symbol: Klasse ScheduleTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:58: Fehler: Symbol nicht gefunden
+          private VoteForTalkUseCase voteForTalkUseCase;
+                  ^
+    Symbol: Klasse VoteForTalkUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:60: Fehler: Symbol nicht gefunden
+          private UploadSlidesUseCase uploadSlidesUseCase;
+                  ^
+    Symbol: Klasse UploadSlidesUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:62: Fehler: Symbol nicht gefunden
+          private GiveFeedbackUseCase giveFeedbackUseCase;
+                  ^
+    Symbol: Klasse GiveFeedbackUseCase
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:64: Fehler: Symbol nicht gefunden
+          private TalkPersistencePort talkPersistencePort;
+                  ^
+    Symbol: Klasse TalkPersistencePort
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/TalkControllerTest.java:66: Fehler: Symbol nicht gefunden
+          private TalkWebMapper talkWebMapper;
+                  ^
+    Symbol: Klasse TalkWebMapper
+    Ort: Klasse TalkControllerTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:5: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/ConferenceWebMapperTest.java:17: Fehler: Symbol nicht gefunden
+      private final ConferenceWebMapper mapper = Mappers.getMapper(ConferenceWebMapper.class);
+                    ^
+    Symbol: Klasse ConferenceWebMapper
+    Ort: Klasse ConferenceWebMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                           ^
+    Symbol: Klasse Room
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/RoomWebMapperTest.java:14: Fehler: Symbol nicht gefunden
+      private final RoomWebMapper mapper = Mappers.getMapper(RoomWebMapper.class);
+                    ^
+    Symbol: Klasse RoomWebMapper
+    Ort: Klasse RoomWebMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:7: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                           ^
+    Symbol: Klasse Talk
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/mapper/TalkWebMapperTest.java:20: Fehler: Symbol nicht gefunden
+      private final TalkWebMapper mapper = Mappers.getMapper(TalkWebMapper.class);
+                    ^
+    Symbol: Klasse TalkWebMapper
+    Ort: Klasse TalkWebMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/in/web/ConferenceControllerIntegrationTest.java:37: Fehler: Symbol nicht gefunden
+      private ConferenceRepository conferenceRepository;
+              ^
+    Symbol: Klasse ConferenceRepository
+    Ort: Klasse ConferenceControllerIntegrationTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:3: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Room;
+                                                           ^
+    Symbol: Klasse Room
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:19: Fehler: Symbol nicht gefunden
+      private RoomPersistencePort persistencePort;
+              ^
+    Symbol: Klasse RoomPersistencePort
+    Ort: Klasse RoomServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/RoomServiceTest.java:20: Fehler: Symbol nicht gefunden
+      private RoomService service;
+              ^
+    Symbol: Klasse RoomService
+    Ort: Klasse RoomServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:3: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:4: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Talk;
+                                                           ^
+    Symbol: Klasse Talk
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:27: Fehler: Symbol nicht gefunden
+      private TalkPersistencePort talkPort;
+              ^
+    Symbol: Klasse TalkPersistencePort
+    Ort: Klasse TalkServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:28: Fehler: Symbol nicht gefunden
+      private ConferencePersistencePort conferencePort;
+              ^
+    Symbol: Klasse ConferencePersistencePort
+    Ort: Klasse TalkServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:29: Fehler: Symbol nicht gefunden
+      private FeedbackPersistencePort feedbackPort;
+              ^
+    Symbol: Klasse FeedbackPersistencePort
+    Ort: Klasse TalkServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/TalkServiceTest.java:30: Fehler: Symbol nicht gefunden
+      private TalkService service;
+              ^
+    Symbol: Klasse TalkService
+    Ort: Klasse TalkServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:3: Fehler: Symbol nicht gefunden
+  import de.hawhamburg.tim.comasys.application.domain.model.Conference;
+                                                           ^
+    Symbol: Klasse Conference
+    Ort: Package de.hawhamburg.tim.comasys.application.domain.model
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:20: Fehler: Symbol nicht gefunden
+      private ConferencePersistencePort persistencePort;
+              ^
+    Symbol: Klasse ConferencePersistencePort
+    Ort: Klasse ConferenceServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/application/service/ConferenceServiceTest.java:21: Fehler: Symbol nicht gefunden
+      private ConferenceService service;
+              ^
+    Symbol: Klasse ConferenceService
+    Ort: Klasse ConferenceServiceTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:14: Fehler: Symbol nicht gefunden
+      private final RoomMapper mapper = Mappers.getMapper(RoomMapper.class);
+                                                          ^
+    Symbol: Klasse RoomMapper
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:20: Fehler: Symbol nicht gefunden
+          Room room = new Room(id, "Auditorium A", 300);
+          ^
+    Symbol: Klasse Room
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:20: Fehler: Symbol nicht gefunden
+          Room room = new Room(id, "Auditorium A", 300);
+                          ^
+    Symbol: Klasse Room
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:23: Fehler: Symbol nicht gefunden
+          RoomJpaEntity entity = mapper.toEntity(room);
+          ^
+    Symbol: Klasse RoomJpaEntity
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:36: Fehler: Symbol nicht gefunden
+          RoomJpaEntity entity = new RoomJpaEntity(id, "Workshop Room 1", 25);
+          ^
+    Symbol: Klasse RoomJpaEntity
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:36: Fehler: Symbol nicht gefunden
+          RoomJpaEntity entity = new RoomJpaEntity(id, "Workshop Room 1", 25);
+                                     ^
+    Symbol: Klasse RoomJpaEntity
+    Ort: Klasse RoomMapperTest
+  /Users/soroshnazari/Desktop/UNI/25:26-WiSe/Projekt/Final/comasys-main/src/test/java/de/hawhamburg/tim/comasys/adapter/out/persistence/mapper/RoomMapperTest.java:39: Fehler: Symbol nicht gefunden
+          Room room = mapper.toDomain(entity);
+          ^
+    Symbol: Klasse Room
+    Ort: Klasse RoomMapperTest
+  100 Fehler
+  15 Warnungen
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 7s
+4 actionable tasks: 1 executed, 3 up-to-date

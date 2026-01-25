@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CoMaSys - Submit a New Talk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#111417] dark:text-white transition-colors duration-200">
+<div class="flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-white dark:bg-background-dark border-b border-[#e5e7eb] dark:border-gray-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-3">
+<div class="text-primary size-8">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6H42L36 24L42 42H6L12 24L6 6Z"></path>
+</svg>
+</div>
+<h2 class="text-xl font-black tracking-tight">CoMaSys</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-primary" href="#">Talks</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Conferences</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User profile avatar of Alex Rivera" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAz5rvxECYSYVF_GoLZWFetWIZ6NUmDzoCi3gp-E0mn8seeDIopKQGrPgnc9AvOi42smnVq8li6jYrg9ZBSK861HjhWeaEGtoJ2Rc3Wiy-ar_Lihv6Rtu3-_yXfrRCiQleYm5d4k3E0KfPLuC6E5oDb5tyIGrNHb3v5NSuJ5Wo5wlPJ9smHQjJNZsawaFWYxl3uO1uvhXdOqqeUvjehUQQSkvTjPZ090CocuNy4UduMAOv0CHdpg47yAS6eDXluXC6vAfDoTg8Wl3Q");'>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-[1000px] mx-auto w-full px-4 py-8">
+<!-- PageHeading -->
+<div class="mb-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-4xl font-black leading-tight tracking-tight dark:text-white">Submit a New Talk</h1>
+<p class="text-[#647187] dark:text-gray-400 text-lg">Help us shape the future of technology by sharing your expertise.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Main Form Area (Step 1) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- ProgressBar Component Integration -->
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-[#e5e7eb] dark:border-gray-800 shadow-sm">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-base font-semibold">Step 1: Talk Information</p>
+</div>
+<p class="text-sm font-bold text-primary bg-primary/10 px-2 py-1 rounded">33% Complete</p>
+</div>
+<div class="w-full bg-[#dcdfe5] dark:bg-gray-700 h-2.5 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 33%;"></div>
+</div>
+<div class="flex justify-between text-xs font-medium text-[#647187] uppercase tracking-wider">
+<span class="text-primary">Info</span>
+<span>Media</span>
+<span>Review</span>
+</div>
+</div>
+</div>
+<!-- Form Card -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-[#e5e7eb] dark:border-gray-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-[#e5e7eb] dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30">
+<h3 class="font-bold text-lg">Talk Details</h3>
+</div>
+<div class="p-6 flex flex-col gap-6">
+<!-- TextField Component: Talk Title -->
+<div class="flex flex-col gap-2">
+<label class="text-base font-semibold text-[#111417] dark:text-gray-200">Talk Title
+<input class="form-input w-full rounded-lg border border-[#dcdfe5] dark:border-gray-700 bg-white dark:bg-gray-800 text-[#111417] dark:text-white focus:ring-2 focus:ring-primary focus:border-primary h-12 px-4 text-base transition-all" placeholder="e.g. Scaling Microservices with WebAssembly" type="text"/>
+<p class="text-xs text-[#647187]">Catchy and descriptive titles perform best.</p>
+</label></div>
+<!-- Markdown Editor Simulation -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center pb-1">
+<label class="text-base font-semibold text-[#111417] dark:text-gray-200">Abstract</label>
+<div class="flex bg-background-light dark:bg-gray-800 p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-bold bg-white dark:bg-gray-700 shadow-sm rounded-md">Write</button>
+<button class="px-3 py-1 text-xs font-medium text-[#647187] hover:text-primary">Preview</button>
+</div>
+</div>
+<textarea class="form-textarea w-full rounded-lg border border-[#dcdfe5] dark:border-gray-700 bg-white dark:bg-gray-800 text-[#111417] dark:text-white focus:ring-2 focus:ring-primary focus:border-primary p-4 text-base font-mono" placeholder="Describe your talk in Markdown format..." rows="8"></textarea>
+<div class="flex items-center gap-2 text-xs text-[#647187]">
+<span class="material-symbols-outlined text-sm">markdown</span>
+                                    Markdown supported (Headers, Lists, Links)
+                                </div>
+</div>
+<!-- Track Selection (Multi-select) -->
+<div class="flex flex-col gap-2">
+<label class="text-base font-semibold text-[#111417] dark:text-gray-200">Conference Track</label>
+<div class="relative group">
+<div class="flex flex-wrap gap-2 p-3 min-h-[48px] border border-[#dcdfe5] dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 cursor-pointer">
+<div class="flex items-center gap-1 bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full border border-primary/20">
+                                            Cloud Native <span class="material-symbols-outlined text-[14px]">close</span>
+</div>
+<div class="flex items-center gap-1 bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full border border-primary/20">
+                                            Performance <span class="material-symbols-outlined text-[14px]">close</span>
+</div>
+<span class="text-[#647187] text-sm py-1 ml-1">Search tracks...</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Footer -->
+<div class="p-6 bg-gray-50 dark:bg-gray-800/30 border-t border-[#e5e7eb] dark:border-gray-800 flex justify-between items-center">
+<button class="px-6 py-2.5 rounded-lg border border-[#dcdfe5] dark:border-gray-700 font-bold text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                Save Draft
+                            </button>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary/5 transition-colors opacity-50 cursor-not-allowed">
+                                    Back
+                                </button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white font-bold text-sm hover:bg-primary/90 shadow-md shadow-primary/20 flex items-center gap-2">
+                                    Continue to Media <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Content -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- ProfileHeader Component -->
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-[#e5e7eb] dark:border-gray-800 shadow-sm">
+<p class="text-xs font-bold uppercase tracking-widest text-[#647187] mb-4">Primary Speaker</p>
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-16 border-2 border-primary/10" data-alt="Alex Rivera profile photo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB54ojJ7IYfCCOPwaWc9YpWc7Imogp0hl7TDeC8nN2pq8aC8q58rw1GYjIRvqGXu1gimOnqkK8F7iADB1xaovK6-hUlLIONDOkXXWOE_3vb1EG-9XsKfp_Eaqop6ygFFJ3tYZJnKPHiLJ3QNZnqoXSW9ZfmpApWZ_OpBqFX126PwMPksIpMOXvW71tPhTfD4nG3AZr2zsQKUkl4_vnqjyFyTc9fNQlkxUrbwbMF0BfX5N2dz5YW-IPV-T95Sb5CvAwSpQymaTW3594");'></div>
+<div class="flex flex-col">
+<p class="text-[#111417] dark:text-white text-lg font-bold leading-tight">Alex Rivera</p>
+<p class="text-primary text-xs font-bold">Primary Speaker</p>
+<p class="text-[#647187] dark:text-gray-400 text-sm">Senior Software Engineer</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-[#e5e7eb] dark:border-gray-800">
+<p class="text-xs text-[#647187] italic leading-relaxed">"Passionate about distributed systems and contributing to open-source communities."</p>
+</div>
+</div>
+<!-- Submission Guide Card -->
+<div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-xl border border-primary/10">
+<h4 class="font-bold text-[#111417] dark:text-white flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+                            Quick Tips
+                        </h4>
+<ul class="text-sm text-[#4a5568] dark:text-gray-300 flex flex-col gap-3">
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                Ensure your title is under 100 characters.
+                            </li>
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                Use clear headings in your abstract.
+                            </li>
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                Pick at least 2 relevant tracks.
+                            </li>
+</ul>
+</div>
+<!-- Support Card -->
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-[#e5e7eb] dark:border-gray-800 shadow-sm">
+<h4 class="font-bold text-sm mb-2">Need help?</h4>
+<p class="text-xs text-[#647187] mb-4">Read our Speaker FAQ or reach out to the program committee.</p>
+<a class="text-primary text-xs font-bold flex items-center gap-1 hover:underline" href="#">
+                            View Submission Guidelines <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+<footer class="py-10 mt-auto border-t border-[#e5e7eb] dark:border-gray-800">
+<div class="max-w-7xl mx-auto px-4 text-center">
+<p class="text-sm text-[#647187]">© 2024 CoMaSys Conference Management System. All rights reserved.</p>
+</div>
+</footer>
+</div>
+</body></html>

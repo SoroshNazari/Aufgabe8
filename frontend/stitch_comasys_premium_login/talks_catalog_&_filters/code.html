@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Talks Catalog &amp; Filters - CoMaSys</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen text-[#111417]">
+<div class="layout-container flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z"></path></svg>
+</div>
+<h2 class="text-[#111417] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">CoMaSys</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+<div class="text-[#647187] flex border-none bg-gray-100 dark:bg-gray-800 items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-gray-100 dark:bg-gray-800 text-[#111417] dark:text-white focus:ring-0 h-full placeholder:text-[#647187] px-4 rounded-r-xl pl-2 text-sm" placeholder="Search talks, speakers..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-6">
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary py-1" href="#">Talks</a>
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Speakers</a>
+<a class="text-[#111417] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Schedule</a>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl size-10 bg-gray-100 dark:bg-gray-800 text-[#111417] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl size-10 bg-gray-100 dark:bg-gray-800 text-[#111417] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBa6ejLSY5sPp2gvwnaHM1mxTZQjLRETL6l9oH4FrHEgCmGTuj_3AWKxWcSwnDU-z7PeZJIRI1JXlZg6lOinwjbnTSU78qs6pk5_BP02_7nb_QtMh55B2sj6DTA8GAMMmqsKlzvj8y9fBUwHXnzYbH0Z-uxMR4eqc_24kex-1tjtkXzEiNU92p2zoLenFfKCcL45WRGVVYgE4BxNPkvHB7lh9eaVEq8cOVDSUis9Ekyfbbqb8cvLlJeDe1pLACZlRtfu_oO86xu9rg");'></div>
+</div>
+</header>
+<!-- Main Layout -->
+<div class="flex flex-1 px-10 py-8 gap-8">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex flex-col shrink-0 gap-6">
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+<div class="flex flex-col mb-6">
+<h1 class="text-[#111417] dark:text-white text-base font-bold">Filters</h1>
+<p class="text-[#647187] text-xs">Refine catalog results</p>
+</div>
+<nav class="flex flex-col gap-1 mb-8">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary cursor-pointer font-semibold text-sm">
+<span class="material-symbols-outlined text-lg">list_alt</span>
+<span>All Talks</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-[#647187] dark:text-gray-400 cursor-pointer text-sm transition-colors">
+<span class="material-symbols-outlined text-lg">bookmark</span>
+<span>My Bookmarks</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-[#647187] dark:text-gray-400 cursor-pointer text-sm transition-colors">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+<span>Drafts</span>
+</div>
+</nav>
+<div class="mb-8">
+<h3 class="text-[#111417] dark:text-white text-sm font-bold mb-3">Difficulty Level</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 group cursor-pointer">
+<input checked="" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/20 bg-transparent" type="checkbox"/>
+<span class="text-sm text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Beginner</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/20 bg-transparent" type="checkbox"/>
+<span class="text-sm text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Intermediate</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/20 bg-transparent" type="checkbox"/>
+<span class="text-sm text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Advanced</span>
+</label>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-[#111417] dark:text-white text-sm font-bold mb-3">Tags</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 group cursor-pointer">
+<input checked="" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/20 bg-transparent" type="checkbox"/>
+<span class="text-sm text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">UI Design</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input checked="" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/20 bg-transparent" type="checkbox"/>
+<span class="text-sm text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Engineering</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/20 bg-transparent" type="checkbox"/>
+<span class="text-sm text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Leadership</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/20 bg-transparent" type="checkbox"/>
+<span class="text-sm text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Security</span>
+</label>
+</div>
+</div>
+<button class="w-full flex items-center justify-center rounded-xl h-10 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                        Clear All Filters
+                    </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col gap-6">
+<!-- View Controls -->
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-2xl font-bold text-[#111417] dark:text-white">Talks Catalog</h2>
+<p class="text-sm text-[#647187]">24 results found for your filters</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex bg-white dark:bg-gray-900 p-1 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+<button class="flex items-center justify-center size-9 rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined text-xl">view_list</span>
+</button>
+<button class="flex items-center justify-center size-9 rounded-lg text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+</button>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-lg">add</span>
+                            Submit Talk
+                        </button>
+</div>
+</div>
+<!-- Data Table (List View) -->
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/50">
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Talk Title</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Speaker</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Difficulty</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Rating</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+<!-- Row 1 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900 dark:text-white">Designing for Scales: Global UI Systems</span>
+<span class="text-xs text-gray-500 mt-1">45 mins • Track A • Room 302</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center border border-gray-200" data-alt="Speaker Alex Rivers" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRT6FGUy5SvMxy0KCb3BIdRPeEHJm0xGD2SXAf8rzNmcgD3Ygpvrpan5O3YcJ6YPV2Fx3rD3359cZ6BCZFlMTr3_fz-J3Nlo_yICLIqXtbcvcz5fEfmI-yu08Tq_0EaDfbqRpeWk0cZ6cbAA4KYhHb5FkNhl328NfWtN6CwnC44T-9LItZLesWhr9yoDZS942jH0JTy2RqOQRvtH1NLfguBdCo_pEEjza8d2WDXZnDJRIx3omslZQmNtWyxtZKpu0r4bXYxBs522c");'></div>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Alex Rivers</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">Advanced</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Accepted</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center text-yellow-400">
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900 dark:text-white">Mastering Tailwind CSS v4 Features</span>
+<span class="text-xs text-gray-500 mt-1">30 mins • Track B • Room 105</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center border border-gray-200" data-alt="Speaker Sarah Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEzhHSMSyb_Ls8mV10MDVv0MmtPX2j1Vn5pijyKrPpJXgP2u5IosOqgTVbyXZIEzlZbfez3wDyZWYyhhg__MzjC7MF2OI0G6bEO1JnAe_RO-EsbPP1kVyGZnH05mE4AQ4DtJU7NQqJD-Y0gB_EhuS-F0WadbTRkNkNix6ZTgYPAKrx47Ji4WbOfQFdv6U1ruaiLSf4S_41KJGEtAfHC6RXYmCU4oaPGN1YMhwjx6iQtWZpyvUmnn50GAe_3q7Q4Ui70d1JoGRbF4Y");'></div>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Sarah Chen</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">Intermediate</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Draft</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center text-yellow-400">
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900 dark:text-white">The Future of AI in Product Management</span>
+<span class="text-xs text-gray-500 mt-1">60 mins • Keynote • Main Hall</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center border border-gray-200" data-alt="Speaker David Miller" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAPxM6PiJl6Q39a9TkjjEDTPwRXskGfBDl9ZXf9n66H38MP1FkCWGGo_XAp1KFvFk0hBdYOfkjgYeX01zmDhn7FSsA5YiJFjD6mD4eUf0ofE27njih3G80LZ16wWxKgMH-epOWfb1pCOGpHaOv8zZ7d_B0KBP2dq9aII3ePVmnJlmehDEHyouD8W_4UAG4e3QFpwp1D4xbG8pNKLrIlrHQyo1WFQ0b3G0BTT082-PgzcbkXF96Be8e56TUcdOSY-8UP7AYOJ9cRMfk");'></div>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">David Miller</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300">Beginner</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Accepted</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center text-yellow-400">
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg active-pill">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+<span class="material-symbols-outlined text-lg">star</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-gray-100 dark:border-gray-800 bg-gray-50/30 dark:bg-gray-800/20">
+<span class="text-xs text-gray-500">Showing 1 to 3 of 24 results</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-xs font-medium bg-primary text-white">1</button>
+<button class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">2</button>
+<button class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">3</button>
+<button class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">Next</button>
+</div>
+</div>
+</div>
+<!-- Section: Grid View Sample (Hidden by default but styled for preview) -->
+<div class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Sample Card -->
+<div class="bg-white dark:bg-gray-900 rounded-xl p-5 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow relative">
+<button class="absolute top-4 right-4 text-primary bg-primary/10 rounded-full p-1.5">
+<span class="material-symbols-outlined text-lg active-pill">bookmark</span>
+</button>
+<div class="flex flex-col gap-3">
+<span class="text-xs font-bold text-primary uppercase tracking-wide">Tech Stack</span>
+<h3 class="text-lg font-bold text-gray-900 dark:text-white leading-tight">Architecture of Distributed Systems</h3>
+<p class="text-sm text-gray-500 line-clamp-2">Exploring the challenges and patterns of modern microservices architecture and cloud-native solutions for high availability...</p>
+<div class="flex items-center gap-3 mt-4 pt-4 border-t border-gray-50 dark:border-gray-800">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Speaker portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDSSVoPSJ2cY-thR1xNK1Up6I5q50EpiLdmb88bWW6jIWs3cDBGzdZGUHwoWGzDmpGjGLVOHHM-JlOfyQW_OrZutDPuvN08-UBJ1KNhNYRFnlok4uAu-VZuG8gjr_wAf1z6Emsr0GcvwAuoDaUpaQ_KGlViwPJxSgEFA0ftBLMo01IEZy-_i9liVyhLFa_GIIKkoyioYmBpyPCAFRsSJA6Mdr8zfQXsc1p2ZGWr9D9VYWyyQ60rCd2mDRcBjO_TpalpYBcyK5l6QK4");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900 dark:text-white">Marcus Thorne</span>
+<span class="text-xs text-gray-500">Principal Architect</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,72 @@
+# --- Gradle Build System ---
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Gradle Caching & User Settings
+.gradle-app.setting
+.task-cache/
+
+# --- IntelliJ IDEA ---
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# --- Eclipse / STS (Falls Kollegen Eclipse nutzen) ---
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+# --- VS Code ---
+.vscode/
+
+# --- NetBeans ---
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# --- Operating System Junk ---
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# --- Logs & Crash Reports ---
+*.log
+*.log.*
+hs_err_pid*
+
+# --- SECURITY & SECRETS (WICHTIG!) ---
+# Niemals Passwörter, API Keys oder lokale Env-Configs committen
+.env
+.env.local
+env.properties
+secrets.properties
+
+# --- OpenAPI Generator ---
+# Generierter Code gehört nicht ins Repo, er wird beim Build erzeugt
+src/main/generated/
+target/

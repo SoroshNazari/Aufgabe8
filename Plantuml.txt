@@ -1,0 +1,72 @@
+@startuml
+
+' Styling
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+hide circle
+
+' Enums
+enum TalkStatus {
+  DRAFT
+  PROPOSED
+  ACCEPTED
+  REJECTED
+  CANCELED
+}
+
+' Entities
+
+class Conference {
+  - id: UUID
+  - name: String
+  - startDate: LocalDate
+  - endDate: LocalDate
+  - primaryColor: String
+  - logoUrl: String
+}
+
+class Room {
+  - id: UUID
+  - name: String
+  - capacity: Integer
+}
+
+class Talk {
+  - id: UUID
+  - title: String
+  - description: String
+  - speakerId: UUID
+  - duration: Duration
+  - status: TalkStatus
+  - roomId: UUID
+  - startTime: OffsetDateTime
+  - endTime: OffsetDateTime
+  - slideUrl: String
+  - ratingSum: Integer
+  - ratingCount: Integer
+}
+
+' Conceptual User (in MVP implemented via InMemory Auth)
+class User {
+  - username: String
+  - role: [ADMIN, SPEAKER, ATTENDEE]
+}
+
+' Relationships
+
+Conference "1" -- "*" Room : contains >
+Conference "1" -- "*" Talk : hosts >
+
+' Talk is scheduled in a Room
+Room "1" -- "0..*" Talk : hosts >
+
+' Talk has a Speaker (User)
+User "1" -- "*" Talk : presents >
+
+note right of Talk
+  Simplified Rating:
+  average = ratingSum / ratingCount
+  (No separate Rating entity in MVP)
+end note
+
+@enduml

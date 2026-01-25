@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Feedback &amp; Confirmation Modals - CoMaSys</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2f75e4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111417] dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f2f4] dark:border-gray-800 bg-white dark:bg-gray-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-[#111417] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6H42L36 24L42 42H6L12 24L6 6Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">CoMaSys</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Conferences</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors text-primary" href="#">Feedback</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Settings</a>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200 dark:border-gray-700" data-alt="User profile avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtJh45G1ljtThfKcajcEFaOFrUqrq42_hLAOxfnd8LgL2nXV1RYouaTMTVLI41qkAQtg37QStUcANKaXw3uhldqMMHDMScT3kYiHgEZa0DYf_KVE8cY48MoKyDkIw73p5KNQTJCIUTm54vc2xb7NOdUUNerOjGQGMH2g4rNdciKWdvy2HRXFedkE8v4YuXZZfHJtyiUF4MeBexcmn3tdE8oqnZ4vSfj63SubroYsYfElEXXvWG1q8Ljy9xGdrD0sB96eIZLa_NfKM");'></div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-4 py-12">
+<div class="text-center mb-12">
+<h1 class="text-[#111417] dark:text-white tracking-light text-[32px] font-bold leading-tight pb-3">Feedback &amp; Confirmation Modals</h1>
+<p class="text-gray-500 dark:text-gray-400">Design showcase of CoMaSys interface patterns for user engagement and safety.</p>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-12 items-start">
+<!-- 1. Feedback Modal Variant -->
+<div class="flex flex-col items-center">
+<div class="w-full mb-6">
+<h2 class="text-[#111417] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 border-b border-gray-100 dark:border-gray-800">1. Feedback Modal</h2>
+</div>
+<!-- Modal UI -->
+<div class="w-[500px] bg-white dark:bg-gray-900 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+<div class="p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-xl font-bold">Rate your experience</h3>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Sentiment Selection -->
+<div class="flex gap-4 mb-6">
+<button class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 border-primary bg-primary/10 text-primary font-bold transition-all">
+<span class="material-symbols-outlined filled">thumb_up</span>
+                                Good
+                            </button>
+<button class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-gray-300 transition-all">
+<span class="material-symbols-outlined">thumb_down</span>
+                                Bad
+                            </button>
+</div>
+<!-- Star Rating -->
+<div class="mb-6">
+<label class="block text-sm font-medium mb-3 text-gray-700 dark:text-gray-300">How would you rate the content?</label>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-primary text-3xl filled cursor-pointer">star</span>
+<span class="material-symbols-outlined text-primary text-3xl filled cursor-pointer">star</span>
+<span class="material-symbols-outlined text-primary text-3xl filled cursor-pointer">star</span>
+<span class="material-symbols-outlined text-primary text-3xl filled cursor-pointer">star</span>
+<span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-3xl cursor-pointer">star</span>
+</div>
+</div>
+<!-- Quick Tags -->
+<div class="mb-6">
+<label class="block text-sm font-medium mb-3 text-gray-700 dark:text-gray-300">What stood out to you?</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-full bg-primary text-white text-sm font-medium">Inspiring</button>
+<button class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-sm font-medium hover:bg-gray-200">Technical</button>
+<button class="px-3 py-1.5 rounded-full bg-primary text-white text-sm font-medium">Well-organized</button>
+<button class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-sm font-medium hover:bg-gray-200">Too long</button>
+<button class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-sm font-medium hover:bg-gray-200">Networking</button>
+</div>
+</div>
+<!-- Textarea -->
+<div class="mb-6">
+<label class="block text-sm font-medium mb-3 text-gray-700 dark:text-gray-300">Any additional thoughts?</label>
+<textarea class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-transparent focus:ring-primary focus:border-primary placeholder-gray-400" placeholder="Tell us more about your experience..." rows="3"></textarea>
+</div>
+<!-- Footer -->
+<div class="flex justify-end gap-3 mt-8">
+<button class="px-4 py-2 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">Cancel</button>
+<button class="px-6 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-colors">Submit Feedback</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Delete Confirmation Modal Variant -->
+<div class="flex flex-col items-center">
+<div class="w-full mb-6">
+<h2 class="text-[#111417] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 border-b border-gray-100 dark:border-gray-800">2. Delete Confirmation</h2>
+</div>
+<!-- Modal UI -->
+<div class="w-[450px] bg-white dark:bg-gray-900 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+<div class="p-6">
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center justify-center size-12 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600">
+<span class="material-symbols-outlined text-3xl">warning</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Delete Conference?</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">High-risk action</p>
+</div>
+</div>
+<div class="bg-red-50 dark:bg-red-900/10 border-l-4 border-red-500 p-4 mb-6 rounded-r">
+<p class="text-sm text-red-800 dark:text-red-300 leading-relaxed">
+                                This action cannot be undone. All data associated with <strong>'Annual Tech Summit 2024'</strong> will be permanently lost from our servers.
+                            </p>
+</div>
+<div class="mb-6">
+<label class="block text-sm font-medium mb-3 text-gray-700 dark:text-gray-300">
+                                Please type the name of the conference to confirm:
+                            </label>
+<input class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-transparent focus:ring-red-500 focus:border-red-500 placeholder-gray-400" placeholder="Annual Tech Summit 2024" type="text"/>
+</div>
+<!-- Footer -->
+<div class="flex flex-col gap-3 mt-8">
+<button class="w-full py-2.5 bg-red-600 text-white text-sm font-bold rounded-lg hover:bg-red-700 transition-colors shadow-lg shadow-red-500/20">
+                                Delete Permanently
+                            </button>
+<button class="w-full py-2.5 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors border border-gray-200 dark:border-gray-700">
+                                Cancel, Keep Conference
+                            </button>
+</div>
+</div>
+</div>
+<!-- Helper Note -->
+<div class="mt-6 p-4 max-w-[400px] bg-blue-50 dark:bg-primary/10 rounded-lg border border-primary/20">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-xs text-primary/80 leading-normal">
+<strong>Security Design Note:</strong> This modal uses the "Confirmation Pattern" which requires manual input to enable destructive actions, reducing accidental clicks in critical management flows.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Background Pattern/Dimmer Simulation -->
+<div class="fixed inset-0 bg-black/5 dark:bg-black/20 -z-10 pointer-events-none"></div>
+</body></html>

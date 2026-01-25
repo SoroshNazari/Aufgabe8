@@ -1,0 +1,181 @@
+plugins {
+
+    id 'java'
+
+    id 'org.springframework.boot' version '3.4.1' // Downgraded to stable version compatible with Gradle 8.11
+
+    id 'io.spring.dependency-management' version '1.1.7'
+
+// WICHTIG: Das brauchen wir für den API-First Ansatz
+    id "org.openapi.generator" version "7.10.0"
+    
+    // Test Coverage
+    id 'jacoco'
+}
+
+
+group = 'de.hawhamburg.tim.comasys'
+
+version = '0.0.1-SNAPSHOT'
+
+
+java {
+
+    toolchain {
+
+        languageVersion = JavaLanguageVersion.of(21)
+
+    }
+
+}
+
+
+configurations {
+
+    compileOnly {
+
+        extendsFrom annotationProcessor
+
+    }
+
+}
+
+
+repositories {
+
+    mavenCentral()
+
+}
+
+
+dependencies {
+
+// --- Deine Spring Boot 4 Basics ---
+// WebMVC ist in starter-web enthalten, wir nehmen den Standard-Starter für volle Kompatibilität
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+
+// --- Datenbank ---
+
+    runtimeOnly 'com.h2database:h2'
+
+// Falls der Initializr das extra wollte, lassen wir es drin (Legacy protection)
+
+// implementation 'org.springframework.boot:spring-boot-h2console'
+
+
+// --- Tools & Boilerplate ---
+
+    compileOnly 'org.projectlombok:lombok'
+
+    developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+
+
+// --- Documentation (Swagger UI) ---
+
+// Checken ob die 2.3.0 mit Boot 4 läuft, sonst müssen wir hier später updaten
+
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
+
+
+// --- MAPPING (MapStruct) - ESSENZIELL für Hexagonal ---
+
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+
+
+// Annotation Processors: WICHTIGE REIHENFOLGE!
+
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+    annotationProcessor 'org.projectlombok:lombok'
+
+
+// --- Testing ---
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+}
+
+
+// --- OpenAPI Generator Konfiguration ---
+
+openApiGenerate {
+
+    generatorName = "spring"
+
+    inputSpec = "$rootDir/src/main/resources/openapi.yaml".toString()
+
+    outputDir = "$buildDir/generated".toString()
+
+    apiPackage = "de.hawhamburg.tim.comasys.adapter.in.web.api"
+
+    modelPackage = "de.hawhamburg.tim.comasys.adapter.in.web.model"
+
+    configOptions = [
+
+            interfaceOnly: "true",
+
+            useSpringBoot3: "true", // Das generiert Jakarta-Imports, die auch für Boot 4 passen sollten
+
+            skipDefaultInterface: "true",
+
+            useTags: "true",
+
+            documentationProvider: "none",
+
+            openApiNullable: "false"
+
+    ]
+
+}
+
+
+sourceSets {
+    main {
+        java {
+            srcDirs += ["$buildDir/generated/src/main/java"]
+        }
+    }
+}
+
+springBoot {
+    mainClass = 'de.hawhamburg.tim.comasys.ComasysBackendApplication'
+}
+
+
+compileJava.dependsOn tasks.openApiGenerate
+
+
+tasks.named('test') {
+
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                '**/adapter/in/web/api/**',
+                '**/adapter/in/web/model/**',
+                '**/adapter/out/persistence/entity/**',
+                '**/adapter/out/persistence/*Adapter.class',
+                '**/ComasysBackendApplication.class'
+            ])
+        }))
+    }
+}

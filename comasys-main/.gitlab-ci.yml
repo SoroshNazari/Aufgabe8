@@ -1,0 +1,51 @@
+# Wir nutzen ein offizielles Image mit Java 21
+image: eclipse-temurin:21-jdk-jammy
+
+# Umgebungsvariablen für Gradle optimieren
+variables:
+  # Gradle Daemon ausschalten, da CI-Umgebungen flüchtig sind
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  # Maven Repo Pfad definieren für besseres Caching
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+stages:
+  - build
+  - test
+
+# Globales Caching
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .gradle/wrapper
+    - .gradle/caches
+
+# Der Build-Job
+build-app:
+  stage: build
+  script:
+    - chmod +x gradlew
+    - ./gradlew clean build -x test
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 week
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Der Test-Job (KORRIGIERT)
+test-app:
+  stage: test
+  needs: ["build-app"]
+  script:
+    - chmod +x gradlew # Auch hier sicherheitshalber ausführbar machen
+    - ./gradlew test
+  artifacts:          # <--- DAS HAT GEFEHLT (Parent Key)
+    when: always      # Wichtig: Reports auch bei Fail hochladen
+    reports:          # <--- Jetzt ist es korrekt eingerückt
+      junit: build/test-results/test/**/TEST-*.xml
+  rules:              # Gleiche Regeln wie beim Build, sonst läuft Test manchmal ins Leere
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

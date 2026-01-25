@@ -20,51 +20,59 @@ jobs:
       
       - name: Install Docker Compose
         run: |
-          # Check if docker compose (V2) is available
-          if docker compose version &> /dev/null 2>&1; then
-            echo "✅ Docker Compose V2 is available"
+          # Function to check if docker compose works
+          check_docker_compose() {
+            docker compose version &> /dev/null 2>&1 && return 0 || return 1
+          }
+          
+          # Check if docker compose (V2) is already available
+          if check_docker_compose; then
+            echo "✅ Docker Compose V2 is already available"
             docker compose version
+            echo "DOCKER_COMPOSE_CMD=docker compose" >> $GITHUB_ENV
           else
             echo "⚠️ Docker Compose V2 not found, installing..."
             # Install Docker Compose V2 plugin
             mkdir -p ~/.docker/cli-plugins/
             curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
             chmod +x ~/.docker/cli-plugins/docker-compose
-            # Add to PATH for current session
-            export PATH="$HOME/.docker/cli-plugins:$PATH"
-            # Verify installation
-            if docker compose version &> /dev/null 2>&1; then
+            
+            # Verify V2 installation
+            if check_docker_compose; then
               echo "✅ Docker Compose V2 installed successfully"
               docker compose version
+              echo "DOCKER_COMPOSE_CMD=docker compose" >> $GITHUB_ENV
             else
-              echo "❌ Failed to install Docker Compose V2, trying standalone version..."
+              echo "❌ Docker Compose V2 installation failed, installing standalone version..."
               # Fallback: Install standalone docker-compose
               sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
               sudo chmod +x /usr/local/bin/docker-compose
-              docker-compose --version
-              # Create alias for docker compose
-              echo 'alias "docker compose"="docker-compose"' >> ~/.bashrc
+              
+              # Verify standalone installation
+              if docker-compose --version &> /dev/null 2>&1; then
+                echo "✅ Standalone docker-compose installed successfully"
+                docker-compose --version
+                echo "DOCKER_COMPOSE_CMD=docker-compose" >> $GITHUB_ENV
+              else
+                echo "❌ Failed to install Docker Compose"
+                exit 1
+              fi
             fi
           fi
+          
+          # Verify the command works
+          echo "Testing Docker Compose command..."
+          $DOCKER_COMPOSE_CMD version
       
       - name: Build images
         run: |
-          # Try docker compose first, fallback to docker-compose
-          if docker compose version &> /dev/null 2>&1; then
-            docker compose build --progress=plain
-          else
-            docker-compose build
-          fi
+          ${{ env.DOCKER_COMPOSE_CMD }} build --progress=plain
       
       - name: Start services
         run: |
-          # Try docker compose first, fallback to docker-compose
-          if docker compose version &> /dev/null 2>&1; then
-            docker compose up -d --wait
-          else
-            docker-compose up -d
-            sleep 10  # Wait for services to start
-          fi
+          ${{ env.DOCKER_COMPOSE_CMD }} up -d
+          # Wait for services to be ready
+          sleep 15
       
       - name: Wait for services to be ready
         run: |
@@ -88,37 +96,21 @@ jobs:
         if: always()
         run: |
           echo "=== Backend Logs ==="
-          if docker compose version &> /dev/null 2>&1; then
-            docker compose logs --tail=100 backend || echo "Could not retrieve backend logs"
-          else
-            docker-compose logs --tail=100 backend || echo "Could not retrieve backend logs"
-          fi
+          ${{ env.DOCKER_COMPOSE_CMD }} logs --tail=100 backend || echo "Could not retrieve backend logs"
       
       - name: Check frontend logs
         if: always()
         run: |
           echo "=== Frontend Logs ==="
-          if docker compose version &> /dev/null 2>&1; then
-            docker compose logs --tail=100 frontend || echo "Could not retrieve frontend logs"
-          else
-            docker-compose logs --tail=100 frontend || echo "Could not retrieve frontend logs"
-          fi
+          ${{ env.DOCKER_COMPOSE_CMD }} logs --tail=100 frontend || echo "Could not retrieve frontend logs"
       
       - name: Check service status
         if: always()
         run: |
           echo "=== Service Status ==="
-          if docker compose version &> /dev/null 2>&1; then
-            docker compose ps
-          else
-            docker-compose ps
-          fi
+          ${{ env.DOCKER_COMPOSE_CMD }} ps
       
       - name: Stop services
         if: always()
         run: |
-          if docker compose version &> /dev/null 2>&1; then
-            docker compose down -v || true
-          else
-            docker-compose down -v || true
-          fi
+          ${{ env.DOCKER_COMPOSE_CMD }} down -v || true

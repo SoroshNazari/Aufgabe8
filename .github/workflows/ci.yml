@@ -134,11 +134,12 @@ jobs:
         continue-on-error: false
       
       - name: Run frontend tests
-        run: npm run test:run
+        run: npm run test:run -- --reporter=verbose
         working-directory: frontend/comasys-frontend
         continue-on-error: false
         env:
           CI: true
+          NODE_ENV: test
       
       - name: Upload frontend test results
         if: always()

@@ -246,28 +246,129 @@ npm run test:e2e:debug
 
 ## 🔄 CI/CD Pipeline
 
-Die CI/CD Pipeline läuft automatisch bei jedem Push und Pull Request auf allen Branches.
+Die CI/CD Pipeline läuft automatisch bei jedem Push und Pull Request auf **allen Branches**.
+
+### Trigger
+
+- **Push** auf jeden Branch
+- **Pull Request** zu jedem Branch
+- **Manuell** über GitHub Actions UI (`workflow_dispatch`)
 
 ### Pipeline Jobs
 
-1. **Backend Tests**: Unit Tests + Integration Tests + Coverage
-2. **Frontend Tests**: Unit Tests + Type Check + Build
-3. **Build Backend**: JAR Build
-4. **Security Scan**: Trivy Scan (schlägt bei CRITICAL/HIGH fehl)
-5. **E2E Tests**: Playwright Tests (27 Tests)
+Die Pipeline besteht aus 5 Jobs, die sequenziell oder parallel ausgeführt werden:
+
+#### 1. Backend Tests
+- **Name**: `backend-tests`
+- **Führt aus**: 
+  - `./gradlew clean test jacocoTestReport`
+  - Unit Tests + Integration Tests
+  - Coverage Report (Jacoco)
+- **Status**: `continue-on-error: false` → Pipeline schlägt fehl bei Fehlern
+- **Artifacts**: Test-Ergebnisse, Coverage Report
+
+#### 2. Frontend Tests
+- **Name**: `frontend-tests`
+- **Führt aus**:
+  - `npm run lint` (optional, kann fehlschlagen)
+  - `npx tsc --noEmit` (Type Check)
+  - `npm run test:run` (Vitest Unit Tests)
+  - `npm run build` (Build)
+- **Status**: `continue-on-error: false` → Pipeline schlägt fehl bei Fehlern
+- **Artifacts**: Test-Ergebnisse, Build-Artefakte
+
+#### 3. Build Backend
+- **Name**: `build-backend`
+- **Führt aus**: `./gradlew build -x test`
+- **Abhängigkeit**: Läuft nur wenn `backend-tests` erfolgreich
+- **Status**: `continue-on-error: false`
+- **Artifacts**: JAR-Datei
+
+#### 4. Security Scan
+- **Name**: `security-scan`
+- **Führt aus**: Trivy Vulnerability Scanner
+  - Backend Scan: `./comasys-main`
+  - Frontend Scan: `./frontend/comasys-frontend`
+- **Severity Filter**: Nur `CRITICAL` und `HIGH`
+- **Status**: `continue-on-error: false` → Pipeline schlägt fehl bei CRITICAL/HIGH
+- **Upload**: SARIF-Dateien zu GitHub Security Tab
+- **Hinweis**: MEDIUM/LOW Vulnerabilities werden nur gemeldet, stoppen die Pipeline nicht
+
+#### 5. E2E Tests
+- **Name**: `e2e-tests`
+- **Führt aus**: 
+  - Startet Backend (`./gradlew bootRun`)
+  - Startet Frontend (`npm run dev`)
+  - `npm run test:e2e` (27 Playwright Tests)
+- **Abhängigkeit**: Läuft nur wenn `build-backend` und `frontend-tests` erfolgreich
+- **Status**: `continue-on-error: false` → Pipeline schlägt fehl bei Fehlern
+- **Artifacts**: Test-Ergebnisse, HTML Report
+
+### Pipeline Ablauf
+
+```
+┌─────────────────┐
+│  Backend Tests  │ ──┐
+└─────────────────┘   │
+                      ├──> ┌─────────────────┐
+┌─────────────────┐   │    │  Build Backend   │
+│ Frontend Tests  │ ──┼───>└─────────────────┘
+└─────────────────┘   │         │
+                      │         │
+                      │         ▼
+                      │    ┌─────────────────┐
+                      └───>│  Security Scan  │
+                           └─────────────────┘
+                                  │
+                                  ▼
+                           ┌─────────────────┐
+                           │   E2E Tests      │
+                           └─────────────────┘
+```
 
 ### Pipeline Status
 
 Die Pipeline schlägt fehl, wenn:
-- Backend Tests fehlschlagen
-- Frontend Tests fehlschlagen
-- Build fehlschlägt
-- CRITICAL oder HIGH Security Vulnerabilities gefunden werden
-- E2E Tests fehlschlagen
+- ❌ Backend Tests fehlschlagen
+- ❌ Frontend Tests fehlschlagen
+- ❌ Type Check fehlschlägt
+- ❌ Build fehlschlägt
+- ❌ CRITICAL oder HIGH Security Vulnerabilities gefunden werden
+- ❌ E2E Tests fehlschlagen
+
+Die Pipeline läuft weiter bei:
+- ⚠️ Linter-Warnungen (nur gemeldet)
+- ⚠️ MEDIUM/LOW Security Vulnerabilities (nur gemeldet)
 
 ### Pipeline ansehen
 
-GitHub Actions: `https://github.com/SoroshNazari/Aufgabe8/actions`
+- **GitHub Actions**: https://github.com/SoroshNazari/Aufgabe8/actions
+- **Status Badge**: Wird automatisch in GitHub angezeigt
+- **Artifacts**: Verfügbar für 7-30 Tage nach Pipeline-Lauf
+
+### Lokale Pipeline-Tests
+
+Um die Pipeline lokal zu testen, kannst du die einzelnen Schritte manuell ausführen:
+
+```bash
+# Backend Tests
+cd comasys-main
+./gradlew clean test jacocoTestReport
+
+# Frontend Tests
+cd frontend/comasys-frontend
+npm run lint
+npx tsc --noEmit
+npm run test:run
+npm run build
+
+# Security Scan (benötigt Trivy)
+trivy fs ./comasys-main --severity CRITICAL,HIGH
+trivy fs ./frontend/comasys-frontend --severity CRITICAL,HIGH
+
+# E2E Tests (Backend + Frontend müssen laufen)
+npm run test:e2e
+```
 
 ## 🐳 Docker
 

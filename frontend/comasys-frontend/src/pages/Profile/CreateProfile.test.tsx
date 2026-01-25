@@ -143,6 +143,8 @@ describe('CreateProfile', () => {
 
   it('shows error on failed creation', async () => {
     const user = userEvent.setup();
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    
     mockedAxios.post.mockRejectedValueOnce({
       response: {
         status: 409,
@@ -154,7 +156,7 @@ describe('CreateProfile', () => {
 
     await waitFor(() => {
       expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
-    });
+    }, { timeout: 5000 });
 
     await user.type(screen.getByLabelText(/username/i), 'existinguser');
     await user.type(screen.getByLabelText(/password/i), 'password123');

@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!-- Security headers are set via server (nginx/vite), not meta tags to avoid conflicts -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    
     <!-- SEO Meta Tags -->
     <title>Comasys - Conference Management System</title>
     <meta name="description" content="Comasys is a modern conference management system for organizing talks, speakers, and attendees efficiently." />
@@ -14,10 +17,6 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Comasys - Conference Management System" />
     <meta property="og:description" content="Organize conferences, manage talks, and connect speakers with attendees." />
-    
-    <!-- Performance: Preconnect to API origin -->
-    <link rel="preconnect" href="http://localhost:8080" crossorigin />
-    <link rel="dns-prefetch" href="http://localhost:8080" />
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />

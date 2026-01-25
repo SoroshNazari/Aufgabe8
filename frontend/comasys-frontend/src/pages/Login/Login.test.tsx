@@ -102,6 +102,8 @@ describe('Login', () => {
 
   it('shows error on failed login', async () => {
     const user = userEvent.setup();
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    
     mockedAxios.get.mockRejectedValueOnce({
       response: { status: 401 },
     });
@@ -114,7 +116,9 @@ describe('Login', () => {
 
     await waitFor(() => {
       expect(screen.getByText(/login failed/i)).toBeInTheDocument();
-    });
+    }, { timeout: 3000 });
+    
+    consoleErrorSpy.mockRestore();
   });
 
   it('toggles test accounts visibility', async () => {

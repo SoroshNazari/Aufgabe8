@@ -30,17 +30,41 @@ jobs:
             mkdir -p ~/.docker/cli-plugins/
             curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
             chmod +x ~/.docker/cli-plugins/docker-compose
+            # Add to PATH for current session
+            export PATH="$HOME/.docker/cli-plugins:$PATH"
             # Verify installation
-            docker compose version || (echo "Failed to install Docker Compose V2" && exit 1)
+            if docker compose version &> /dev/null 2>&1; then
+              echo "✅ Docker Compose V2 installed successfully"
+              docker compose version
+            else
+              echo "❌ Failed to install Docker Compose V2, trying standalone version..."
+              # Fallback: Install standalone docker-compose
+              sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+              sudo chmod +x /usr/local/bin/docker-compose
+              docker-compose --version
+              # Create alias for docker compose
+              echo 'alias "docker compose"="docker-compose"' >> ~/.bashrc
+            fi
           fi
       
       - name: Build images
         run: |
-          docker compose build --progress=plain
+          # Try docker compose first, fallback to docker-compose
+          if docker compose version &> /dev/null 2>&1; then
+            docker compose build --progress=plain
+          else
+            docker-compose build
+          fi
       
       - name: Start services
         run: |
-          docker compose up -d --wait
+          # Try docker compose first, fallback to docker-compose
+          if docker compose version &> /dev/null 2>&1; then
+            docker compose up -d --wait
+          else
+            docker-compose up -d
+            sleep 10  # Wait for services to start
+          fi
       
       - name: Wait for services to be ready
         run: |
@@ -64,21 +88,37 @@ jobs:
         if: always()
         run: |
           echo "=== Backend Logs ==="
-          docker compose logs --tail=100 backend || echo "Could not retrieve backend logs"
+          if docker compose version &> /dev/null 2>&1; then
+            docker compose logs --tail=100 backend || echo "Could not retrieve backend logs"
+          else
+            docker-compose logs --tail=100 backend || echo "Could not retrieve backend logs"
+          fi
       
       - name: Check frontend logs
         if: always()
         run: |
           echo "=== Frontend Logs ==="
-          docker compose logs --tail=100 frontend || echo "Could not retrieve frontend logs"
+          if docker compose version &> /dev/null 2>&1; then
+            docker compose logs --tail=100 frontend || echo "Could not retrieve frontend logs"
+          else
+            docker-compose logs --tail=100 frontend || echo "Could not retrieve frontend logs"
+          fi
       
       - name: Check service status
         if: always()
         run: |
           echo "=== Service Status ==="
-          docker compose ps
+          if docker compose version &> /dev/null 2>&1; then
+            docker compose ps
+          else
+            docker-compose ps
+          fi
       
       - name: Stop services
         if: always()
         run: |
-          docker compose down -v || true
+          if docker compose version &> /dev/null 2>&1; then
+            docker compose down -v || true
+          else
+            docker-compose down -v || true
+          fi

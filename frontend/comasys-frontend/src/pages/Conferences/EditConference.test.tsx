@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MantineProvider } from '@mantine/core';
 import { EditConference } from './EditConference';
+import type { ConferenceDTO } from '../../api/models/ConferenceDTO';
 import React from 'react';
 import * as api from '../../api';
 
@@ -149,7 +150,7 @@ describe('EditConference', () => {
     });
 
     it('calls createConference on successful form submission', async () => {
-      vi.mocked(api.ConferencesService.createConference).mockResolvedValue({ id: 'new-conf-id' } as any);
+      vi.mocked(api.ConferencesService.createConference).mockResolvedValue({ id: 'new-conf-id' } as ConferenceDTO);
 
       const user = userEvent.setup();
       renderNewConference(true);
@@ -200,7 +201,7 @@ describe('EditConference', () => {
 
     it('calls updateConference on form submission for editing', async () => {
       vi.mocked(api.ConferencesService.getConferences).mockResolvedValue(mockConferences);
-      vi.mocked(api.ConferencesService.updateConference).mockResolvedValue({ id: 'conf-123' } as any);
+      vi.mocked(api.ConferencesService.updateConference).mockResolvedValue({ id: 'conf-123' } as ConferenceDTO);
 
       const user = userEvent.setup();
       renderEditConference('conf-123', true);
@@ -254,7 +255,7 @@ describe('EditConference', () => {
 
     it('shows loading overlay during mutation', async () => {
       vi.mocked(api.ConferencesService.createConference).mockImplementation(
-        () => new Promise(resolve => setTimeout(() => resolve({ id: 'new' } as any), 1000))
+        () => new Promise<ConferenceDTO>(resolve => setTimeout(() => resolve({ id: 'new' } as ConferenceDTO), 1000))
       );
 
       renderNewConference(true);

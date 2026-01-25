@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MantineProvider } from '@mantine/core';
 import { ConferenceList } from './ConferenceList';
 import { ConferencesService } from '../../api';
+import type { ConferenceDTO } from '../../api/models/ConferenceDTO';
 import React from 'react';
 
 vi.mock('../../api', () => ({
@@ -60,7 +61,7 @@ describe('ConferenceList', () => {
   });
 
   it('renders conference list', async () => {
-    vi.mocked(ConferencesService.getConferences).mockResolvedValueOnce(mockConferences as any);
+    vi.mocked(ConferencesService.getConferences).mockResolvedValueOnce(mockConferences as ConferenceDTO[]);
 
     renderWithProviders(<ConferenceList />);
 
@@ -77,7 +78,7 @@ describe('ConferenceList', () => {
 
   it('shows loading state', () => {
     vi.mocked(ConferencesService.getConferences).mockImplementation(
-      () => new Promise(() => {}) as any // Never resolves
+      () => new Promise<ConferenceDTO[]>(() => {}) // Never resolves
     );
 
     renderWithProviders(<ConferenceList />);

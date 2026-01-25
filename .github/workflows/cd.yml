@@ -30,7 +30,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
       
       - name: Build and push backend image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: ./comasys-main
           file: ./comasys-main/Dockerfile
@@ -41,7 +41,7 @@ jobs:
             ${{ secrets.DOCKER_USERNAME }}/comasys-backend:${{ github.ref_name }}
       
       - name: Build and push frontend image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: ./frontend/comasys-frontend
           file: ./frontend/comasys-frontend/Dockerfile

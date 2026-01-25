@@ -168,5 +168,7 @@ describe('CreateProfile', () => {
     await waitFor(() => {
       expect(mockedAxios.post).toHaveBeenCalled();
     }, { timeout: 3000 });
+    
+    consoleErrorSpy.mockRestore();
   });
 });

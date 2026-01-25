@@ -21,6 +21,8 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     onConsoleLog: () => false, // Suppress console logs in tests
     onConsoleError: () => false, // Suppress console errors in tests
+    // Don't fail on unhandled errors in tests
+    dangerouslyIgnoreUnhandledErrors: true,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],

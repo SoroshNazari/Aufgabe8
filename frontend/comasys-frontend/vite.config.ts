@@ -1,10 +1,12 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { blockMetadataEndpoints } from './vite-plugin-block-metadata'
+import { securityHeaders } from './vite-plugin-security-headers'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), securityHeaders(), blockMetadataEndpoints()],
   server: {
     proxy: {
       '/api': {
@@ -73,6 +75,43 @@ export default defineConfig({
     chunkSizeWarningLimit: 500,
     // Target modern browsers
     target: 'es2020',
+  },
+  // Preview server configuration (production-like build served locally)
+  preview: {
+    port: 4173,
+    headers: {
+      'X-Frame-Options': 'SAMEORIGIN',
+      'X-Content-Type-Options': 'nosniff',
+      'X-XSS-Protection': '1; mode=block',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      // Strict CSP for production build (no unsafe-eval, no unsafe-inline for scripts)
+      // Note: unsafe-inline for styles is required for Mantine UI
+      'Content-Security-Policy': [
+        "default-src 'self'",
+        "script-src 'self'",
+        "script-src-elem 'self'",
+        "script-src-attr 'none'",
+        "style-src 'self' 'unsafe-inline'",
+        "style-src-elem 'self' 'unsafe-inline'",
+        "style-src-attr 'unsafe-inline'",
+        "img-src 'self' data: https:",
+        "font-src 'self' data:",
+        "connect-src 'self' http://localhost:8080",
+        "media-src 'self'",
+        "object-src 'none'",
+        "child-src 'self'",
+        "frame-src 'self'",
+        "worker-src 'self' blob:",
+        "frame-ancestors 'self'",
+        "form-action 'self'",
+        "base-uri 'self'",
+        "manifest-src 'self'",
+        "upgrade-insecure-requests",
+      ].join('; '),
+      // HSTS (only for HTTPS, but set anyway for completeness)
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+    },
   },
   // Optimize dependencies
   optimizeDeps: {

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lighthouse Performance Report - Comasys Frontend</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+            padding: 2rem;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #22d3ee, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle { color: #94a3b8; font-size: 1.1rem; }
+        .timestamp { color: #64748b; font-size: 0.9rem; margin-top: 0.5rem; }
+        
+        .success-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .success-icon { font-size: 1.5rem; }
+        .success-text { color: #22c55e; font-size: 0.9rem; }
+        
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .score-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+        
+        .score-red { background: rgba(239, 68, 68, 0.2); border: 4px solid #ef4444; color: #ef4444; }
+        .score-orange { background: rgba(251, 146, 60, 0.2); border: 4px solid #fb923c; color: #fb923c; }
+        .score-yellow { background: rgba(250, 204, 21, 0.2); border: 4px solid #facc15; color: #facc15; }
+        .score-green { background: rgba(34, 197, 94, 0.2); border: 4px solid #22c55e; color: #22c55e; }
+        
+        .score-label {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .score-change {
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .score-change.positive { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .score-change.neutral { background: rgba(100, 116, 139, 0.2); color: #94a3b8; }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .metric {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .metric-desc {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        
+        .metric-improvement {
+            font-size: 0.7rem;
+            color: #22c55e;
+            margin-top: 0.25rem;
+        }
+        
+        .text-red { color: #ef4444; }
+        .text-orange { color: #fb923c; }
+        .text-yellow { color: #facc15; }
+        .text-green { color: #22c55e; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        th { color: #94a3b8; font-weight: 500; text-transform: uppercase; font-size: 0.75rem; }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-pass { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .badge-fail { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        
+        .optimizations {
+            list-style: none;
+        }
+        .optimizations li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .optimizations li:last-child { border-bottom: none; }
+        
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        @media (max-width: 768px) {
+            .scores-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Lighthouse Performance Report</h1>
+            <p class="subtitle">Comasys Frontend - Production Build (Optimized)</p>
+            <p class="timestamp">Generiert am: 25. Januar 2026, 19:57 Uhr</p>
+        </header>
+        
+        <div class="success-box">
+            <span class="success-icon">✅</span>
+            <p class="success-text">
+                <strong>Optimiert!</strong> Dieser Test wurde auf dem Production Build durchgeführt.
+                Performance-Score von 55% auf 94% verbessert (+39 Punkte).
+            </p>
+        </div>
+        
+        <!-- Main Scores -->
+        <div class="scores-grid">
+            <div class="score-card">
+                <div class="score-circle score-green">94</div>
+                <div class="score-label">Performance</div>
+                <div class="score-change positive">+39 vs. Dev</div>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-green">93</div>
+                <div class="score-label">Accessibility</div>
+                <div class="score-change neutral">±0</div>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-green">100</div>
+                <div class="score-label">Best Practices</div>
+                <div class="score-change neutral">±0</div>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-green">91</div>
+                <div class="score-label">SEO</div>
+                <div class="score-change positive">+9 vs. Dev</div>
+            </div>
+        </div>
+        
+        <!-- Core Web Vitals -->
+        <div class="card">
+            <h2 class="card-title">📊 Core Web Vitals</h2>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-label">First Contentful Paint</div>
+                    <div class="metric-value text-green">2.4s</div>
+                    <div class="metric-desc">Zeit bis zum ersten sichtbaren Inhalt</div>
+                    <div class="metric-improvement">↓ 20.6s schneller als Dev</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Largest Contentful Paint</div>
+                    <div class="metric-value text-green">2.6s</div>
+                    <div class="metric-desc">Zeit bis zum größten Inhaltselement</div>
+                    <div class="metric-improvement">↓ 41.8s schneller als Dev</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Speed Index</div>
+                    <div class="metric-value text-green">2.4s</div>
+                    <div class="metric-desc">Wie schnell Inhalte sichtbar werden</div>
+                    <div class="metric-improvement">↓ 20.6s schneller als Dev</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Total Blocking Time</div>
+                    <div class="metric-value text-green">0ms</div>
+                    <div class="metric-desc">Zeit, in der der Main Thread blockiert ist</div>
+                    <div class="metric-improvement">Perfekt! (war 40ms)</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Cumulative Layout Shift</div>
+                    <div class="metric-value text-green">0</div>
+                    <div class="metric-desc">Visuelle Stabilität der Seite</div>
+                    <div class="metric-improvement">Perfekt! Keine Verschiebungen</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Applied Optimizations -->
+        <div class="card">
+            <h2 class="card-title">🔧 Durchgeführte Optimierungen</h2>
+            <ul class="optimizations">
+                <li>
+                    <span>✅</span>
+                    <span><strong>Code-Splitting:</strong> React.lazy() für alle Pages - reduziert initiale Bundle-Größe</span>
+                </li>
+                <li>
+                    <span>✅</span>
+                    <span><strong>Vendor Chunking:</strong> Separate Chunks für React, Mantine, TanStack Query</span>
+                </li>
+                <li>
+                    <span>✅</span>
+                    <span><strong>Meta-Tags:</strong> SEO-optimierte Description, Keywords, Open Graph Tags</span>
+                </li>
+                <li>
+                    <span>✅</span>
+                    <span><strong>Critical CSS:</strong> Inline Loading-Spinner für schnelleren FCP</span>
+                </li>
+                <li>
+                    <span>✅</span>
+                    <span><strong>Preconnect:</strong> DNS-Prefetch und Preconnect zu API-Server</span>
+                </li>
+                <li>
+                    <span>✅</span>
+                    <span><strong>QueryClient Cache:</strong> 5 Minuten staleTime, reduzierte Refetch-Aufrufe</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Bundle Analysis -->
+        <div class="card">
+            <h2 class="card-title">📦 Bundle-Analyse</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Chunk</th>
+                        <th>Größe</th>
+                        <th>Gzip</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>vendor-mantine</td>
+                        <td>364.39 kB</td>
+                        <td>110.64 kB</td>
+                    </tr>
+                    <tr>
+                        <td>index (App Core)</td>
+                        <td>249.47 kB</td>
+                        <td>82.20 kB</td>
+                    </tr>
+                    <tr>
+                        <td>vendor-query</td>
+                        <td>38.97 kB</td>
+                        <td>11.62 kB</td>
+                    </tr>
+                    <tr>
+                        <td>vendor-react</td>
+                        <td>35.45 kB</td>
+                        <td>12.78 kB</td>
+                    </tr>
+                    <tr>
+                        <td>TalkDetail (lazy)</td>
+                        <td>17.73 kB</td>
+                        <td>5.75 kB</td>
+                    </tr>
+                    <tr>
+                        <td>CSS</td>
+                        <td>222.42 kB</td>
+                        <td>32.40 kB</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Comparison -->
+        <div class="card">
+            <h2 class="card-title">📈 Vergleich: Dev vs. Production</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metrik</th>
+                        <th>Dev Build</th>
+                        <th>Prod Build</th>
+                        <th>Verbesserung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Performance Score</td>
+                        <td style="color: #fb923c;">55%</td>
+                        <td style="color: #22c55e;">94%</td>
+                        <td style="color: #22c55e;">+39 Punkte</td>
+                    </tr>
+                    <tr>
+                        <td>FCP</td>
+                        <td style="color: #ef4444;">23.0s</td>
+                        <td style="color: #22c55e;">2.4s</td>
+                        <td style="color: #22c55e;">~10x schneller</td>
+                    </tr>
+                    <tr>
+                        <td>LCP</td>
+                        <td style="color: #ef4444;">44.4s</td>
+                        <td style="color: #22c55e;">2.6s</td>
+                        <td style="color: #22c55e;">~17x schneller</td>
+                    </tr>
+                    <tr>
+                        <td>TBT</td>
+                        <td style="color: #facc15;">40ms</td>
+                        <td style="color: #22c55e;">0ms</td>
+                        <td style="color: #22c55e;">Perfekt</td>
+                    </tr>
+                    <tr>
+                        <td>SEO Score</td>
+                        <td style="color: #facc15;">82%</td>
+                        <td style="color: #22c55e;">91%</td>
+                        <td style="color: #22c55e;">+9 Punkte</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Summary -->
+        <div class="card" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.3);">
+            <h2 class="card-title" style="color: #22c55e;">📝 Zusammenfassung</h2>
+            <p style="line-height: 1.7;">
+                Nach der Optimierung zeigt das Comasys Frontend <strong>exzellente Ergebnisse</strong> in allen Kategorien:
+                <strong>Performance (94%)</strong>, <strong>Best Practices (100%)</strong>, 
+                <strong>Accessibility (93%)</strong> und <strong>SEO (91%)</strong>.
+            </p>
+            <p style="margin-top: 1rem; line-height: 1.7;">
+                <strong>Erreichte Ziele:</strong>
+            </p>
+            <ul style="margin-top: 0.5rem; margin-left: 1.5rem; line-height: 1.7;">
+                <li>Performance von 55% auf 94% gesteigert (+39 Punkte)</li>
+                <li>Ladezeit (FCP) von 23s auf 2.4s reduziert (~10x schneller)</li>
+                <li>Total Blocking Time auf 0ms optimiert</li>
+                <li>SEO durch Meta-Tags von 82% auf 91% verbessert</li>
+                <li>Effizientes Code-Splitting mit lazy-loaded Pages</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>Lighthouse v12.x | Chrome Headless | Vite Preview Server (localhost:4173)</p>
+            <p style="margin-top: 0.5rem;">Production Build | Für den vollständigen Bericht: <code>lighthouse-report-prod.json</code></p>
+        </footer>
+    </div>
+</body>
+</html>

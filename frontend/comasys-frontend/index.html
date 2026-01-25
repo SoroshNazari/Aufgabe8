@@ -2,12 +2,45 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>comasys-frontend</title>
+    
+    <!-- SEO Meta Tags -->
+    <title>Comasys - Conference Management System</title>
+    <meta name="description" content="Comasys is a modern conference management system for organizing talks, speakers, and attendees efficiently." />
+    <meta name="keywords" content="conference, management, talks, speakers, events" />
+    <meta name="author" content="Comasys Team" />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Comasys - Conference Management System" />
+    <meta property="og:description" content="Organize conferences, manage talks, and connect speakers with attendees." />
+    
+    <!-- Performance: Preconnect to API origin -->
+    <link rel="preconnect" href="http://localhost:8080" crossorigin />
+    <link rel="dns-prefetch" href="http://localhost:8080" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#228be6" />
+    
+    <!-- Inline critical CSS for faster FCP -->
+    <style>
+      /* Critical CSS - Loading state */
+      *,*::before,*::after{box-sizing:border-box}
+      body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+      #root{min-height:100vh}
+      .app-loader{display:flex;align-items:center;justify-content:center;height:100vh;background:#f8f9fa}
+      .app-loader::after{content:'';width:40px;height:40px;border:3px solid #e9ecef;border-top-color:#228be6;border-radius:50%;animation:spin 1s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Initial loading state (replaced by React) -->
+      <div class="app-loader"></div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

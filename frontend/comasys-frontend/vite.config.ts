@@ -14,6 +14,35 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    // Enable minification (esbuild is faster than terser)
+    minify: 'esbuild',
+    // Optimize chunk splitting
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Vendor chunks - split large dependencies
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-mantine': ['@mantine/core', '@mantine/hooks', '@mantine/dates'],
+          'vendor-query': ['@tanstack/react-query'],
+        },
+        // Optimize chunk file names
+        chunkFileNames: 'assets/js/[name]-[hash].js',
+        entryFileNames: 'assets/js/[name]-[hash].js',
+        assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
+      },
+    },
+    // Generate source maps for debugging (optional)
+    sourcemap: false,
+    // Increase chunk size warning limit
+    chunkSizeWarningLimit: 500,
+    // Target modern browsers
+    target: 'es2020',
+  },
+  // Optimize dependencies
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'react-router-dom', '@mantine/core', '@tanstack/react-query'],
+  },
   // @ts-ignore - vitest types
   test: {
     globals: true,

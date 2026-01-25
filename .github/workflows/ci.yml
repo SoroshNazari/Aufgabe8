@@ -2,9 +2,9 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [ main, develop, master ]
+    branches: [ '**' ]  # Run on all branches
   pull_request:
-    branches: [ main, develop, master ]
+    branches: [ '**' ]  # Run on PRs to any branch
   workflow_dispatch: # Allows manual triggering
 
 # Allow multiple runs (don't cancel in-progress)

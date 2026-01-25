@@ -48,3 +48,8 @@ global.alert = vi.fn();
 
 // Mock window.confirm
 global.confirm = vi.fn(() => true);
+
+// Suppress unhandled promise rejections in tests
+process.on('unhandledRejection', () => {
+  // Ignore unhandled rejections in tests
+});

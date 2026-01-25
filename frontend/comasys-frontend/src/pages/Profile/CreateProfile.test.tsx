@@ -169,6 +169,8 @@ describe('CreateProfile', () => {
       expect(mockedAxios.post).toHaveBeenCalled();
     }, { timeout: 3000 });
     
+    // Wait a bit for any async operations to complete
+    await new Promise(resolve => setTimeout(resolve, 100));
     consoleErrorSpy.mockRestore();
   });
 });

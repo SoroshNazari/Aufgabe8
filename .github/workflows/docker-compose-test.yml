@@ -19,6 +19,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
       
       - name: Install Docker Compose
+        id: setup-docker-compose
         run: |
           # Function to check if docker compose works
           check_docker_compose() {
@@ -30,6 +31,7 @@ jobs:
             echo "✅ Docker Compose V2 is already available"
             docker compose version
             echo "DOCKER_COMPOSE_CMD=docker compose" >> $GITHUB_ENV
+            echo "docker compose" >> $GITHUB_OUTPUT
           else
             echo "⚠️ Docker Compose V2 not found, installing..."
             # Install Docker Compose V2 plugin
@@ -42,6 +44,7 @@ jobs:
               echo "✅ Docker Compose V2 installed successfully"
               docker compose version
               echo "DOCKER_COMPOSE_CMD=docker compose" >> $GITHUB_ENV
+              echo "docker compose" >> $GITHUB_OUTPUT
             else
               echo "❌ Docker Compose V2 installation failed, installing standalone version..."
               # Fallback: Install standalone docker-compose
@@ -53,6 +56,7 @@ jobs:
                 echo "✅ Standalone docker-compose installed successfully"
                 docker-compose --version
                 echo "DOCKER_COMPOSE_CMD=docker-compose" >> $GITHUB_ENV
+                echo "docker-compose" >> $GITHUB_OUTPUT
               else
                 echo "❌ Failed to install Docker Compose"
                 exit 1
@@ -60,9 +64,13 @@ jobs:
             fi
           fi
           
-          # Verify the command works
+          # Verify the command works (use the command directly, not the env var)
           echo "Testing Docker Compose command..."
-          $DOCKER_COMPOSE_CMD version
+          if check_docker_compose; then
+            docker compose version
+          else
+            docker-compose --version
+          fi
       
       - name: Build images
         run: |

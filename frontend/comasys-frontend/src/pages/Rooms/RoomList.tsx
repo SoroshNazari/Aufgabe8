@@ -74,7 +74,7 @@ export function RoomList() {
                 </Button>
             </Group>
 
-            {/* Stats Cards (Mocked Data for now) */}
+            {/* Stats Cards */}
             <SimpleGrid cols={{ base: 1, sm: 3 }} mb="xl">
                 <Card withBorder padding="lg" radius="md">
                     <Group justify="space-between" mb="xs">

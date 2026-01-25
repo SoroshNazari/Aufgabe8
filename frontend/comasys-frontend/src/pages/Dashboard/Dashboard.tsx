@@ -23,11 +23,11 @@ export function Dashboard() {
     const userRole = getCurrentUserRole();
     const isAdmin = userRole === 'admin';
 
-    // Fetch Real Data
+    // Fetch data from backend API
     const { data: conferences } = useQuery({ queryKey: ['conferences'], queryFn: () => ConferencesService.getConferences() });
     const { data: rooms } = useQuery({ queryKey: ['rooms'], queryFn: () => RoomsService.getRooms() });
 
-    // Fetch ALL Talks (Expensive but needed for "Real Data" overview)
+    // Fetch ALL Talks from backend API
     const { data: allTalks, isLoading: loadingTalks } = useQuery({
         queryKey: ['allTalks', conferences?.length],
         queryFn: async () => {

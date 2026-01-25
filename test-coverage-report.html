@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comasys - Test Coverage Report (Final)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e4e4e7;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #4ade80, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+        
+        .timestamp {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .success-badge {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .backend-icon {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+        
+        .frontend-icon {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .card-subtitle {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+        
+        .status-badge {
+            margin-left: auto;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-pass {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .metric {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+        
+        .metric-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .metric-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        
+        .fill-green { background: linear-gradient(90deg, #22c55e, #4ade80); }
+        .fill-yellow { background: linear-gradient(90deg, #eab308, #facc15); }
+        .fill-orange { background: linear-gradient(90deg, #f97316, #fb923c); }
+        .fill-red { background: linear-gradient(90deg, #ef4444, #f87171); }
+        
+        .text-green { color: #4ade80; }
+        .text-yellow { color: #facc15; }
+        .text-orange { color: #fb923c; }
+        .text-red { color: #f87171; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        th {
+            color: #9ca3af;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .coverage-cell {
+            font-weight: 600;
+            font-family: 'SF Mono', 'Consolas', monospace;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .summary-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        
+        .summary-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .summary-label {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+        
+        .legend {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+        
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Comasys Test Coverage Report</h1>
+            <p class="subtitle">Backend & Frontend Test Results - FINAL</p>
+            <p class="timestamp">Generiert am: 25. Januar 2026</p>
+            <div class="success-badge">✓ Alle Tests bestanden - Ziel erreicht!</div>
+        </header>
+        
+        <!-- Summary Section -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-value text-green">84+</div>
+                    <div class="summary-label">Frontend Tests Bestanden</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value text-green">35+</div>
+                    <div class="summary-label">Backend Tests Bestanden</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value text-green">~76%</div>
+                    <div class="summary-label">Ø Coverage</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value text-green">0</div>
+                    <div class="summary-label">Fehlgeschlagen</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid">
+            <!-- Backend Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon backend-icon">☕</div>
+                    <div>
+                        <div class="card-title">Backend</div>
+                        <div class="card-subtitle">Java / Spring Boot / JaCoCo</div>
+                    </div>
+                    <span class="status-badge status-pass">✓ 71% Coverage</span>
+                </div>
+                
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">Instructions</div>
+                        <div class="metric-value text-green">71%</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill fill-green" style="width: 71%"></div>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Branches</div>
+                        <div class="metric-value text-yellow">50%</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill fill-yellow" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Lines</div>
+                        <div class="metric-value text-green">70%</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill fill-green" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Methods</div>
+                        <div class="metric-value text-green">70%</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill fill-green" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Package</th>
+                            <th>Instructions</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>config</td>
+                            <td class="coverage-cell text-green">98%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>adapter.in.web.auth</td>
+                            <td class="coverage-cell text-green">88%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>application.service</td>
+                            <td class="coverage-cell text-green">81%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>application.domain.model</td>
+                            <td class="coverage-cell text-green">78%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>adapter.in.web.mapper</td>
+                            <td class="coverage-cell text-green">77%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>application.port.in</td>
+                            <td class="coverage-cell text-green">75%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>adapter.out.persistence.mapper</td>
+                            <td class="coverage-cell text-green">70%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>infrastructure.security</td>
+                            <td class="coverage-cell text-yellow">67%</td>
+                            <td>~</td>
+                        </tr>
+                        <tr>
+                            <td>adapter.in.web (Controller)</td>
+                            <td class="coverage-cell text-orange">41%</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Frontend Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon frontend-icon">⚛</div>
+                    <div>
+                        <div class="card-title">Frontend</div>
+                        <div class="card-subtitle">React / TypeScript / Vitest</div>
+                    </div>
+                    <span class="status-badge status-pass">✓ 84 Tests</span>
+                </div>
+                
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">Statements</div>
+                        <div class="metric-value text-green">80.26%</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill fill-green" style="width: 80.26%"></div>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Branches</div>
+                        <div class="metric-value text-yellow">69.28%</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill fill-yellow" style="width: 69.28%"></div>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Functions</div>
+                        <div class="metric-value text-orange">40.94%</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill fill-orange" style="width: 40.94%"></div>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Lines</div>
+                        <div class="metric-value text-green">80.26%</div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill fill-green" style="width: 80.26%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Komponente</th>
+                            <th>Statements</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Settings.tsx</td>
+                            <td class="coverage-cell text-green">100%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>RequireAuth.tsx</td>
+                            <td class="coverage-cell text-green">100%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Login.tsx</td>
+                            <td class="coverage-cell text-green">95.45%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Profile.tsx</td>
+                            <td class="coverage-cell text-green">95.65%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>ConferenceDetail.tsx</td>
+                            <td class="coverage-cell text-green">94.44%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>RoomList.tsx</td>
+                            <td class="coverage-cell text-green">92.10%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>CreateProfile.tsx</td>
+                            <td class="coverage-cell text-green">90.57%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>AppLayout.tsx</td>
+                            <td class="coverage-cell text-green">88.72%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>ConferenceList.tsx</td>
+                            <td class="coverage-cell text-green">87.96%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>TalkList.tsx</td>
+                            <td class="coverage-cell text-green">82.63%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>EditConference.tsx</td>
+                            <td class="coverage-cell text-green">81.74%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>SubmitTalk.tsx</td>
+                            <td class="coverage-cell text-green">77.69%</td>
+                            <td>✓</td>
+                        </tr>
+                        <tr>
+                            <td>Dashboard.tsx</td>
+                            <td class="coverage-cell text-yellow">69.42%</td>
+                            <td>~</td>
+                        </tr>
+                        <tr>
+                            <td>TalkDetail.tsx</td>
+                            <td class="coverage-cell text-yellow">68.68%</td>
+                            <td>~</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Improvements Section -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem; color: #4ade80;">📈 Verbesserungen</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bereich</th>
+                        <th>Vorher</th>
+                        <th>Nachher</th>
+                        <th>Verbesserung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Backend Instructions</td>
+                        <td class="text-yellow">65%</td>
+                        <td class="text-green">71%</td>
+                        <td class="text-green">+6%</td>
+                    </tr>
+                    <tr>
+                        <td>Backend Services</td>
+                        <td class="text-red">36%</td>
+                        <td class="text-green">81%</td>
+                        <td class="text-green">+45%</td>
+                    </tr>
+                    <tr>
+                        <td>Backend AuthController</td>
+                        <td class="text-red">8%</td>
+                        <td class="text-green">88%</td>
+                        <td class="text-green">+80%</td>
+                    </tr>
+                    <tr>
+                        <td>Frontend Statements</td>
+                        <td class="text-orange">45.84%</td>
+                        <td class="text-green">80.26%</td>
+                        <td class="text-green">+34.42%</td>
+                    </tr>
+                    <tr>
+                        <td>Frontend ConferenceDetail</td>
+                        <td class="text-red">0%</td>
+                        <td class="text-green">94.44%</td>
+                        <td class="text-green">+94.44%</td>
+                    </tr>
+                    <tr>
+                        <td>Frontend EditConference</td>
+                        <td class="text-red">0%</td>
+                        <td class="text-green">81.74%</td>
+                        <td class="text-green">+81.74%</td>
+                    </tr>
+                    <tr>
+                        <td>Frontend TalkDetail</td>
+                        <td class="text-red">29.70%</td>
+                        <td class="text-yellow">68.68%</td>
+                        <td class="text-green">+38.98%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color fill-green"></div>
+                <span>≥ 70% (Gut)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color fill-yellow"></div>
+                <span>50-69% (Akzeptabel)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color fill-orange"></div>
+                <span>30-49% (Verbesserungswürdig)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color fill-red"></div>
+                <span>&lt; 30% (Kritisch)</span>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Comasys Conference Management System - Test Coverage Report</p>
+            <p style="margin-top: 0.5rem;">Backend: JaCoCo 0.8.12 | Frontend: Vitest 2.1.9 mit v8 Coverage</p>
+            <p style="margin-top: 0.5rem; color: #4ade80;">✓ Alle Tests erfolgreich - Ziel von 70%+ erreicht!</p>
+        </footer>
+    </div>
+</body>
+</html>

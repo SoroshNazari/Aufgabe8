@@ -1,5 +1,5 @@
 import { ActionIcon, Button, Container, Group, Paper, Tabs, Text, ThemeIcon, Title } from '@mantine/core';
-import { IconCalendar, IconEdit, IconMapPin, IconMicrophone, IconTrash } from '@tabler/icons-react';
+import { IconCalendar, IconEdit, IconMicrophone, IconTrash } from '@tabler/icons-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ConferencesService, TalksService } from '../../api';
@@ -59,11 +59,6 @@ export function ConferenceDetail() {
                                 <Text size="sm" c="dimmed">
                                     {conference.startDate ? new Date(conference.startDate).toLocaleDateString() : 'N/A'} - {conference.endDate ? new Date(conference.endDate).toLocaleDateString() : 'N/A'}
                                 </Text>
-                            </Group>
-                            {/* Mocked Location */}
-                            <Group gap={5}>
-                                <ThemeIcon variant="light" color="red" size="sm"><IconMapPin size={14} /></ThemeIcon>
-                                <Text size="sm" c="dimmed">Hamburg, Germany</Text>
                             </Group>
                         </Group>
                     </div>

@@ -1,398 +1,848 @@
-# Conference Managment System Projektplanung
+# Conference Management System Projektplanung
 ## Projekt E
 
-### Repositories
+### Repository
 
-Habe mich für ein getrenntes Frontend und Backend Repo entschieden, um besser um eine Schnittstelle Herum zu Entwickeln.
+Das Projekt verwendet ein monorepo-Ansatz mit Frontend und Backend im selben Repository.
 
-Frontend: https://git.haw-hamburg.de/tim.haase/comasys_frontend.git
-Backend: https://git.haw-hamburg.de/tim.haase/comasys.git
+Repository: https://github.com/SoroshNazari/Aufgabe8
+
+**Struktur:**
+- `comasys-main/` - Backend (Spring Boot)
+- `frontend/comasys-frontend/` - Frontend (React + TypeScript)
 
 ### Ablaufplan 
 
 1. Stichpunktartig die Anforderungen Abstecken und eine kleine Domänenanalyse. Hierbei soll Fokus auf folgenden Punkten liegen: 
 - Wartbarkeit (um mit dem Projekt später weiterarbeiten zu können. Hierfür ist es wichtig den Code Überblick zu behalten und keine Commits anzunehmen wo nicht genau klar ist, wie es funktioniert.)
-- Test Covarage (Hier sind Test Line Coverage sowie teilweise E2E Tests nötig)
+- Test Coverage (Hier sind Test Line Coverage sowie teilweise E2E Tests nötig)
 - Funktionalität (Hier wichtig, die Features die drin sind MÜSSEN auch funktionieren. Zumindest ist das der Anspruch, den ich hier setzen wollen würde.)
 - Security (Mindesten aware sein, was Potentielle Security Probleme sind, im besten Fall möglichst wenig zulassen)
 - Eine Vernünftige Architecktur und Dokumentation. (Ich würde für dieses Projekt gerne die Hexagonale Architektur umsetzen. Das gilt für Backend)
 2. Festlegen auf Architektur und Technik, die genutzt wird. 
 3. Ein UML Diagramm, auf dem klar wird, was für Klassen wir brauchen und wie diese miteinander Arbeiten
-4. Eine gut Swagger Schnittstellendefinition. Auf Basis dieser soll dann Frontend und Backend Seperat entwickelt werden können. Es ist klar, was Frontend zu erwarten hat und was das Backend Liefern muss.
+4. Eine gut Swagger Schnittstellendefinition. Auf Basis dieser soll dann Frontend und Backend parallel entwickelt werden können. Es ist klar, was Frontend zu erwarten hat und was das Backend Liefern muss.
 5. Prompt Engineering. Einen guten Standard Prompt, vor jeder Nachricht und einen Spezifischen Anfangsprompt.  
 6. Implementierung nach UML und Schnittstellendefinition. Für Frontend wäre Schritt 4.5 mit Google Stitch generierte Wireframens. 
-7. Eine Testing Pipeline gerne auch mit E2E test zwischen den 2 Repos 
+7. Eine Testing Pipeline gerne auch mit E2E Tests für das gesamte System 
 
-## 1. Anforderungen an die Software 
-### Funktionale Anforderungen 
-### Must Haves MVP
-- Schedule Management:
+---
 
-    Organisatoren können Vorträge (Talks) anlegen, bearbeiten und löschen. Talks können Räumen und Zeiten zugewiesen werden. Besucher (Attendees) können den Zeitplan (Schedule) einsehen.
+## 1. Anforderungen an die Software
 
-- Speaker Management: 
+### 1.1 User Stories
 
-    Speaker können ihre eigenen Vorträge verwalten (Titel, Beschreibung). Speaker können Slides (PDFs) hochladen.
+#### 1.1.1 Admin/Organizer User Stories
 
-- Access Control (RBAC):
+**US-ADMIN-001: Konferenz erstellen**
+- Als Admin möchte ich neue Konferenzen erstellen können, damit ich Veranstaltungen planen kann.
+- Akzeptanzkriterien:
+  - Konferenz hat Name, Start- und Enddatum
+  - Konferenz kann Logo und Primärfarbe für Branding haben
+  - Konferenz wird erfolgreich gespeichert und in der Liste angezeigt
 
-    Unterscheidung der Rollen: Admin/Organizer, Speaker, Attendee, Staff. Nur registrierte Attendees haben Zugriff auf die Slides.
+**US-ADMIN-002: Konferenz bearbeiten**
+- Als Admin möchte ich bestehende Konferenzen bearbeiten können, um Details zu aktualisieren.
+- Akzeptanzkriterien:
+  - Alle Konferenzfelder können geändert werden
+  - Änderungen werden gespeichert und sofort sichtbar
 
-- Voting:
+**US-ADMIN-003: Konferenz löschen**
+- Als Admin möchte ich Konferenzen löschen können, um nicht mehr benötigte Veranstaltungen zu entfernen.
+- Akzeptanzkriterien:
+  - Konferenz wird vollständig gelöscht
+  - Zugehörige Talks werden ebenfalls entfernt
 
-    Attendees können Talks mit Up-/Downvotes bewerten.
-    
-### Should Have
-- Notifications:
+**US-ADMIN-004: Talk erstellen**
+- Als Admin möchte ich Talks für eine Konferenz erstellen können, um das Programm zu planen.
+- Akzeptanzkriterien:
+  - Talk hat Titel (min. 5 Zeichen), Beschreibung, Speaker-ID, Speaker-Name, Dauer
+  - Talk wird der Konferenz zugeordnet
+  - Talk erhält initial Status "PROPOSED"
 
-    Organisatoren können Nachrichten an alle Attendees senden (z.B. bei Raumänderung). Technische Umsetzung: In-App Notification (Glocke) oder E-Mail.
+**US-ADMIN-005: Talk bearbeiten**
+- Als Admin möchte ich Talks bearbeiten können, um Details zu korrigieren.
+- Akzeptanzkriterien:
+  - Alle Talk-Felder können geändert werden
+  - Änderungen werden gespeichert
 
-- Evaluation:
+**US-ADMIN-006: Talk löschen**
+- Als Admin möchte ich Talks löschen können, um das Programm anzupassen.
+- Akzeptanzkriterien:
+  - Talk wird vollständig gelöscht
+  - Zugehörige Feedbacks werden entfernt
 
-    Nach einem Talk können Attendees ein Feedback-Formular ausfüllen (Web-basiert).
-    
-### COULD HAVE
-- Multi-Tenancy (Branding):
+**US-ADMIN-007: Talk planen (Schedule)**
+- Als Admin möchte ich Talks Räumen und Zeiten zuweisen können, um einen Zeitplan zu erstellen.
+- Akzeptanzkriterien:
+  - Talk erhält Raum-ID und Startzeit
+  - Talk-Status wird automatisch auf "ACCEPTED" gesetzt
+  - Endzeit wird basierend auf Dauer berechnet
 
-    Anforderung: "each conference can be branded independently".
+**US-ADMIN-008: Raum erstellen**
+- Als Admin möchte ich Räume mit Kapazität anlegen können, um die Veranstaltungsorte zu verwalten.
+- Akzeptanzkriterien:
+  - Raum hat Name und Kapazität
+  - Raum wird erfolgreich gespeichert
 
-    Realitäts-Check: Das ist komplex. Mach es einfach konfigurierbar (Logo/Farbe im Backend hinterlegt), aber bau kein komplettes CMS-Baukasten-System.
+**US-ADMIN-009: Raum bearbeiten**
+- Als Admin möchte ich Raumdetails bearbeiten können.
+- Akzeptanzkriterien:
+  - Name und Kapazität können geändert werden
 
-- Waitlist / Capacity:
+**US-ADMIN-010: Raum löschen**
+- Als Admin möchte ich Räume löschen können.
+- Akzeptanzkriterien:
+  - Raum wird gelöscht, wenn keine Talks zugewiesen sind
 
-    Begrenzung der Raumkapazitäten.
-    
-### WON'T HAVE
-- SMS und Telefon-Integration für Evaluationen.
-- Payment-Processing (Tickets kaufen) 
-- Beides wird nur gemockt
+**US-ADMIN-011: Benutzer verwalten**
+- Als Admin möchte ich alle Benutzer einsehen können, um einen Überblick zu haben.
+- Akzeptanzkriterien:
+  - Liste aller registrierten Benutzer wird angezeigt
+  - Benutzerdetails (Username, Email, Rolle) sind sichtbar
 
-## Domänen-Analyse (Entwurf)
+**US-ADMIN-012: Benachrichtigungen senden**
+- Als Admin möchte ich Nachrichten an alle Teilnehmer einer Konferenz senden können, um wichtige Informationen zu kommunizieren.
+- Akzeptanzkriterien:
+  - Nachricht hat Titel und Inhalt
+  - Nachricht wird an alle Attendees der Konferenz gesendet
 
-Bevor wir Schnittstellen definieren, müssen die Entitäten klar sein:
+#### 1.1.2 Speaker User Stories
 
-- **Conference:** Root-Element. Hat Branding-Infos.
-- **Talk:** Gehört zu einer Conference. Hat einen Zeitslot und Raum.
-- **Speaker:** Hält Talks.
-- **Attendee:** Besucht Conference, votet für Talks, sieht Slides.
-- **Room:** Hat Kapazität.
+**US-SPEAKER-001: Talk einreichen**
+- Als Speaker möchte ich einen Talk für eine Konferenz einreichen können, um mein Thema vorzustellen.
+- Akzeptanzkriterien:
+  - Talk hat Titel, Beschreibung, Dauer
+  - Talk wird der Konferenz zugeordnet
+  - Talk erhält Status "PROPOSED"
 
-## 2. Tech Stack
-2. Tech Stack
+**US-SPEAKER-002: Eigene Talks verwalten**
+- Als Speaker möchte ich meine eigenen Talks bearbeiten können, um Details zu aktualisieren.
+- Akzeptanzkriterien:
+  - Nur eigene Talks können bearbeitet werden
+  - Titel, Beschreibung, Dauer können geändert werden
 
-- Frontend (Client)
+**US-SPEAKER-003: Slides hochladen**
+- Als Speaker möchte ich Präsentationsfolien (PDF) für meine Talks hochladen können, damit Teilnehmer diese einsehen können.
+- Akzeptanzkriterien:
+  - PDF-Datei kann hochgeladen werden
+  - Slide-URL wird dem Talk zugeordnet
+  - Slides sind für registrierte Attendees sichtbar
 
-    Core: React (via Vite)
+**US-SPEAKER-004: Talk-Details einsehen**
+- Als Speaker möchte ich Details meiner Talks einsehen können, um den Status zu überprüfen.
+- Akzeptanzkriterien:
+  - Talk-Status, Zeit, Raum, Feedbacks sind sichtbar
+  - Durchschnittsbewertung wird angezeigt
 
-    Language: TypeScript (Strict Mode enabled! Keine any-Typen erlaubt).
+#### 1.1.3 Attendee User Stories
 
-    State Management / Data Fetching: TanStack Query (React Query).
+**US-ATTENDEE-001: Konferenzen einsehen**
+- Als Attendee möchte ich alle verfügbaren Konferenzen einsehen können, um mich zu informieren.
+- Akzeptanzkriterien:
+  - Liste aller Konferenzen wird angezeigt
+  - Konferenzdetails (Name, Datum, Branding) sind sichtbar
 
-    Begründung: Da wir API-First arbeiten, ist 90% unseres "States" eigentlich nur Server-Cache. Redux wäre hier Overkill und Boilerplate-Hölle.
+**US-ATTENDEE-002: Zeitplan einsehen**
+- Als Attendee möchte ich den Zeitplan einer Konferenz einsehen können, um Talks zu planen.
+- Akzeptanzkriterien:
+  - Alle Talks einer Konferenz werden angezeigt
+  - Talks sind nach Zeit sortiert
+  - Raum und Zeit sind sichtbar
 
-    UI Library: Mantine oder Material UI (MUI).
+**US-ATTENDEE-003: Talk-Details einsehen**
+- Als Attendee möchte ich Details eines Talks einsehen können, um mich zu informieren.
+- Akzeptanzkriterien:
+  - Titel, Beschreibung, Speaker, Zeit, Raum sind sichtbar
+  - Durchschnittsbewertung wird angezeigt
+  - Feedbacks anderer Teilnehmer sind sichtbar
 
-    Begründung: Nicht CSS selbst schreiben. Wir nutzen fertige Komponenten für Grid, Inputs, Modals, um Zeit zu sparen.
+**US-ATTENDEE-004: Talk bewerten (Voting)**
+- Als Attendee möchte ich Talks mit 1-5 Sternen bewerten können, um Feedback zu geben.
+- Akzeptanzkriterien:
+  - Bewertung von 1-5 Sternen ist möglich
+  - Bewertung wird gespeichert und in Durchschnitt einberechnet
 
-    API Client: Generiert aus der OpenAPI (Swagger) Definition (z.B. mit openapi-typescript-codegen).
+**US-ATTENDEE-005: Feedback geben**
+- Als Attendee möchte ich ausführliches Feedback zu einem Talk geben können, um detailliertes Feedback zu hinterlassen.
+- Akzeptanzkriterien:
+  - Feedback hat Bewertung (1-5 Sterne) und Kommentar
+  - Feedback wird dem Talk zugeordnet
+  - Feedback ist für andere sichtbar
 
-    Testing: Vitest (Unit), Playwright (E2E).
+**US-ATTENDEE-006: Slides einsehen**
+- Als Attendee möchte ich Präsentationsfolien von Talks einsehen können, um Inhalte nachzuarbeiten.
+- Akzeptanzkriterien:
+  - Slides sind nur für registrierte Attendees sichtbar
+  - PDF kann heruntergeladen oder im Browser angezeigt werden
 
-- Backend (Server)
+**US-ATTENDEE-007: Profil erstellen**
+- Als Attendee möchte ich ein Benutzerprofil erstellen können, um mich zu registrieren.
+- Akzeptanzkriterien:
+  - Username (min. 3 Zeichen), Passwort (min. 6 Zeichen), Email sind erforderlich
+  - Rolle wird automatisch auf "ATTENDEE" gesetzt
+  - Profil wird erfolgreich erstellt
 
-    Core: Java 21 (LTS), Spring Boot 3.x.
+**US-ATTENDEE-008: Profil anzeigen**
+- Als Attendee möchte ich mein Profil einsehen können, um meine Daten zu überprüfen.
+- Akzeptanzkriterien:
+  - Alle Profildaten werden angezeigt
+  - Profil kann nicht bearbeitet werden (nur Anzeige)
 
-    Architecture: Hexagonal Architecture (Ports & Adapters).
+#### 1.1.4 Staff User Stories
 
-    Wichtig: Klare Trennung von Domain (Business Logic), Application (Use Cases) und Infrastructure (Web/DB).
+**US-STAFF-001: Systemzugriff**
+- Als Staff möchte ich das System nutzen können, um administrative Aufgaben zu unterstützen.
+- Akzeptanzkriterien:
+  - Staff hat Attendee-Rechte
+  - Staff kann Konferenzen und Talks einsehen
 
-    Database: PostgreSQL (Lokal via Docker Compose).
+---
 
-    Begründung: H2 ist nett, aber PostgreSQL ist der Industriestandard.
+### 1.2 Funktionale Anforderungen
 
-    Persistence: Spring Data JPA (Hibernate).
+#### 1.2.1 Must Haves (MVP)
 
-    Validation: Hibernate Validator (Bean Validation) – Input Validierung ist Security!
+**FR-001: Schedule Management**
+- Organisatoren können Vorträge (Talks) anlegen, bearbeiten und löschen
+- Talks können Räumen und Zeiten zugewiesen werden
+- Besucher (Attendees) können den Zeitplan (Schedule) einsehen
+- **Geplante API-Endpoints:**
+  - `POST /api/v1/conferences/{conferenceId}/talks` - Talk erstellen
+  - `PUT /api/v1/talks/{talkId}` - Talk bearbeiten
+  - `DELETE /api/v1/talks/{talkId}` - Talk löschen
+  - `POST /api/v1/talks/{talkId}/schedule` - Talk planen
+  - `GET /api/v1/conferences/{conferenceId}/talks` - Talks abrufen
 
-    Mapper: MapStruct.
+**FR-002: Speaker Management**
+- Speaker können ihre eigenen Vorträge verwalten (Titel, Beschreibung)
+- Speaker können Slides (PDFs) hochladen
+- **Geplante API-Endpoints:**
+  - `PUT /api/v1/talks/{talkId}` - Talk bearbeiten (nur eigene)
+  - `POST /api/v1/talks/{talkId}/slides` - Slides hochladen
+  - `GET /api/v1/talks/{talkId}` - Talk-Details abrufen
 
-    Begründung: Bei Hexagonal Arch musst du ständig mappen (DTO -> Domain -> Entity). Ohne MapStruct schreibst du dich tot.
+**FR-003: Access Control (RBAC)**
+- Unterscheidung der Rollen: Admin/Organizer, Speaker, Attendee, Staff
+- Nur registrierte Attendees haben Zugriff auf die Slides
+- **Geplante Rollen:**
+  - ADMIN_ORGANIZER
+  - SPEAKER
+  - ATTENDEE
+  - STAFF
+- **Geplante Sicherheitsmaßnahmen:**
+  - Spring Security mit `@PreAuthorize` für Endpoint-Schutz
+  - Basic Authentication
+  - Rollenbasierte Zugriffskontrolle auf allen Endpoints
 
-    Documentation: SpringDoc OpenAPI (generiert openapi.yaml).
+**FR-004: Voting**
+- Attendees können Talks mit 1-5 Sternen bewerten
+- **Geplante API-Endpoints:**
+  - `POST /api/v1/talks/{talkId}/vote` - Talk bewerten (1-5 Sterne)
+- **Funktionalität:**
+  - Durchschnittsbewertung wird automatisch berechnet
+  - Bewertungsanzahl wird gespeichert
 
-- Infrastructure / Tools
+**FR-005: Conference Management**
+- Konferenzen können erstellt, bearbeitet und gelöscht werden
+- Konferenzen haben Branding (Logo, Primärfarbe)
+- **Geplante API-Endpoints:**
+  - `POST /api/v1/conferences` - Konferenz erstellen
+  - `PUT /api/v1/conferences/{conferenceId}` - Konferenz bearbeiten
+  - `DELETE /api/v1/conferences/{conferenceId}` - Konferenz löschen
+  - `GET /api/v1/conferences` - Konferenzen auflisten
 
-    Docker Compose
-    
-## 3. Plant UML 
-![](https://doc.yandrik.dev/uploads/upload_701c6685643d030c293d53f1bbd2b44a.png)
+**FR-006: Room Management**
+- Räume können erstellt, bearbeitet und gelöscht werden
+- Räume haben Name und Kapazität
+- **Geplante API-Endpoints:**
+  - `POST /api/v1/rooms` - Raum erstellen
+  - `PUT /api/v1/rooms/{roomId}` - Raum bearbeiten
+  - `DELETE /api/v1/rooms/{roomId}` - Raum löschen
+  - `GET /api/v1/rooms` - Räume auflisten
 
-## 4. Schnittstellendefinition Swagger Open API 
+**FR-007: User Management**
+- Benutzer können sich registrieren
+- Benutzer können sich anmelden
+- Benutzerprofile können angezeigt werden
+- **Geplante API-Endpoints:**
+  - `POST /api/v1/users` - Benutzer erstellen (öffentlich)
+  - `GET /api/v1/users` - Alle Benutzer auflisten (Admin)
+  - `GET /api/v1/users/{userId}` - Benutzer abrufen
+  - `GET /api/v1/auth/me` - Aktuellen Benutzer abrufen
+
+#### 1.2.2 Should Have
+
+**FR-008: Notifications**
+- Organisatoren können Nachrichten an alle Attendees senden
+- Technische Umsetzung: In-App Notification
+- **Geplante API-Endpoints:**
+  - `POST /api/v1/conferences/{conferenceId}/notifications` - Nachricht senden
+
+**FR-009: Evaluation/Feedback**
+- Nach einem Talk können Attendees ein Feedback-Formular ausfüllen
+- Feedback hat Bewertung (1-5 Sterne) und Kommentar
+- **Geplante API-Endpoints:**
+  - `POST /api/v1/talks/{talkId}/feedback` - Feedback geben
+  - `GET /api/v1/talks/{talkId}/feedback` - Feedbacks abrufen
+- **Funktionalität:**
+  - Feedbacks werden in Talk-Details angezeigt
+
+#### 1.2.3 Could Have
+
+**FR-010: Multi-Tenancy (Branding)**
+- Jede Konferenz kann unabhängig gebrandet werden
+- **Geplante Implementierung:**
+  - Konferenzen haben `logoUrl` und `primaryColor`
+  - Frontend verwendet Konferenz-Branding für UI-Anpassung
+
+**FR-011: Waitlist / Capacity**
+- Begrenzung der Raumkapazitäten
+- **Status:** Optional - Raum hat Kapazität, aber Überprüfung bei Talk-Zuweisung ist optional
+
+#### 1.2.4 Won't Have
+
+**FR-012: SMS und Telefon-Integration**
+- Wird nicht implementiert
+
+**FR-013: Payment-Processing**
+- Wird nicht implementiert (nur gemockt)
+
+---
+
+### 1.3 Nicht-Funktionale Anforderungen
+
+#### 1.3.1 Performance
+
+**NFR-001: Response-Zeit**
+- API-Endpoints sollen innerhalb von 500ms antworten (unter normaler Last)
+- Frontend-Seiten sollen innerhalb von 2 Sekunden laden
+- **Geplante Optimierungen:**
+  - Code-Splitting im Frontend (Lazy Loading)
+  - Optimierte Bundle-Größe
+  - React Query für effizientes Caching
+
+**NFR-002: Skalierbarkeit**
+- System soll mindestens 100 gleichzeitige Benutzer unterstützen
+- Datenbankabfragen sollen optimiert sein
+- **Geplante Datenbank:**
+  - H2 In-Memory Database (für Entwicklung)
+  - Spring Data JPA mit optimierten Queries
+
+**NFR-003: Frontend Performance**
+- Lighthouse Performance Score: > 70
+- **Geplante Optimierungen:**
+  - Code-Splitting mit React Lazy Loading
+  - Optimierte Bundle-Größe
+  - Vendor-Chunk-Splitting
+
+#### 1.3.2 Sicherheit
+
+**NFR-004: Authentifizierung**
+- Basic Authentication mit BCrypt-Passwort-Hashing
+- Passwörter werden niemals im Klartext gespeichert
+- **Geplante Implementierung:**
+  - Spring Security mit BCryptPasswordEncoder
+  - Basic Auth für API-Zugriff
+  - Passwörter werden mit BCrypt gehasht
+
+**NFR-005: Autorisierung**
+- Rollenbasierte Zugriffskontrolle (RBAC)
+- Endpoints sind durch `@PreAuthorize` geschützt
+- **Geplante Rollen:**
+  - ROLE_ADMIN
+  - ROLE_SPEAKER
+  - ROLE_ATTENDEE
+- **Geplante Implementierung:**
+  - Spring Security `@PreAuthorize` Annotationen
+  - Endpoint-spezifische Berechtigungen
+
+**NFR-006: Input-Validierung**
+- Alle Eingaben werden validiert
+- SQL-Injection-Schutz durch JPA
+- XSS-Schutz durch React (automatische Escaping)
+- **Geplante Implementierung:**
+  - Hibernate Validator für Backend-Validierung
+  - TypeScript Strict Mode für Frontend
+  - React automatisches Escaping
+
+**NFR-007: API-Sicherheit**
+- CSRF-Schutz deaktiviert für API (da stateless)
+- CORS-Konfiguration für Frontend-Zugriff
+- UUIDs statt sequenzieller IDs (keine ID-Enumeration)
+- **Geplante Implementierung:**
+  - CSRF deaktiviert für API-Endpoints
+  - CORS-Konfiguration in WebConfig
+
+#### 1.3.3 Test Coverage
+
+**NFR-008: Backend Test Coverage**
+- Mindestens 70% Line Coverage
+- Unit Tests für alle Services
+- Integration Tests für Controller
+- **Geplante Tools:**
+  - JaCoCo für Coverage-Berichte
+  - JUnit 5 für Unit Tests
+  - Mockito für Mocking
+  - Coverage-Reports in CI-Pipeline
+
+**NFR-009: Frontend Test Coverage**
+- Mindestens 70% Line Coverage
+- Unit Tests für alle Komponenten
+- React Testing Library für Komponenten-Tests
+- **Geplante Tools:**
+  - Vitest für Unit Tests
+  - React Testing Library für Komponenten-Tests
+  - Coverage-Thresholds: Lines 70%, Functions 40%, Branches 60%, Statements 70%
+
+**NFR-010: CI/CD Testing**
+- Alle Tests müssen in CI-Pipeline bestehen
+- Kein Test darf fehlschlagen
+- **Geplante Implementierung:**
+  - GitHub Actions CI-Pipeline
+  - Automatische Test-Ausführung bei jedem Push
+  - Test-Ergebnisse werden als Artifacts hochgeladen
+
+#### 1.3.4 Wartbarkeit
+
+**NFR-011: Code-Qualität**
+- TypeScript Strict Mode im Frontend
+- Keine `any`-Typen erlaubt
+- Konsistente Code-Formatierung
+- **Geplante Tools:**
+  - TypeScript Strict Mode aktiviert
+  - ESLint für Code-Qualität
+  - Konsistente Formatierung
+
+**NFR-012: Dokumentation**
+- OpenAPI/Swagger-Dokumentation für alle Endpoints
+- Code-Kommentare für komplexe Logik
+- README-Dateien für Setup-Anweisungen
+- **Geplante Implementierung:**
+  - SpringDoc OpenAPI für automatische Swagger-Dokumentation
+  - Swagger UI wird verfügbar sein unter `/swagger-ui.html`
+  - README-Dateien für Setup
+
+**NFR-013: Architektur**
+- Hexagonale Architektur im Backend
+- Klare Trennung von Domain, Application und Infrastructure
+- **Geplante Struktur:**
+  - Hexagonale Architektur mit Ports & Adapters
+  - Domain-Modelle ohne Framework-Abhängigkeiten
+  - Application Services für Use Cases
+  - Adapter für Web und Persistence
+
+#### 1.3.5 Verfügbarkeit
+
+**NFR-014: Fehlerbehandlung**
+- Standardisierte Fehlerantworten
+- Fehler werden geloggt
+- Benutzerfreundliche Fehlermeldungen
+- **Geplante Implementierung:**
+  - Standardisierte ErrorResponse-DTOs
+  - HTTP-Status-Codes korrekt verwendet
+  - Fehlermeldungen im Frontend angezeigt
+
+**NFR-015: Datenpersistenz**
+- Daten werden in Datenbank gespeichert
+- Daten bleiben nach Neustart erhalten (H2 In-Memory mit DB_CLOSE_DELAY=-1)
+- **Geplante Implementierung:**
+  - H2 In-Memory Database
+  - JPA für Persistenz
+  - Dateninitialisierung beim Start
+
+---
+
+## 2. Domänen-Analyse
+
+### 2.1 Entitäten
+
+**Conference:**
+- Root-Element des Systems
+- Hat Branding-Infos (Logo, Primärfarbe)
+- Hat Start- und Enddatum
+- Kann mehrere Talks enthalten
+
+**Talk:**
+- Gehört zu einer Conference
+- Hat einen Zeitslot (Start- und Endzeit) und Raum
+- Hat Status (DRAFT, PROPOSED, ACCEPTED, REJECTED, CANCELED)
+- Hat Speaker-Informationen
+- Kann Slides haben
+- Hat Bewertungen und Feedbacks
+
+**Room:**
+- Hat Name und Kapazität
+- Kann mehreren Talks zugewiesen werden
+
+**User:**
+- Hat Username, Email, Passwort
+- Hat Rolle (ADMIN_ORGANIZER, SPEAKER, ATTENDEE, STAFF)
+- Kann zusätzliche Profilinformationen haben (FirstName, LastName, Bio, Organization)
+
+**Feedback:**
+- Gehört zu einem Talk
+- Hat Bewertung (1-5 Sterne) und Kommentar
+- Wird von einem Attendee erstellt
+
+### 2.2 Beziehungen
+
+- Conference 1:N Talk
+- Talk N:1 Room
+- Talk N:1 User (Speaker)
+- Talk 1:N Feedback
+- Feedback N:1 User (Attendee)
+
+---
+
+## 3. Tech Stack
+
+### 3.1 Frontend (Client)
+
+**Core:**
+- React (via Vite)
+- TypeScript (Strict Mode enabled, keine `any`-Typen erlaubt)
+
+**State Management / Data Fetching:**
+- TanStack Query (React Query)
+- Begründung: API-First Ansatz, 90% des States ist Server-Cache
+
+**UI Library:**
+- Mantine oder Material UI (MUI)
+- Begründung: Fertige Komponenten für Grid, Inputs, Modals, spart Zeit
+
+**API Client:**
+- Generiert aus OpenAPI Definition (z.B. mit `openapi-typescript-codegen`)
+- Automatische Type-Safety durch generierte Types
+
+**Testing:**
+- Vitest (Unit Tests)
+- React Testing Library (Komponenten-Tests)
+- jsdom (Browser-Emulation)
+- Coverage: @vitest/coverage-v8
+
+**Build Tools:**
+- Vite (Build Tool)
+- Code-Splitting mit React Lazy Loading
+- Optimierte Bundle-Größe
+
+### 3.2 Backend (Server)
+
+**Core:**
+- Java 21 (LTS)
+- Spring Boot 3.x
+
+**Architecture:**
+- Hexagonale Architektur (Ports & Adapters)
+- Klare Trennung: Domain (Business Logic), Application (Use Cases), Infrastructure (Web/DB)
+
+**Database:**
+- H2 In-Memory Database (für Entwicklung)
+- Spring Data JPA (Hibernate) für Persistenz
+
+**Validation:**
+- Hibernate Validator (Bean Validation) für Input-Validierung
+
+**Mapper:**
+- MapStruct
+- Begründung: Bei Hexagonal Arch musst du ständig mappen (DTO -> Domain -> Entity)
+
+**Security:**
+- Spring Security
+- BCryptPasswordEncoder für Passwort-Hashing
+- Basic Authentication
+
+**Documentation:**
+- SpringDoc OpenAPI (generiert openapi.yaml)
+- Swagger UI für interaktive API-Dokumentation
+
+**Testing:**
+- JUnit 5
+- Mockito für Mocking
+- JaCoCo für Coverage-Berichte
+
+### 3.3 Infrastructure / Tools
+
+**Containerisierung:**
+- Docker Compose für lokale Entwicklung
+- Dockerfiles für Backend und Frontend
+
+**CI/CD:**
+- GitHub Actions
+- Automatische Tests bei jedem Push
+- Coverage-Reports als Artifacts
+- Security Scans mit Trivy
+
+**Version Control:**
+- Git
+- Monorepo-Ansatz: Frontend und Backend im selben Repository
+
+---
+
+## 4. Plant UML 
+
+Siehe: `plantuml.png` oder `Plantuml.txt`
+
+---
+
+## 5. Schnittstellendefinition Swagger Open API 
+
 Diese Definition ist die "Single Source of Truth".
-Design-Entscheidungen:
 
-- RESTful URLs: Ressourcen-basiert (/conferences/{id}/talks).
+**Design-Entscheidungen:**
+- RESTful URLs: Ressourcen-basiert (`/conferences/{id}/talks`)
+- UUIDs: Wir nutzen UUIDs statt fortlaufender Zahlen (Sicherheit, keine ID-Enumeration möglich)
+- Date-Handling: ISO-8601 Strings (date-time)
+- Error Handling: Standardisiert. Frontend weiß immer, dass ein Fehler `message` und `code` hat
 
-- UUIDs: Wir nutzen UUIDs statt fortlaufender Zahlen (Sicherheit, keine ID-Enumeration möglich).
+**Vollständige OpenAPI-Spezifikation:**
+Siehe: `comasys-main/src/main/resources/openapi.yaml`
 
-- Date-Handling: ISO-8601 Strings (date-time).
+**Swagger UI:**
+- Wird verfügbar sein unter: `http://localhost:8080/swagger-ui.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+- OpenAPI YAML: `http://localhost:8080/v3/api-docs.yaml`
 
-- Error Handling: Standardisiert. Frontend weiß immer, dass ein Fehler message und code hat.
+**Geplante API-Endpoints:**
 
+**Conferences:**
+- `GET /api/v1/conferences` - Liste alle Konferenzen
+- `POST /api/v1/conferences` - Neue Konferenz anlegen
+- `PUT /api/v1/conferences/{conferenceId}` - Konferenz aktualisieren
+- `DELETE /api/v1/conferences/{conferenceId}` - Konferenz löschen
+- `POST /api/v1/conferences/{conferenceId}/notifications` - Nachricht senden
 
-openapi: 3.0.3
-info:
-  title: Conference Management API
-  description: API für das Projekt E (Conference Management System).
-  version: 1.0.0
-  contact:
-    name: Tim Haase
+**Talks:**
+- `GET /api/v1/conferences/{conferenceId}/talks` - Talks einer Konferenz
+- `POST /api/v1/conferences/{conferenceId}/talks` - Neuen Talk einreichen
+- `GET /api/v1/talks/{talkId}` - Talk-Details abrufen
+- `PUT /api/v1/talks/{talkId}` - Talk aktualisieren
+- `DELETE /api/v1/talks/{talkId}` - Talk löschen
+- `POST /api/v1/talks/{talkId}/schedule` - Talk planen (Raum & Zeit)
+- `POST /api/v1/talks/{talkId}/vote` - Talk bewerten (1-5 Sterne)
+- `POST /api/v1/talks/{talkId}/slides` - Slides hochladen (PDF)
+- `GET /api/v1/talks/{talkId}/feedback` - Feedbacks abrufen
+- `POST /api/v1/talks/{talkId}/feedback` - Feedback geben
 
-servers:
-  - url: http://localhost:8080/api/v1
-    description: Local Development Server
+**Rooms:**
+- `GET /api/v1/rooms` - Liste aller Räume
+- `POST /api/v1/rooms` - Neuen Raum anlegen
+- `PUT /api/v1/rooms/{roomId}` - Raum aktualisieren
+- `DELETE /api/v1/rooms/{roomId}` - Raum löschen
 
-tags:
-  - name: Conferences
-    description: Management der Konferenzen
-  - name: Talks
-    description: Management der Vorträge und Slots
+**Users:**
+- `GET /api/v1/users` - Liste aller Benutzer (Admin)
+- `POST /api/v1/users` - Neues Benutzerprofil erstellen (öffentlich)
+- `GET /api/v1/users/{userId}` - Benutzerprofil abrufen
 
-paths:
-  # --- CONFERENCE ENDPOINTS ---
-  /conferences:
-    get:
-      tags:
-        - Conferences
-      summary: Liste alle Konferenzen
-      operationId: getConferences
-      responses:
-        '200':
-          description: Erfolgreiche Abfrage
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ConferenceDTO'
+**Auth:**
+- `GET /api/v1/auth/me` - Aktuellen Benutzer abrufen
 
-  /conferences/{conferenceId}/talks:
-    get:
-      tags:
-        - Talks
-      summary: Hole den Schedule (Talks) für eine Konferenz
-      operationId: getTalksForConference
-      parameters:
-        - name: conferenceId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        '200':
-          description: Der Schedule
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/TalkDTO'
-    
-    post:
-      tags:
-        - Talks
-      summary: Einen neuen Talk einreichen
-      operationId: createTalk
-      parameters:
-        - name: conferenceId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CreateTalkRequest'
-      responses:
-        '201':
-          description: Talk erfolgreich angelegt
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/TalkDTO'
-        '400':
-          $ref: '#/components/responses/BadRequest'
-        '404':
-          $ref: '#/components/responses/NotFound'
+---
 
-  # --- SINGLE TALK OPERATIONS ---
-  /talks/{talkId}:
-    get:
-      tags:
-        - Talks
-      summary: Details eines Talks abrufen
-      operationId: getTalkDetails
-      parameters:
-        - name: talkId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        '200':
-          description: Talk Details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/TalkDetailDTO'
-    
-    put:
-      tags:
-        - Talks
-      summary: Update eines Talks (nur Organizer/Speaker)
-      operationId: updateTalk
-      parameters:
-        - name: talkId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CreateTalkRequest'
-      responses:
-        '200':
-          description: Update erfolgreich
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/TalkDTO'
+## 6. Test Coverage Anforderungen
 
-components:
-  responses:
-    BadRequest:
-      description: Ungültige Eingabe
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/ErrorResponse'
-    NotFound:
-      description: Ressource nicht gefunden
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/ErrorResponse'
+### 6.1 Backend
 
-  schemas:
-    # --- DTOs ---
-    ConferenceDTO:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        name:
-          type: string
-          example: "Javaland 2025"
-        startDate:
-          type: string
-          format: date
-        endDate:
-          type: string
-          format: date
-      required:
-        - id
-        - name
+- **Line Coverage:** ≥ 70%
+- **Branch Coverage:** ≥ 60%
+- **Method Coverage:** ≥ 70%
+- **Tool:** JaCoCo
+- **Test-Typen:**
+  - Unit Tests für alle Services
+  - Integration Tests für Controller-Endpoints
 
-    TalkDTO:
-      type: object
-      description: Leichte Version für Listenansichten
-      properties:
-        id:
-          type: string
-          format: uuid
-        title:
-          type: string
-          example: "Clean Architecture mit Spring"
-        speakerName:
-          type: string
-          example: "Tim Haase"
-        startTime:
-          type: string
-          format: date-time
-        endTime:
-          type: string
-          format: date-time
-        roomName:
-          type: string
-        status:
-          $ref: '#/components/schemas/TalkStatus'
-      required:
-        - id
-        - title
-        - status
+### 6.2 Frontend
 
-    TalkDetailDTO:
-      allOf:
-        - $ref: '#/components/schemas/TalkDTO'
-        - type: object
-          properties:
-            description:
-              type: string
-            slideUrl:
-              type: string
-            avgRating:
-              type: number
-              format: float
-              
-    CreateTalkRequest:
-      type: object
-      properties:
-        title:
-          type: string
-          minLength: 5
-        description:
-          type: string
-        speakerId:
-          type: string
-          format: uuid
-        durationMinutes:
-          type: integer
-          example: 45
-      required:
-        - title
-        - speakerId
+- **Line Coverage:** ≥ 70%
+- **Function Coverage:** ≥ 40% (niedriger wegen React inline callbacks)
+- **Branch Coverage:** ≥ 60%
+- **Statement Coverage:** ≥ 70%
+- **Tool:** Vitest Coverage v8
+- **Test-Typen:**
+  - Unit Tests für alle Komponenten
+  - Component Tests mit React Testing Library
 
-    ErrorResponse:
-      type: object
-      properties:
-        timestamp:
-          type: string
-          format: date-time
-        status:
-          type: integer
-          example: 400
-        error:
-          type: string
-          example: "Bad Request"
-        message:
-          type: string
-          example: "Validation failed: Title is too short"
-        path:
-          type: string
+### 6.3 CI/CD Testing
 
-    # --- ENUMS ---
-    TalkStatus:
-      type: string
-      enum: [DRAFT, PROPOSED, ACCEPTED, REJECTED, CANCELED]
+- Alle Tests müssen in CI-Pipeline bestehen
+- Kein Test darf fehlschlagen
+- **Geplante Implementierung:**
+  - GitHub Actions CI-Pipeline
+  - Automatische Test-Ausführung bei jedem Push
+  - Test-Ergebnisse werden als Artifacts hochgeladen
 
+---
 
+## 7. Security Anforderungen
+
+### 7.1 Authentifizierung
+
+- Basic Authentication mit Spring Security
+- Passwörter werden mit BCrypt gehasht
+- Token-basierte Authentifizierung (Basic Auth Token im localStorage)
+- **Geplante Implementierung:**
+  - Spring Security mit BCryptPasswordEncoder
+  - Basic Auth für API-Zugriff
+
+### 7.2 Autorisierung
+
+- Rollenbasierte Zugriffskontrolle (RBAC)
+- `@PreAuthorize` Annotationen für Endpoint-Schutz
+- Rollen: ADMIN, SPEAKER, ATTENDEE
+- **Geplante Implementierung:**
+  - Spring Security `@PreAuthorize` Annotationen
+  - Endpoint-spezifische Berechtigungen
+
+### 7.3 Input-Validierung
+
+- Backend: Hibernate Validator
+- Frontend: TypeScript Strict Mode + Form-Validierung
+- SQL-Injection-Schutz durch JPA
+- XSS-Schutz durch React (automatisches Escaping)
+- **Geplante Implementierung:**
+  - Hibernate Validator für Backend-Validierung
+  - TypeScript Strict Mode für Frontend
+
+### 7.4 API-Sicherheit
+
+- CSRF-Schutz deaktiviert für API (stateless)
+- CORS-Konfiguration für Frontend-Zugriff
+- UUIDs statt sequenzieller IDs (keine ID-Enumeration)
+- **Geplante Implementierung:**
+  - CSRF deaktiviert für API-Endpoints
+  - CORS-Konfiguration in WebConfig
+
+---
+
+## 8. Performance Anforderungen
+
+### 8.1 Frontend
+
+- **Lighthouse Performance Score:** > 70
+- **Code-Splitting:** Lazy Loading für alle Routes
+- **Bundle-Optimierung:** Vendor-Chunk-Splitting
+- **Geplante Optimierungen:**
+  - Code-Splitting mit React Lazy Loading
+  - Optimierte Bundle-Größe
+
+### 8.2 Backend
+
+- **Response-Zeit:** < 500ms für normale Endpoints
+- **Datenbank:** Optimierte JPA-Queries
+- **Geplante Optimierungen:**
+  - Spring Data JPA mit optimierten Queries
+  - Caching-Strategien wo sinnvoll
+
+---
+
+## 9. Wartbarkeit Anforderungen
+
+### 9.1 Code-Qualität
+
+- TypeScript Strict Mode
+- Keine `any`-Typen
+- ESLint für Code-Qualität
+- Konsistente Formatierung
+- **Geplante Tools:**
+  - TypeScript Strict Mode aktiviert
+  - ESLint für Code-Qualität
+
+### 9.2 Dokumentation
+
+- OpenAPI/Swagger-Dokumentation
+- Code-Kommentare für komplexe Logik
+- README-Dateien
+- **Geplante Implementierung:**
+  - SpringDoc OpenAPI für automatische Swagger-Dokumentation
+  - Swagger UI wird verfügbar sein unter `/swagger-ui.html`
+  - README-Dateien für Setup
+
+### 9.3 Architektur
+
+- Hexagonale Architektur im Backend
+- Klare Trennung von Concerns
+- Ports & Adapters Pattern
+- **Geplante Struktur:**
+  - Hexagonale Architektur mit Ports & Adapters
+  - Domain-Modelle ohne Framework-Abhängigkeiten
+  - Application Services für Use Cases
+  - Adapter für Web und Persistence
+
+---
+
+## 10. Deployment
+
+### 10.1 Lokale Entwicklung
+
+- Docker Compose für vollständige Umgebung
+- H2 In-Memory Database
+- Hot-Reload für Frontend und Backend
+- **Geplante Setup:**
+  - Docker Compose Datei für lokale Entwicklung
+  - Entwicklungsumgebung mit Hot-Reload
+
+### 10.2 CI/CD
+
+- GitHub Actions für automatische Tests
+- Docker Build für Backend und Frontend
+- Security Scans
+- **Geplante Pipeline:**
+  - GitHub Actions CI-Pipeline
+  - Automatische Test-Ausführung
+  - Coverage-Reports
+  - Security Scans mit Trivy
+
+---
+
+## 11. Bewusste Design-Entscheidungen
+
+### 11.1 Datenbank
+
+- H2 In-Memory Database (für Entwicklung)
+- Daten bleiben nach Neustart erhalten (mit DB_CLOSE_DELAY=-1)
+- Für Produktion sollte PostgreSQL verwendet werden
+- **Begründung:** H2 ist für Entwicklung ausreichend, PostgreSQL für Produktion
+
+### 11.2 Authentifizierung
+
+- Basic Authentication (für MVP ausreichend)
+- Für Produktion sollte JWT oder OAuth2 verwendet werden
+- **Begründung:** Basic Auth ist für MVP einfach zu implementieren
+
+### 11.3 Slide-Upload
+
+- Slides werden als URL gespeichert
+- Keine tatsächliche Datei-Upload-Implementierung (nur Mock)
+- **Begründung:** Für MVP ausreichend, echte File-Upload kann später hinzugefügt werden
+
+### 11.4 Capacity Management
+
+- Raumkapazität wird gespeichert, aber nicht bei Talk-Zuweisung überprüft
+- Waitlist-Funktionalität nicht implementiert
+- **Begründung:** Für MVP optional, kann später hinzugefügt werden
+
+---
+
+## 12. Mögliche zukünftige Erweiterungen
+
+### 12.1 Geplante Features
+
+- E-Mail-Benachrichtigungen
+- Echte Datei-Upload für Slides
+- Capacity-Überprüfung bei Talk-Zuweisung
+- Waitlist-Funktionalität
+- JWT-basierte Authentifizierung
+- PostgreSQL für Produktion
+
+### 12.2 Verbesserungen
+
+- E2E-Tests mit Playwright
+- Performance-Monitoring
+- Logging-Framework (z.B. Logback)
+- Metrics und Monitoring
+
+---
+
+*Dokument erstellt: Vor der Implementierung*
+*Version: 1.0.0*

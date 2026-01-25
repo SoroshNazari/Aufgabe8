@@ -199,8 +199,7 @@ jobs:
     name: Security Scan
     runs-on: ubuntu-latest
     needs: [backend-tests, frontend-tests]
-    if: always()  # Run even if previous jobs fail
-    continue-on-error: true  # Don't fail the pipeline if security scan fails
+    if: success()  # Only run if previous jobs succeeded
     
     steps:
       - name: Checkout code
@@ -208,13 +207,14 @@ jobs:
       
       - name: Run Trivy vulnerability scanner on backend
         uses: aquasecurity/trivy-action@master
-        continue-on-error: true
+        continue-on-error: false
         with:
           scan-type: 'fs'
           scan-ref: './comasys-main'
           format: 'sarif'
           output: 'trivy-backend-results.sarif'
-          exit-code: '0'  # Don't fail on vulnerabilities found
+          exit-code: '1'  # Fail on vulnerabilities found
+          severity: 'CRITICAL,HIGH'  # Only fail on critical and high severity vulnerabilities
       
       - name: Upload Trivy results to GitHub Security
         uses: github/codeql-action/upload-sarif@v3
@@ -225,13 +225,14 @@ jobs:
       
       - name: Run Trivy vulnerability scanner on frontend
         uses: aquasecurity/trivy-action@master
-        continue-on-error: true
+        continue-on-error: false
         with:
           scan-type: 'fs'
           scan-ref: './frontend/comasys-frontend'
           format: 'sarif'
           output: 'trivy-frontend-results.sarif'
-          exit-code: '0'  # Don't fail on vulnerabilities found
+          exit-code: '1'  # Fail on vulnerabilities found
+          severity: 'CRITICAL,HIGH'  # Only fail on critical and high severity vulnerabilities
       
       - name: Upload Trivy results to GitHub Security
         uses: github/codeql-action/upload-sarif@v3
@@ -239,3 +240,137 @@ jobs:
         continue-on-error: true
         with:
           sarif_file: 'trivy-frontend-results.sarif'
+      
+      - name: Display security scan summary
+        if: always()
+        run: |
+          echo "## Security Scan Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ -f trivy-backend-results.sarif ] && [ -f trivy-frontend-results.sarif ]; then
+            echo "✅ Security scans completed" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "**Backend Scan:** Results uploaded to GitHub Security" >> $GITHUB_STEP_SUMMARY
+            echo "**Frontend Scan:** Results uploaded to GitHub Security" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "⚠️ Pipeline fails on CRITICAL or HIGH severity vulnerabilities" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ Security scan results not found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  e2e-tests:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    needs: [build-backend, frontend-tests]
+    if: success() # Only run if previous jobs succeeded
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/comasys-frontend/package-lock.json
+      
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+      
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend/comasys-frontend
+      
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend/comasys-frontend
+      
+      - name: Grant execute permission for gradlew
+        run: chmod +x comasys-main/gradlew
+      
+      - name: Start backend
+        run: |
+          cd comasys-main
+          ./gradlew bootRun --no-daemon &
+          echo $! > backend.pid
+        continue-on-error: false
+      
+      - name: Wait for backend to be ready
+        run: |
+          timeout=120
+          elapsed=0
+          while ! curl -f http://localhost:8080/api/v1/auth/me -u admin:admin 2>/dev/null; do
+            sleep 2
+            elapsed=$((elapsed + 2))
+            if [ $elapsed -ge $timeout ]; then
+              echo "Backend failed to start within $timeout seconds"
+              exit 1
+            fi
+          done
+          echo "Backend is ready!"
+        continue-on-error: false
+      
+      - name: Start frontend dev server
+        run: |
+          cd frontend/comasys-frontend
+          npm run dev &
+          echo $! > frontend.pid
+        continue-on-error: false
+      
+      - name: Wait for frontend to be ready
+        run: |
+          timeout=60
+          elapsed=0
+          while ! curl -f http://localhost:5173 2>/dev/null; do
+            sleep 2
+            elapsed=$((elapsed + 2))
+            if [ $elapsed -ge $timeout ]; then
+              echo "Frontend failed to start within $timeout seconds"
+              exit 1
+            fi
+          done
+          echo "Frontend is ready!"
+        continue-on-error: false
+      
+      - name: Run E2E tests
+        run: npm run test:e2e
+        working-directory: frontend/comasys-frontend
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:5173
+        continue-on-error: false
+      
+      - name: Stop services
+        if: always()
+        run: |
+          if [ -f comasys-main/backend.pid ]; then
+            kill $(cat comasys-main/backend.pid) || true
+          fi
+          if [ -f frontend/comasys-frontend/frontend.pid ]; then
+            kill $(cat frontend/comasys-frontend/frontend.pid) || true
+          fi
+          pkill -f "gradlew bootRun" || true
+          pkill -f "vite" || true
+      
+      - name: Upload E2E test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-results
+          path: |
+            frontend/comasys-frontend/test-results/
+            frontend/comasys-frontend/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+      
+      - name: Upload E2E HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-html-report
+          path: frontend/comasys-frontend/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

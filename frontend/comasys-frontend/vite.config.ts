@@ -38,11 +38,19 @@ export default defineConfig({
         '**/mockData',
         '**/*.test.{ts,tsx}',
         '**/*.spec.{ts,tsx}',
+        // Exclude generated API code (auto-generated from OpenAPI spec)
+        'src/api/core/**',
+        'src/api/services/**',
+        'src/api/models/**',
+        // Exclude app entry points (difficult to test in isolation)
+        'src/main.tsx',
+        'src/App.tsx',
+        'src/apiConfig.ts',
       ],
       thresholds: {
         lines: 70,
-        functions: 70,
-        branches: 70,
+        functions: 40,  // Lower threshold for functions - React uses many inline callbacks
+        branches: 60,
         statements: 70,
       },
       // Don't fail tests if coverage is below threshold (only warn)

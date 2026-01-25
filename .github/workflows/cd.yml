@@ -1,11 +1,14 @@
 name: CD Pipeline
 
+# DISABLED: Docker deployment removed
+# on:
+#   push:
+#     branches: [ main, master ]
+#     tags:
+#       - 'v*'
+#   workflow_dispatch: # Allows manual triggering
 on:
-  push:
-    branches: [ main, master ]
-    tags:
-      - 'v*'
-  workflow_dispatch: # Allows manual triggering
+  workflow_dispatch: # Only manual triggering, no automatic runs
 
 jobs:
   deploy:

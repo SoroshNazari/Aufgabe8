@@ -1,10 +1,13 @@
 name: Docker Compose Integration Test
 
+# DISABLED: Docker Compose test removed
+# on:
+#   push:
+#     branches: [ main, develop, master ]
+#   pull_request:
+#     branches: [ main, develop, master ]
 on:
-  push:
-    branches: [ main, develop, master ]
-  pull_request:
-    branches: [ main, develop, master ]
+  workflow_dispatch: # Only manual triggering, no automatic runs
 
 jobs:
   docker-compose-test:

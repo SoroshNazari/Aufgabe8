@@ -21,23 +21,15 @@ jobs:
       - name: Verify Docker Compose
         run: |
           docker --version
-          docker compose version || echo "Docker Compose V2 not available, installing..."
-          # Fallback: Install docker-compose if needed
-          if ! command -v docker-compose &> /dev/null && ! docker compose version &> /dev/null; then
-            echo "Installing docker-compose..."
-            sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-            sudo chmod +x /usr/local/bin/docker-compose
-          fi
+          docker compose version
       
       - name: Build images
         run: |
-          # Try docker compose first, fallback to docker-compose
-          docker compose version && docker compose build || docker-compose build
+          docker compose build
       
       - name: Start services
         run: |
-          # Try docker compose first, fallback to docker-compose
-          docker compose version && docker compose up -d || docker-compose up -d
+          docker compose up -d
       
       - name: Wait for services to be ready
         run: |
@@ -60,17 +52,14 @@ jobs:
       - name: Check backend logs
         if: always()
         run: |
-          # Try docker compose first, fallback to docker-compose
-          docker compose logs backend || docker-compose logs backend
+          docker compose logs backend
       
       - name: Check frontend logs
         if: always()
         run: |
-          # Try docker compose first, fallback to docker-compose
-          docker compose logs frontend || docker-compose logs frontend
+          docker compose logs frontend
       
       - name: Stop services
         if: always()
         run: |
-          # Try docker compose first, fallback to docker-compose
-          docker compose down -v || docker-compose down -v
+          docker compose down -v

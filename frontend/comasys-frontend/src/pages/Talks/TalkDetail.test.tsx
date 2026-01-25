@@ -9,7 +9,7 @@ import React from 'react';
 
 vi.mock('../../api', () => ({
   TalksService: {
-    getTalkById: vi.fn(),
+    getTalkDetails: vi.fn(),
   },
   RoomsService: {
     getRooms: vi.fn(),

@@ -20,11 +20,11 @@ jobs:
       
       - name: Build images
         run: |
-          docker-compose build
+          docker compose build
       
       - name: Start services
         run: |
-          docker-compose up -d
+          docker compose up -d
       
       - name: Wait for services to be ready
         run: |
@@ -47,14 +47,14 @@ jobs:
       - name: Check backend logs
         if: always()
         run: |
-          docker-compose logs backend
+          docker compose logs backend
       
       - name: Check frontend logs
         if: always()
         run: |
-          docker-compose logs frontend
+          docker compose logs frontend
       
       - name: Stop services
         if: always()
         run: |
-          docker-compose down -v
+          docker compose down -v

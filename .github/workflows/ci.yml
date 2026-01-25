@@ -7,6 +7,11 @@ on:
     branches: [ main, develop, master ]
   workflow_dispatch: # Allows manual triggering
 
+# Fail fast: Stop all jobs if one fails
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend-tests:
     name: Backend Tests
@@ -27,13 +32,34 @@ jobs:
         run: chmod +x comasys-main/gradlew
         working-directory: ${{ github.workspace }}
       
-      - name: Run tests
-        run: ./gradlew test --no-daemon
-        working-directory: comasys-main
+      - name: Run tests with coverage
+        run: |
+          cd comasys-main
+          ./gradlew clean test jacocoTestReport --no-daemon --stacktrace
+        continue-on-error: false
       
-      - name: Generate test report
-        run: ./gradlew jacocoTestReport --no-daemon
-        working-directory: comasys-main
+      - name: Display test summary
+        if: always()
+        run: |
+          echo "## Backend Test Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ -f comasys-main/build/test-results/test/TEST-*.xml ]; then
+            echo "✅ Tests completed" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ No test results found" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Coverage report available in artifacts" >> $GITHUB_STEP_SUMMARY
+      
+      - name: Publish Test Results
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        if: always()
+        with:
+          files: |
+            comasys-main/build/test-results/test/**/*.xml
+          check_name: Backend Test Results
+          report_individual_runs: true
+          deduplicate_classes_by_file_name: true
       
       - name: Upload test results
         uses: actions/upload-artifact@v4
@@ -43,6 +69,7 @@ jobs:
           path: |
             comasys-main/build/test-results/test/*.xml
             comasys-main/build/reports/tests/test/
+          retention-days: 30
       
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
@@ -50,6 +77,15 @@ jobs:
         with:
           name: backend-coverage
           path: comasys-main/build/reports/jacoco/test/html/
+          retention-days: 30
+      
+      - name: Comment PR with coverage
+        if: github.event_name == 'pull_request' && always()
+        uses: py-cov-action/python-coverage-comment-action@v3
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COVERAGE_FILES: comasys-main/build/reports/jacoco/test/jacocoTestReport.xml
+          COVERAGE_FORMAT: jacoco
       
       # Optional: Publish coverage to Codecov (requires Codecov token)
       # - name: Publish coverage to Codecov
@@ -85,9 +121,15 @@ jobs:
         working-directory: frontend/comasys-frontend
         continue-on-error: true
       
+      - name: Type check
+        run: npx tsc --noEmit
+        working-directory: frontend/comasys-frontend
+        continue-on-error: false
+      
       - name: Build frontend
         run: npm run build
         working-directory: frontend/comasys-frontend
+        continue-on-error: false
       
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -95,11 +137,13 @@ jobs:
         with:
           name: frontend-build
           path: frontend/comasys-frontend/dist/
+          retention-days: 7
 
   build-backend:
     name: Build Backend
     runs-on: ubuntu-latest
     needs: backend-tests
+    if: success() || failure() # Build even if tests fail (for debugging)
     
     steps:
       - name: Checkout code
@@ -116,9 +160,10 @@ jobs:
         run: chmod +x comasys-main/gradlew
         working-directory: ${{ github.workspace }}
       
-      - name: Build JAR
+      - name: Build JAR (skip tests, already run)
         run: ./gradlew build -x test --no-daemon
         working-directory: comasys-main
+        continue-on-error: false
       
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4

@@ -1,4 +1,4 @@
-import { Button, Container, Group, TextInput, Title, ColorInput, Paper, Stack, LoadingOverlay, Text as MantineText } from '@mantine/core';
+import { Button, Container, Group, TextInput, Title, ColorInput, Paper, Stack, LoadingOverlay } from '@mantine/core';
 import { DateInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';

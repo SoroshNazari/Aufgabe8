@@ -8,7 +8,7 @@ import { ConferencesService, TalksService } from '../../api';
 export function TalkList() {
     const navigate = useNavigate();
     const [selectedConf, setSelectedConf] = useState<string | null>(null);
-    const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+    const [viewMode] = useState<'grid' | 'list'>('grid');
     const [statusFilter, setStatusFilter] = useState<'all' | 'accepted' | 'proposed'>('all');
 
     // Get current user role

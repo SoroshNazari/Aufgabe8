@@ -1,4 +1,4 @@
-import { Container, Title, Paper, Stack, Text, Button, Group } from '@mantine/core';
+import { Container, Title, Paper, Stack, Text, Button } from '@mantine/core';
 import { IconLogout } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 

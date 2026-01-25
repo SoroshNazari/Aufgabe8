@@ -58,7 +58,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run dev',
     url: 'http://localhost:5173',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: true, // Always reuse existing server (CI or local)
     timeout: 120 * 1000,
     stdout: 'ignore',
     stderr: 'pipe',

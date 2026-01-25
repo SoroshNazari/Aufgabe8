@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom';
+import { render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MantineProvider } from '@mantine/core';
 import { ConferenceDetail } from './ConferenceDetail';
@@ -214,7 +213,6 @@ describe('ConferenceDetail', () => {
     vi.mocked(api.TalksService.getTalksForConference).mockResolvedValue([]);
     vi.mocked(api.ConferencesService.deleteConference).mockResolvedValue(undefined);
 
-    const user = userEvent.setup();
     renderWithProviders('conf-123', true);
 
     await waitFor(() => {
@@ -222,7 +220,7 @@ describe('ConferenceDetail', () => {
     });
 
     // Find and click the delete button (ActionIcon with trash icon)
-    const deleteButton = screen.getByRole('button', { name: '' }); // ActionIcon without label
+    screen.getByRole('button', { name: '' }); // ActionIcon without label
     // Since there might be multiple buttons, we need to find the one that triggers delete
     // For simplicity, we'll check that deleteConference is not called initially
     expect(api.ConferencesService.deleteConference).not.toHaveBeenCalled();

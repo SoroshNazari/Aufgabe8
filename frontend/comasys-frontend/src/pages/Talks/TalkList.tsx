@@ -36,9 +36,12 @@ export function TalkList() {
     // Auto-select first conference
     useEffect(() => {
         if (conferences && conferences.length > 0 && !selectedConf) {
-            setSelectedConf(conferences[0].id);
+            // Use setTimeout to avoid synchronous setState in effect
+            setTimeout(() => {
+                setSelectedConf(conferences[0].id);
+            }, 0);
         }
-    }, [conferences]);
+    }, [conferences, selectedConf]);
 
     // 2. Fetch Talks for selected conference
     const { data: talks, isLoading } = useQuery({

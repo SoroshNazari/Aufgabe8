@@ -48,12 +48,13 @@ export function CreateProfile() {
             alert('Profile created successfully! You can now log in.');
             navigate('/login');
         },
-        onError: (error: any) => {
+        onError: (error: unknown) => {
             console.error('Error creating user:', error);
             let errorMessage = 'Failed to create user';
+            const err = error as { response?: { status?: number; data?: { message?: string } }; message?: string };
             
-            if (error.response) {
-                if (error.response.status === 401) {
+            if (err.response) {
+                if (err.response.status === 401) {
                     errorMessage = 'Unauthorized: Please check if the backend is running and the endpoint is accessible';
                 } else if (error.response.status === 409) {
                     errorMessage = error.response.data?.message || 'Username or email already exists';

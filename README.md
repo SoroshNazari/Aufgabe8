@@ -262,7 +262,11 @@ Die Pipeline besteht aus 5 Jobs, die sequenziell oder parallel ausgeführt werde
 - **Name**: `backend-tests`
 - **Führt aus**: 
   - `./gradlew clean test jacocoTestReport`
-  - Unit Tests + Integration Tests
+  - **Unit Tests**: Service-Layer Tests, Domain Model Tests, Mapper Tests
+  - **Integration Tests**: 
+    - `ConferenceControllerIntegrationTest` - Vollständiger HTTP-Request/Response-Zyklus
+    - `AuthControllerTest` - Authentifizierungs-Integration Tests (6 Tests)
+    - `ComasysBackendApplicationTests` - Context Loading Test
   - Coverage Report (Jacoco)
 - **Status**: `continue-on-error: false` → Pipeline schlägt fehl bei Fehlern
 - **Artifacts**: Test-Ergebnisse, Coverage Report
@@ -525,7 +529,7 @@ Dieses Projekt ist Teil einer Universitätsaufgabe.
 
 ## 👤 Autor
 
-**Sorosh Nazari**
+**Team Alt-F4**
 
 - GitHub: [@SoroshNazari](https://github.com/SoroshNazari)
 - Repository: [Aufgabe8](https://github.com/SoroshNazari/Aufgabe8)

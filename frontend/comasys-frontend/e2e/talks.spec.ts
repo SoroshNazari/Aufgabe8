@@ -32,11 +32,23 @@ test.describe('Talk Management', () => {
   });
 
   test('should navigate to submit talk page', async ({ page }) => {
-    // Navigate to submit talk page
+    // Note: SubmitTalk page requires admin role, so this test should be skipped for speaker
+    // Or we need to login as admin first
+    // For now, just verify the page exists (will redirect if not admin)
     await page.goto('/talks/submit');
     
-    // Should see submit talk form
-    await expect(page.getByRole('heading', { name: /submit.*talk/i })).toBeVisible({ timeout: 10000 });
+    // Wait a bit for potential redirect
+    await page.waitForTimeout(2000);
+    
+    // Either we see the submit form (if admin) or we're redirected to /talks
+    const currentUrl = page.url();
+    if (currentUrl.includes('/talks/submit')) {
+      // Should see submit talk form heading
+      await expect(page.getByText(/submit.*new.*talk|submit.*talk/i)).toBeVisible({ timeout: 5000 });
+    } else {
+      // Redirected to talks page (expected for non-admin)
+      await expect(page).toHaveURL(/.*\/talks/);
+    }
   });
 
   test('should view talk details', async ({ page }) => {
@@ -99,6 +111,17 @@ test.describe('Talk Management as Admin', () => {
     
     // Should see talks page
     await expect(page.getByRole('heading', { name: /talks/i })).toBeVisible({ timeout: 10000 });
+  });
+
+  test('should navigate to submit talk page as admin', async ({ page }) => {
+    // Navigate to submit talk page (admin can access this)
+    await page.goto('/talks/submit');
+    
+    // Wait for page to load
+    await page.waitForTimeout(2000);
+    
+    // Should see submit talk form heading
+    await expect(page.getByText(/submit.*new.*talk|submit.*talk/i)).toBeVisible({ timeout: 10000 });
   });
 
   test('should access talk management features', async ({ page }) => {

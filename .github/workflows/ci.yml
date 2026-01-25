@@ -133,6 +133,20 @@ jobs:
         working-directory: frontend/comasys-frontend
         continue-on-error: false
       
+      - name: Run frontend tests
+        run: npm run test:run
+        working-directory: frontend/comasys-frontend
+        continue-on-error: false
+      
+      - name: Upload frontend test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-test-results
+          path: frontend/comasys-frontend/coverage/
+          if-no-files-found: ignore
+          retention-days: 7
+      
       - name: Build frontend
         run: npm run build
         working-directory: frontend/comasys-frontend

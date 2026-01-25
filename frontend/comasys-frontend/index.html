@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!-- Security: Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' http://localhost:8080 ws://localhost:5173; frame-ancestors 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    
     <!-- SEO Meta Tags -->
     <title>Comasys - Conference Management System</title>
     <meta name="description" content="Comasys is a modern conference management system for organizing talks, speakers, and attendees efficiently." />
@@ -14,10 +20,6 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Comasys - Conference Management System" />
     <meta property="og:description" content="Organize conferences, manage talks, and connect speakers with attendees." />
-    
-    <!-- Performance: Preconnect to API origin -->
-    <link rel="preconnect" href="http://localhost:8080" crossorigin />
-    <link rel="dns-prefetch" href="http://localhost:8080" />
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />

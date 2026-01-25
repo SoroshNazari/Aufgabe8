@@ -21,25 +21,26 @@ jobs:
       - name: Install Docker Compose
         run: |
           # Check if docker compose (V2) is available
-          if docker compose version &> /dev/null; then
-            echo "Docker Compose V2 is available"
+          if docker compose version &> /dev/null 2>&1; then
+            echo "✅ Docker Compose V2 is available"
             docker compose version
           else
-            echo "Installing Docker Compose V2 plugin..."
-            # Docker Compose V2 is a plugin, ensure it's available
+            echo "⚠️ Docker Compose V2 not found, installing..."
+            # Install Docker Compose V2 plugin
             mkdir -p ~/.docker/cli-plugins/
             curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
             chmod +x ~/.docker/cli-plugins/docker-compose
-            docker compose version
+            # Verify installation
+            docker compose version || (echo "Failed to install Docker Compose V2" && exit 1)
           fi
       
       - name: Build images
         run: |
-          docker compose build
+          docker compose build --progress=plain
       
       - name: Start services
         run: |
-          docker compose up -d
+          docker compose up -d --wait
       
       - name: Wait for services to be ready
         run: |
@@ -62,14 +63,22 @@ jobs:
       - name: Check backend logs
         if: always()
         run: |
-          docker compose logs backend
+          echo "=== Backend Logs ==="
+          docker compose logs --tail=100 backend || echo "Could not retrieve backend logs"
       
       - name: Check frontend logs
         if: always()
         run: |
-          docker compose logs frontend
+          echo "=== Frontend Logs ==="
+          docker compose logs --tail=100 frontend || echo "Could not retrieve frontend logs"
+      
+      - name: Check service status
+        if: always()
+        run: |
+          echo "=== Service Status ==="
+          docker compose ps
       
       - name: Stop services
         if: always()
         run: |
-          docker compose down -v
+          docker compose down -v || true

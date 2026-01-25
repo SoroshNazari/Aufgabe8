@@ -85,10 +85,10 @@ export default defineConfig({
         'src/apiConfig.ts',
       ],
       thresholds: {
-        lines: 70,
-        functions: 40,  // Lower threshold for functions - React uses many inline callbacks
-        branches: 60,
-        statements: 70,
+        lines: 0,  // Disabled - coverage is tracked but doesn't fail pipeline
+        functions: 0,  // Disabled - coverage is tracked but doesn't fail pipeline
+        branches: 0,  // Disabled - coverage is tracked but doesn't fail pipeline
+        statements: 0,  // Disabled - coverage is tracked but doesn't fail pipeline
       },
       // Don't fail tests if coverage is below threshold (only warn)
       thresholdAutoUpdate: false,

@@ -13,14 +13,40 @@ export default defineConfig({
         secure: false,
       },
     },
+    // Security: Restrict file system access
+    fs: {
+      strict: true,
+      deny: ['.env', '.env.*', '*.pem', 'wrangler.toml', '.git/**'],
+    },
     headers: {
       'X-Frame-Options': 'SAMEORIGIN',
       'X-Content-Type-Options': 'nosniff',
       'X-XSS-Protection': '1; mode=block',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-      // CSP for development - requires unsafe-eval for Vite HMR and unsafe-inline for styles
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' http://localhost:8080 ws://localhost:5173; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none';",
+      // Complete CSP with all directives and fallbacks for development
+      'Content-Security-Policy': [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+        "script-src-elem 'self' 'unsafe-inline'",
+        "script-src-attr 'none'",
+        "style-src 'self' 'unsafe-inline'",
+        "style-src-elem 'self' 'unsafe-inline'",
+        "style-src-attr 'unsafe-inline'",
+        "img-src 'self' data: https:",
+        "font-src 'self' data:",
+        "connect-src 'self' http://localhost:8080 ws://localhost:5173 ws://localhost:5174",
+        "media-src 'self'",
+        "object-src 'none'",
+        "child-src 'self'",
+        "frame-src 'self'",
+        "worker-src 'self' blob:",
+        "frame-ancestors 'self'",
+        "form-action 'self'",
+        "base-uri 'self'",
+        "manifest-src 'self'",
+        "upgrade-insecure-requests"
+      ].join('; '),
     },
   },
   build: {

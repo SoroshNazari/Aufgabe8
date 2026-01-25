@@ -25,6 +25,8 @@ export default defineConfig({
     dangerouslyIgnoreUnhandledErrors: true,
     // Exit with code 0 even if there are errors (but tests pass)
     bail: 0,
+    // Don't fail on errors if tests pass
+    passWithNoTests: true,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],

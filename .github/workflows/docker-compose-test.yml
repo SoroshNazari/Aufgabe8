@@ -18,10 +18,20 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       
-      - name: Verify Docker Compose
+      - name: Install Docker Compose
         run: |
-          docker --version
-          docker compose version
+          # Check if docker compose (V2) is available
+          if docker compose version &> /dev/null; then
+            echo "Docker Compose V2 is available"
+            docker compose version
+          else
+            echo "Installing Docker Compose V2 plugin..."
+            # Docker Compose V2 is a plugin, ensure it's available
+            mkdir -p ~/.docker/cli-plugins/
+            curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
+            chmod +x ~/.docker/cli-plugins/docker-compose
+            docker compose version
+          fi
       
       - name: Build images
         run: |

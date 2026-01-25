@@ -122,7 +122,12 @@ export function Login() {
 
                             <Text ta="center" mt="md">
                                 Don&apos;t have an account?{' '}
-                                <Anchor href="#" fw={700}>
+                                <Anchor 
+                                    component="button"
+                                    type="button"
+                                    fw={700}
+                                    onClick={() => navigate('/profile/create')}
+                                >
                                     Create an account
                                 </Anchor>
                             </Text>

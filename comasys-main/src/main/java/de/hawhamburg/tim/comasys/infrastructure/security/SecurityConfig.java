@@ -5,6 +5,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -19,41 +21,45 @@ import static org.springframework.security.config.Customizer.withDefaults;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http, UserDetailsService userDetailsService) throws Exception {
         http
                 .csrf(csrf -> csrf.disable()) // Für API deaktivieren
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/v1/users", "/api/v1/users/**").permitAll() // User-Registrierung ist öffentlich (MUSS VOR authenticated() stehen)
                         .requestMatchers("/api/v1/conferences/**").permitAll() // Konferenzen sind öffentlich
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())
+                .userDetailsService(userDetailsService) // Use CustomUserDetailsService
                 .httpBasic(withDefaults()); // Simple Basic Auth für Demo/MVP
 
         return http.build();
     }
 
     @Bean
-    public org.springframework.security.core.userdetails.UserDetailsService userDetailsService() {
+    public InMemoryUserDetailsManager inMemoryUserDetailsManager(PasswordEncoder passwordEncoder) {
         org.springframework.security.core.userdetails.UserDetails admin = org.springframework.security.core.userdetails.User
-                .withDefaultPasswordEncoder()
-                .username("admin")
-                .password("admin")
+                .withUsername("admin")
+                .password(passwordEncoder.encode("admin"))
                 .roles("ADMIN")
                 .build();
 
         org.springframework.security.core.userdetails.UserDetails speaker = org.springframework.security.core.userdetails.User
-                .withDefaultPasswordEncoder()
-                .username("speaker")
-                .password("password")
+                .withUsername("speaker")
+                .password(passwordEncoder.encode("password"))
                 .roles("SPEAKER")
                 .build();
 
         org.springframework.security.core.userdetails.UserDetails attendee = org.springframework.security.core.userdetails.User
-                .withDefaultPasswordEncoder()
-                .username("attendee")
-                .password("password")
+                .withUsername("attendee")
+                .password(passwordEncoder.encode("password"))
                 .roles("ATTENDEE")
                 .build();
 
-        return new org.springframework.security.provisioning.InMemoryUserDetailsManager(admin, speaker, attendee);
+        return new InMemoryUserDetailsManager(admin, speaker, attendee);
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 }

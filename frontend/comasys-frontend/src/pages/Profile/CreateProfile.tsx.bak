@@ -1,0 +1,142 @@
+import { Button, Container, Paper, Stack, TextInput, Title, Select, Textarea, PasswordInput } from '@mantine/core';
+import { useForm } from '@mantine/form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
+import { UsersService } from '../../api';
+import { useState } from 'react';
+
+export function CreateProfile() {
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+    const [loading, setLoading] = useState(false);
+
+    const form = useForm({
+        initialValues: {
+            username: '',
+            password: '',
+            email: '',
+            role: 'ATTENDEE',
+            firstName: '',
+            lastName: '',
+            bio: '',
+            organization: '',
+        },
+        validate: {
+            username: (value) => (value.length < 3 ? 'Username must be at least 3 characters' : null),
+            password: (value) => (value.length < 6 ? 'Password must be at least 6 characters' : null),
+            email: (value) => (!/^\S+@\S+$/.test(value) ? 'Invalid email' : null),
+            role: (value) => (!value ? 'Role is required' : null),
+        },
+    });
+
+    const createUserMutation = useMutation({
+        mutationFn: async (values: typeof form.values) => {
+            return await UsersService.createUser({
+                username: values.username,
+                password: values.password,
+                email: values.email,
+                role: values.role as 'ADMIN' | 'SPEAKER' | 'ATTENDEE',
+                firstName: values.firstName || undefined,
+                lastName: values.lastName || undefined,
+                bio: values.bio || undefined,
+                organization: values.organization || undefined,
+            });
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['users'] });
+            navigate('/profile');
+        },
+        onError: (error: any) => {
+            console.error('Error creating user:', error);
+            form.setErrors({ username: error.response?.data?.message || 'Failed to create user' });
+        },
+    });
+
+    const handleSubmit = async (values: typeof form.values) => {
+        setLoading(true);
+        try {
+            await createUserMutation.mutateAsync(values);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <Container size="md" py="xl">
+            <Title order={1} mb="xl">Create Profile</Title>
+            
+            <Paper withBorder p="xl" radius="md">
+                <form onSubmit={form.onSubmit(handleSubmit)}>
+                    <Stack gap="md">
+                        <TextInput
+                            label="Username"
+                            placeholder="Enter username"
+                            required
+                            {...form.getInputProps('username')}
+                        />
+
+                        <PasswordInput
+                            label="Password"
+                            placeholder="Enter password"
+                            required
+                            {...form.getInputProps('password')}
+                        />
+
+                        <TextInput
+                            label="Email"
+                            type="email"
+                            placeholder="Enter email"
+                            required
+                            {...form.getInputProps('email')}
+                        />
+
+                        <Select
+                            label="Role"
+                            placeholder="Select role"
+                            required
+                            data={[
+                                { value: 'ADMIN', label: 'Admin' },
+                                { value: 'SPEAKER', label: 'Speaker' },
+                                { value: 'ATTENDEE', label: 'Attendee' },
+                            ]}
+                            {...form.getInputProps('role')}
+                        />
+
+                        <TextInput
+                            label="First Name"
+                            placeholder="Enter first name"
+                            {...form.getInputProps('firstName')}
+                        />
+
+                        <TextInput
+                            label="Last Name"
+                            placeholder="Enter last name"
+                            {...form.getInputProps('lastName')}
+                        />
+
+                        <Textarea
+                            label="Bio"
+                            placeholder="Enter bio"
+                            rows={4}
+                            {...form.getInputProps('bio')}
+                        />
+
+                        <TextInput
+                            label="Organization"
+                            placeholder="Enter organization"
+                            {...form.getInputProps('organization')}
+                        />
+
+                        <Button type="submit" loading={loading} fullWidth mt="md">
+                            Create Profile
+                        </Button>
+
+                        <Button variant="subtle" onClick={() => navigate('/profile')} fullWidth>
+                            Cancel
+                        </Button>
+                    </Stack>
+                </form>
+            </Paper>
+        </Container>
+    );
+}

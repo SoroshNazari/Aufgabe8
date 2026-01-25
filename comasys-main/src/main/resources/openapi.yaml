@@ -15,6 +15,8 @@ tags:
     description: Management der Konferenzen
   - name: Talks
     description: Management der Vorträge und Slots
+  - name: Users
+    description: Management der Benutzer und Profile
 
 paths:
   # --- CONFERENCE ENDPOINTS ---
@@ -460,6 +462,75 @@ paths:
         '201':
           description: Feedback erfolgreich gespeichert
 
+  # --- USER ENDPOINTS ---
+  /users:
+    post:
+      tags:
+        - Users
+      summary: Erstellt ein neues Benutzerprofil
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'
+      responses:
+        '201':
+          description: Benutzer erfolgreich erstellt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDTO'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Benutzername bereits vorhanden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      tags:
+        - Users
+      summary: Liste alle Benutzer
+      operationId: getUsers
+      security:
+        - httpBasic: []
+      responses:
+        '200':
+          description: Erfolgreiche Abfrage
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserDTO'
+
+  /users/{userId}:
+    get:
+      tags:
+        - Users
+      summary: Ruft ein Benutzerprofil ab
+      operationId: getUserById
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Erfolgreiche Abfrage
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDTO'
+        '404':
+          description: Benutzer nicht gefunden
+
 components:
   responses:
     BadRequest:
@@ -702,6 +773,63 @@ components:
           maximum: 5
         comment:
           type: string
+
+    UserDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [ADMIN, SPEAKER, ATTENDEE]
+        firstName:
+          type: string
+        lastName:
+          type: string
+        bio:
+          type: string
+        organization:
+          type: string
+      required:
+        - id
+        - username
+        - role
+
+    CreateUserRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 50
+        password:
+          type: string
+          minLength: 6
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [ADMIN, SPEAKER, ATTENDEE]
+          default: ATTENDEE
+        firstName:
+          type: string
+        lastName:
+          type: string
+        bio:
+          type: string
+        organization:
+          type: string
+      required:
+        - username
+        - password
+        - email
+        - role
 
     # --- ENUMS ---
     TalkStatus:

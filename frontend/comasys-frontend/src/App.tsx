@@ -10,6 +10,7 @@ import { TalkList } from './pages/Talks/TalkList';
 import { TalkDetail } from './pages/Talks/TalkDetail';
 import { SubmitTalk } from './pages/Talks/SubmitTalk';
 import { Profile } from './pages/Profile/Profile';
+import { CreateProfile } from './pages/Profile/CreateProfile';
 import { Settings } from './pages/Settings/Settings';
 import { AppLayout } from './layouts/AppLayout';
 
@@ -20,6 +21,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/profile/create" element={<CreateProfile />} />
 
         {/* Protected Routes */}
         <Route element={<RequireAuth />}>

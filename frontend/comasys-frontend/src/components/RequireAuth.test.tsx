@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { RequireAuth } from './RequireAuth';
-import React from 'react';
 
 const TestComponent = () => <div>Protected Content</div>;
 

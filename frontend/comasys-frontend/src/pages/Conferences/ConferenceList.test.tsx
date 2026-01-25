@@ -60,7 +60,7 @@ describe('ConferenceList', () => {
   });
 
   it('renders conference list', async () => {
-    vi.mocked(ConferencesService.getConferences).mockResolvedValueOnce(mockConferences);
+    vi.mocked(ConferencesService.getConferences).mockResolvedValueOnce(mockConferences as any);
 
     renderWithProviders(<ConferenceList />);
 
@@ -77,7 +77,7 @@ describe('ConferenceList', () => {
 
   it('shows loading state', () => {
     vi.mocked(ConferencesService.getConferences).mockImplementation(
-      () => new Promise(() => {}) // Never resolves
+      () => new Promise(() => {}) as any // Never resolves
     );
 
     renderWithProviders(<ConferenceList />);

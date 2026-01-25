@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ConferencesService } from './ConferencesService';
-import { OpenAPI } from '../core/OpenAPI';
 import { request } from '../core/request';
 
 vi.mock('../core/request', () => ({

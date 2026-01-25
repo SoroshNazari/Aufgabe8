@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MantineProvider } from '@mantine/core';
@@ -65,7 +65,7 @@ describe('TalkDetail', () => {
       conferenceId: 'conf-1',
     };
 
-    vi.mocked(TalksService.getTalkById).mockResolvedValueOnce(mockTalk as any);
+    vi.mocked(TalksService.getTalkDetails).mockResolvedValueOnce(mockTalk as any);
     vi.mocked(RoomsService.getRooms).mockResolvedValueOnce([]);
     vi.mocked(ConferencesService.getConferences).mockResolvedValueOnce([
       { id: 'conf-1', name: 'Test Conf', startDate: '2026-01-01', endDate: '2026-01-01', logoUrl: '', primaryColor: '#000' },

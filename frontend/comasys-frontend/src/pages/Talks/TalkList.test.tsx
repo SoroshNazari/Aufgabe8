@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MantineProvider } from '@mantine/core';
@@ -17,12 +16,14 @@ vi.mock('../../api', () => ({
   },
 }));
 
+import { TalkStatus } from '../../api/models/TalkStatus';
+
 const mockTalks = [
   {
     id: '1',
     title: 'Introduction to React',
     description: 'Learn React basics',
-    status: 'ACCEPTED',
+    status: TalkStatus.ACCEPTED,
     speakerName: 'John Doe',
     duration: 45,
     avgRating: 4.5,
@@ -32,7 +33,7 @@ const mockTalks = [
     id: '2',
     title: 'Advanced TypeScript',
     description: 'Deep dive into TypeScript',
-    status: 'PROPOSED',
+    status: TalkStatus.PROPOSED,
     speakerName: 'Jane Smith',
     duration: 60,
     avgRating: 0,

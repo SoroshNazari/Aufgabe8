@@ -20,23 +20,15 @@ export function TalkDetail() {
     const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
     const [presentationOpened, { open: openPresentation, close: closePresentation }] = useDisclosure(false);
 
-    // Debug: Log when presentation modal opens and check if file exists
+    // Load file from sessionStorage when presentation modal opens
     useEffect(() => {
-        if (presentationOpened) {
-            console.log('=== Presentation Modal Debug ===');
-            console.log('uploadedFileBase64 exists:', !!uploadedFileBase64);
-            console.log('uploadedFileBase64 length:', uploadedFileBase64?.length || 0);
-            if (uploadedFileBase64) {
-                console.log('uploadedFileBase64 starts with:', uploadedFileBase64.substring(0, 50));
-                console.log('Is valid data URL:', uploadedFileBase64.startsWith('data:'));
-            } else {
-                console.warn('No uploadedFileBase64 found! Checking sessionStorage...');
-                const stored = sessionStorage.getItem(`slide_${id}`);
-                console.log('Stored in sessionStorage:', !!stored);
-                if (stored) {
-                    console.log('Loading from sessionStorage...');
+        if (presentationOpened && !uploadedFileBase64 && id) {
+            const stored = sessionStorage.getItem(`slide_${id}`);
+            if (stored) {
+                // Use setTimeout to avoid synchronous setState in effect
+                setTimeout(() => {
                     setUploadedFileBase64(stored);
-                }
+                }, 0);
             }
         }
     }, [presentationOpened, uploadedFileBase64, id]);
@@ -76,7 +68,7 @@ export function TalkDetail() {
     });
 
     // Get conference for this talk to access primaryColor
-    const conference = conferences?.find(c => c.id === (talk as any)?.conferenceId);
+    const conference = conferences?.find(c => c.id === talk?.conferenceId);
     const primaryColor = conference?.primaryColor || '#228be6';
 
     // Fetch rooms for scheduling
@@ -118,13 +110,13 @@ export function TalkDetail() {
         if (talk) {
             editForm.setValues({
                 title: talk.title,
-                description: (talk as any).description || '',
+                description: talk?.description || '',
                 speakerId: '00000000-0000-0000-0000-000000000000', // Placeholder - would need speakerId from API
                 speakerName: talk.speakerName || '',
                 durationMinutes: 45 // Would need duration from API
             });
         }
-    }, [talk]);
+    }, [talk, editForm]);
 
 
     // Fetch Feedbacks
@@ -192,9 +184,10 @@ export function TalkDetail() {
             await queryClient.refetchQueries({ queryKey: ['feedbacks', id] });
             console.log('Feedbacks should be reloaded now');
         },
-        onError: (err: any) => {
+        onError: (err: unknown) => {
             console.error('Feedback submission error:', err);
-            alert('Feedback failed: ' + (err.body?.message || err.message || 'Please login as ATTENDEE'));
+            const error = err as { body?: { message?: string }; message?: string };
+            alert('Feedback failed: ' + (error.body?.message || error.message || 'Please login as ATTENDEE'));
         }
     });
 
@@ -216,8 +209,9 @@ export function TalkDetail() {
             closeSchedule();
             queryClient.invalidateQueries({ queryKey: ['talk', id] });
         },
-        onError: (err: any) => {
-            alert('Schedule failed: ' + (err.body?.message || err.message));
+        onError: (err: unknown) => {
+            const error = err as { body?: { message?: string }; message?: string };
+            alert('Schedule failed: ' + (error.body?.message || error.message));
         }
     });
 
@@ -276,9 +270,10 @@ export function TalkDetail() {
             setFile(null);
             queryClient.invalidateQueries({ queryKey: ['talk', id] });
         },
-        onError: (err: any) => {
+        onError: (err: unknown) => {
             console.error(err);
-            alert('Upload failed: ' + (err.body?.message || err.message));
+            const error = err as { body?: { message?: string }; message?: string };
+            alert('Upload failed: ' + (error.body?.message || error.message));
             setUploadedFileUrl(null);
             setUploadedFileBase64(null);
         }
@@ -286,38 +281,39 @@ export function TalkDetail() {
 
     // Load stored file on mount
     useEffect(() => {
-        if (id) {
+        if (id && !uploadedFileBase64) {
             const storedFile = sessionStorage.getItem(`slide_${id}`);
             if (storedFile) {
-                console.log('Loading stored file from sessionStorage, length:', storedFile.length);
-                setUploadedFileBase64(storedFile);
-                // Convert base64 back to blob URL for download
-                try {
-                    const byteCharacters = atob(storedFile.split(',')[1]);
-                    const byteNumbers = new Array(byteCharacters.length);
-                    for (let i = 0; i < byteCharacters.length; i++) {
-                        byteNumbers[i] = byteCharacters.charCodeAt(i);
+                // Use setTimeout to avoid synchronous setState in effect
+                setTimeout(() => {
+                    setUploadedFileBase64(storedFile);
+                    // Convert base64 back to blob URL for download
+                    try {
+                        const byteCharacters = atob(storedFile.split(',')[1]);
+                        const byteNumbers = new Array(byteCharacters.length);
+                        for (let i = 0; i < byteCharacters.length; i++) {
+                            byteNumbers[i] = byteCharacters.charCodeAt(i);
+                        }
+                        const byteArray = new Uint8Array(byteNumbers);
+                        const blob = new Blob([byteArray], { type: 'application/pdf' });
+                        const blobUrl = URL.createObjectURL(blob);
+                        setUploadedFileUrl(blobUrl);
+                    } catch (error) {
+                        console.error('Error loading stored file:', error);
                     }
-                    const byteArray = new Uint8Array(byteNumbers);
-                    const blob = new Blob([byteArray], { type: 'application/pdf' });
-                    const blobUrl = URL.createObjectURL(blob);
-                    setUploadedFileUrl(blobUrl);
-                    console.log('Blob URL created:', blobUrl);
-                } catch (error) {
-                    console.error('Error loading stored file:', error);
-                }
-            } else {
-                console.log('No stored file found in sessionStorage for talk:', id);
+                }, 0);
             }
         }
-        
-        // Cleanup blob URLs on unmount
+    }, [id, uploadedFileBase64]);
+    
+    // Cleanup blob URLs on unmount
+    useEffect(() => {
         return () => {
             if (uploadedFileUrl && uploadedFileUrl.startsWith('blob:')) {
                 URL.revokeObjectURL(uploadedFileUrl);
             }
         };
-    }, [id]);
+    }, [uploadedFileUrl]);
 
     // Update Mutation
     const updateMutation = useMutation({
@@ -334,8 +330,9 @@ export function TalkDetail() {
             queryClient.invalidateQueries({ queryKey: ['talk', id] });
             queryClient.invalidateQueries({ queryKey: ['talks'] });
         },
-        onError: (err: any) => {
-            alert('Update failed: ' + (err.body?.message || err.message || 'Please login as ADMIN or SPEAKER'));
+        onError: (err: unknown) => {
+            const error = err as { body?: { message?: string }; message?: string };
+            alert('Update failed: ' + (error.body?.message || error.message || 'Please login as ADMIN or SPEAKER'));
         }
     });
 
@@ -347,8 +344,9 @@ export function TalkDetail() {
             queryClient.invalidateQueries({ queryKey: ['talks'] });
             navigate('/talks');
         },
-        onError: (err: any) => {
-            alert('Delete failed: ' + (err.body?.message || err.message || 'Please login as ADMIN'));
+        onError: (err: unknown) => {
+            const error = err as { body?: { message?: string }; message?: string };
+            alert('Delete failed: ' + (error.body?.message || error.message || 'Please login as ADMIN'));
         }
     });
 
@@ -457,7 +455,7 @@ export function TalkDetail() {
                 <Stack>
                     <Title order={3}>About this Talk</Title>
                     <Text size="lg" lh={1.6}>
-                        {(talk as any).description || 'No description provided.'}
+                        {talk?.description || 'No description provided.'}
                     </Text>
 
                     {/* Slides Section - View for all, Upload only for Speaker and Admin */}

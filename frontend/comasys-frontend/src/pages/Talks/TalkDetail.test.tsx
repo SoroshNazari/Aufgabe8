@@ -1,11 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MantineProvider } from '@mantine/core';
 import { TalkDetail } from './TalkDetail';
 import { TalksService, RoomsService, ConferencesService } from '../../api';
+import type { TalkDetailDTO } from '../../api/models/TalkDetailDTO';
+import type { ConferenceDTO } from '../../api/models/ConferenceDTO';
+import type { RoomDTO } from '../../api/models/RoomDTO';
 import React from 'react';
 
 vi.mock('../../api', () => ({
@@ -101,10 +102,10 @@ describe('TalkDetail', () => {
     vi.clearAllMocks();
     
     // Default mocks
-    vi.mocked(TalksService.getTalkDetails).mockResolvedValue(mockTalk as any);
-    vi.mocked(TalksService.getFeedbacks).mockResolvedValue(mockFeedbacks as any);
-    vi.mocked(ConferencesService.getConferences).mockResolvedValue(mockConferences as any);
-    vi.mocked(RoomsService.getRooms).mockResolvedValue(mockRooms as any);
+    vi.mocked(TalksService.getTalkDetails).mockResolvedValue(mockTalk as TalkDetailDTO);
+    vi.mocked(TalksService.getFeedbacks).mockResolvedValue(mockFeedbacks as Array<{ id: string; rating: number; comment: string }>);
+    vi.mocked(ConferencesService.getConferences).mockResolvedValue(mockConferences as ConferenceDTO[]);
+    vi.mocked(RoomsService.getRooms).mockResolvedValue(mockRooms as RoomDTO[]);
   });
 
   describe('Basic Rendering', () => {
@@ -273,7 +274,7 @@ describe('TalkDetail', () => {
         startTime: null,
         roomName: null,
       };
-      vi.mocked(TalksService.getTalkDetails).mockResolvedValue(unscheduledTalk as any);
+      vi.mocked(TalksService.getTalkDetails).mockResolvedValue(unscheduledTalk as TalkDetailDTO);
 
       renderWithProviders(<TalkDetail />);
 
@@ -289,7 +290,7 @@ describe('TalkDetail', () => {
         ...mockTalk,
         status: 'PROPOSED',
       };
-      vi.mocked(TalksService.getTalkDetails).mockResolvedValue(proposedTalk as any);
+      vi.mocked(TalksService.getTalkDetails).mockResolvedValue(proposedTalk as TalkDetailDTO);
 
       renderWithProviders(<TalkDetail />);
 
@@ -339,7 +340,7 @@ describe('TalkDetail', () => {
         ...mockTalk,
         description: '',
       };
-      vi.mocked(TalksService.getTalkDetails).mockResolvedValue(talkWithoutDesc as any);
+      vi.mocked(TalksService.getTalkDetails).mockResolvedValue(talkWithoutDesc as TalkDetailDTO);
 
       renderWithProviders(<TalkDetail />);
 

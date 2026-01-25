@@ -26,16 +26,11 @@ export function SubmitTalk() {
     const userRole = getCurrentUserRole();
     const isAdmin = userRole === 'admin';
 
-    // Redirect non-admin users
-    if (!isAdmin) {
-        navigate('/talks');
-        return null;
-    }
-
-    // Fetch rooms for optional scheduling
+    // Fetch rooms for optional scheduling - hooks must be called before any early returns
     const { data: rooms } = useQuery({
         queryKey: ['rooms'],
-        queryFn: () => RoomsService.getRooms()
+        queryFn: () => RoomsService.getRooms(),
+        enabled: isAdmin
     });
 
     const form = useForm({
@@ -84,10 +79,17 @@ export function SubmitTalk() {
             queryClient.invalidateQueries({ queryKey: ['conferences'] });
             navigate('/talks');
         },
-        onError: (err: any) => {
-            alert('Failed to create talk: ' + (err.body?.message || err.message));
+        onError: (err: unknown) => {
+            const error = err as { body?: { message?: string }; message?: string };
+            alert('Failed to create talk: ' + (error.body?.message || error.message));
         }
     });
+
+    // Redirect non-admin users - after all hooks
+    if (!isAdmin) {
+        navigate('/talks');
+        return null;
+    }
 
     return (
         <Container size="sm" py="xl">

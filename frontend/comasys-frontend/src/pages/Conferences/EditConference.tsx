@@ -28,17 +28,11 @@ export function EditConference() {
     const userRole = getCurrentUserRole();
     const isAdmin = userRole === 'admin';
 
-    // Redirect non-admin users
-    if (!isAdmin) {
-        navigate('/conferences');
-        return null;
-    }
-
-    // Fetch if editing
+    // Fetch if editing - hooks must be called before any early returns
     const { data: conference, isLoading: loadingFetch } = useQuery({
         queryKey: ['conference', id],
         queryFn: () => ConferencesService.getConferences(), // Ideally getConference(id), but using list for now or we update the API call
-        enabled: isEditing,
+        enabled: isEditing && isAdmin,
         select: (data) => data.find(c => c.id === id) // Client-side filter fallback if single endpoint missing
     });
 
@@ -67,7 +61,7 @@ export function EditConference() {
                 logoUrl: '',
             });
         }
-    }, [conference]);
+    }, [conference, form]);
 
     const mutation = useMutation({
         mutationFn: (values: typeof form.values) => {
@@ -87,15 +81,22 @@ export function EditConference() {
                 return ConferencesService.createConference(payload);
             }
         },
-        onError: (err: any) => {
+        onError: (err: unknown) => {
             console.error(err);
-            alert('Failed to save conference: ' + (err.body?.message || err.status || err.message));
+            const error = err as { body?: { message?: string }; status?: number; message?: string };
+            alert('Failed to save conference: ' + (error.body?.message || error.status || error.message));
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['conferences'] });
             navigate('/conferences');
         },
     });
+
+    // Redirect non-admin users - after all hooks
+    if (!isAdmin) {
+        navigate('/conferences');
+        return null;
+    }
 
     return (
         <Container size="sm" py="xl">

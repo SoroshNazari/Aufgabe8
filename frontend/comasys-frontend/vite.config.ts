@@ -109,7 +109,7 @@ export default defineConfig({
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', '@mantine/core', '@tanstack/react-query'],
   },
-  // @ts-ignore - vitest types
+  // @ts-expect-error - vitest types
   test: {
     globals: true,
     environment: 'jsdom',

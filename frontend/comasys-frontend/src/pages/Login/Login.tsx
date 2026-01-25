@@ -46,10 +46,11 @@ export function Login() {
             axios.defaults.headers.common['Authorization'] = authHeader;
 
             navigate('/dashboard');
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error(error);
-            alert('Login Error: ' + (error.response?.status || error.message));
-            form.setErrors({ email: 'Login Failed: ' + (error.response?.data?.message || error.message), password: ' ' });
+            const err = error as { response?: { status?: number; data?: { message?: string } }; message?: string };
+            alert('Login Error: ' + (err.response?.status || err.message));
+            form.setErrors({ email: 'Login Failed: ' + (err.response?.data?.message || err.message), password: ' ' });
         } finally {
             setLoading(false);
         }

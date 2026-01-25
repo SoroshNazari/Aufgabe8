@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ConferencesService } from './ConferencesService';
 import { request } from '../core/request';
+import type { ConferenceDTO } from '../models/ConferenceDTO';
 
 vi.mock('../core/request', () => ({
   request: vi.fn(),
@@ -23,7 +24,7 @@ describe('ConferencesService', () => {
       { id: '1', name: 'Test Conference', startDate: '2026-01-01', endDate: '2026-01-01', logoUrl: '', primaryColor: '#000' },
     ];
 
-    vi.mocked(request).mockResolvedValueOnce(mockResponse as any);
+    vi.mocked(request).mockResolvedValueOnce(mockResponse as ConferenceDTO[]);
 
     const result = await ConferencesService.getConferences();
 

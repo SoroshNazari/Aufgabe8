@@ -39,7 +39,7 @@ jobs:
       
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-test-results
           path: |
@@ -50,7 +50,7 @@ jobs:
       
       - name: Upload coverage
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-coverage
           path: comasys-main/build/reports/jacoco/test/html/
@@ -91,7 +91,7 @@ jobs:
       
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-test-results
           path: frontend/comasys-frontend/coverage/
@@ -104,7 +104,7 @@ jobs:
       
       - name: Upload build
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-build
           path: frontend/comasys-frontend/dist/

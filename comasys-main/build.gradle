@@ -78,7 +78,7 @@ dependencies {
 
 // Checken ob die 2.3.0 mit Boot 4 läuft, sonst müssen wir hier später updaten
 
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.2'
 
 
 // --- MAPPING (MapStruct) - ESSENZIELL für Hexagonal ---
